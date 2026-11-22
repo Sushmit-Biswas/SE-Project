@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - ADR template and ADR-0001 (record architecture decisions).
 - Traceability matrix skeleton covering every SRS requirement.
 - Markdown copy of SRS v1.1 with linkable requirement headings.
+- Development plan and work split across three lanes (`docs/development-plan.md`); deadlines to be added.
 
 ### Changed
 
