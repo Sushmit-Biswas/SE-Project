@@ -1,0 +1,33 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Secrets and local config (NFR-01): never commit
+.env
+.env.*
+*.pem
+*.key
+client_secret*.json
+credentials*.json
+token*.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Obsidian: share vault config, ignore per-user state
+brain/.obsidian/workspace*.json
+brain/.obsidian/cache
+brain/.obsidian/plugins/
+brain/.trash/
+
+# Claude Code per-user settings
+.claude/settings.local.json
