@@ -1,0 +1,7 @@
+# Prose and course material are not auto-formatted (tables, wikilinks, generated SRS copy)
+*.md
+brain/
+docs/
+dist/
+coverage/
+package-lock.json

@@ -1,0 +1,42 @@
+# Traceability matrix
+
+Maps every SRS requirement to its issue, pull request, tests, skill and brain notes (SE-5, PR-02). **Update this table in every PR that implements, tests or documents a requirement.** Brain notes may be written as wikilink names; they live in [`brain/`](../brain/index.md).
+
+Legend: *Brief* = the project-statement or SDLC requirement it comes from (see [SRS §8](srs/SRS.md#8-requirement-links)). ✅ = done.
+
+| Req | Title | Brief | Issue | PR | Tests | Skill | Brain notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [FR-01](srs/SRS.md#fr-01--video-summary) | Video summary | — | | | | video-to-playlist | |
+| [FR-02](srs/SRS.md#fr-02--similar-videos) | Similar videos | FR-1 | | | | video-to-playlist | |
+| [FR-03](srs/SRS.md#fr-03--similar-channels) | Similar channels | FR-2 | | | |  | |
+| [FR-04](srs/SRS.md#fr-04--recommendations) | Recommendations | FR-3 | | | |  | |
+| [FR-05](srs/SRS.md#fr-05--engagement-analysis) | Engagement analysis | FR-4 | | | |  | |
+| [FR-06](srs/SRS.md#fr-06--proposal) | Proposal | FR-5 | | | | video-to-playlist | |
+| [FR-07](srs/SRS.md#fr-07--playlist-rules) | Playlist rules | FR-5 | | | | video-to-playlist | |
+| [FR-08](srs/SRS.md#fr-08--confirm-before-creating) | Confirm before creating | FR-5 | | | | video-to-playlist | |
+| [FR-09](srs/SRS.md#fr-09--check-before-creating) | Check before creating | FR-5 | | | | video-to-playlist | |
+| [FR-10](srs/SRS.md#fr-10--sign-in) | Sign-in | FR-3, FR-4 | | | |  | |
+| [FR-11](srs/SRS.md#fr-11--quota) | Quota | — | | | |  | |
+| [FR-12](srs/SRS.md#fr-12--data-use) | Data use | — | | | |  | |
+| [FR-13](srs/SRS.md#fr-13--errors) | Errors | — | | | |  | |
+| [FR-14](srs/SRS.md#fr-14--mcp-and-test-mode) | MCP and test mode | — | | | | local-check | |
+| [NFR-01](srs/SRS.md#nfr-01--keep-keys-and-local-data-safe) | Keep keys and local data safe | — | | | |  | |
+| [NFR-02](srs/SRS.md#nfr-02--privacy) | Privacy | — | | | |  | |
+| [NFR-03](srs/SRS.md#nfr-03--treat-video-details-as-data) | Treat video details as data | — | | | |  | |
+| [NFR-04](srs/SRS.md#nfr-04--limit-requests) | Limit requests | — | | | |  | |
+| [NFR-05](srs/SRS.md#nfr-05--easy-testing) | Easy testing | — | | | |  | |
+| [NFR-06](srs/SRS.md#nfr-06--reliability) | Reliability | — | | | |  | |
+| [SK-01](srs/SRS.md#6-project-skills-and-engineering-deliverables) | local-check skill | §3 (local-check) | |  | | local-check |  |
+| [SK-02](srs/SRS.md#6-project-skills-and-engineering-deliverables) | video-to-playlist skill | §3 (video-to-playlist) | |  | | video-to-playlist |  |
+| [SK-03](srs/SRS.md#6-project-skills-and-engineering-deliverables) | brain-ingest / brain-refine / brain-query skills | SDLC §1 | | `chore/stage1-setup` | | brain-ingest ✅, brain-refine, brain-query | [[second-brain-method]] |
+| [PR-01](srs/SRS.md#6-project-skills-and-engineering-deliverables) | PARA Second Brain, index, log, ≥10 notes | SB-1, SB-2, SB-6 | | `chore/stage1-setup` | | brain-ingest | [[second-brain-method]], [[stage-1-requirements]] |
+| [PR-02](srs/SRS.md#6-project-skills-and-engineering-deliverables) | Instructions, plan, guides, diagrams, ADRs, traceability | SE-2…SE-7, SB-3, SB-4 | | `chore/stage1-setup` | |  | [[sdlc-course-requirements]] |
+| [PR-03](srs/SRS.md#6-project-skills-and-engineering-deliverables) | Commits, branches, issues, reviewed PRs, changelog, tag | SDLC §4, §6 | | `chore/stage1-setup` | |  | [[sdlc-course-requirements]] |
+| [PR-04](srs/SRS.md#6-project-skills-and-engineering-deliverables) | PR checks + separate live-API checks | SDLC §4 CI, TQ-5 | | `chore/stage1-setup` | |  | [[sdlc-course-requirements]] |
+| [PR-05](srs/SRS.md#6-project-skills-and-engineering-deliverables) | Skill evals, bug log, stage demos, trace walk-through | TQ-7, TQ-8, SDLC §7 | |  | |  |  |
+
+## ADRs
+
+| ADR | Decision | Requirements | Brain notes |
+| --- | --- | --- | --- |
+| [0001](adr/0001-record-architecture-decisions.md) | Record architecture decisions | PR-02 (SE-3) | [[sdlc-course-requirements]], [[second-brain-method]] |
