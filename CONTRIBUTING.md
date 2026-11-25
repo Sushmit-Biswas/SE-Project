@@ -5,6 +5,7 @@ How the team works on this repository. These rules put SDLC §4 and SRS PR-03 in
 ## Branching strategy
 
 - `main` is always releasable. Nobody pushes to it directly. Every change, including docs, skills and brain notes, arrives through a pull request.
+- **No stage or long-lived integration branches.** Stages (1 to 4) are tracked with milestones, labels and tags, not branches. Always branch from `main` and open the PR directly against `main`.
 - Make short-lived branches from `main` and name them `<type>/<short-description>`. Add the issue number where there is one:
 
 | Prefix    | Use for                                           | Example                          |
@@ -15,7 +16,7 @@ How the team works on this repository. These rules put SDLC §4 and SRS PR-03 in
 | `brain/`  | Second Brain notes and refactoring                | `brain/oauth-pkce-research`      |
 | `skill/`  | Agent Skills under `skills/`                      | `skill/brain-query`              |
 | `test/`   | tests only                                        | `test/quota-negative-cases`      |
-| `chore/`  | tooling, CI, dependencies, repo setup             | `chore/stage1-setup`             |
+| `chore/`  | tooling, CI, dependencies, repo setup             | `chore/update-ci-config`         |
 
 - Rebase on or merge `main` before asking for review. Squash or merge commits as long as each one stays meaningful.
 - Release tags use `vMAJOR.MINOR.PATCH`, with a matching `CHANGELOG.md` entry. Stage submissions are tagged as well (for example `stage-1`).
