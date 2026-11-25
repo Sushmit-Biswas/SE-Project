@@ -22,7 +22,10 @@ Entry point for the team's knowledge base. Open this folder (`brain/`) as an Obs
 - [[second-brain-method]]: PARA layout, brain skills, note conventions
 
 ## Inbox (unsorted; to be filed by brain-refine)
-_Empty._
+- [[mcp-elicitation-form-mode]]: MCP Elicitation form mode, the two spec revisions, and client support (FR-08)
+- [[oauth-pkce-loopback]]: Google OAuth for desktop apps, PKCE and the loopback listener (FR-10)
+- [[oauth-scopes-and-testing-mode]]: YouTube scopes, no incremental consent for desktop apps, 7-day Testing-mode tokens (FR-10)
+- [[youtube-playlist-write-api]]: playlist write calls, channel check, quota cost of one playlist (FR-08, FR-09, FR-11)
 
 ## Archive
 _Empty._
