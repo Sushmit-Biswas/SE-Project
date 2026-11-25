@@ -15,12 +15,12 @@ Legend: *Brief* = the project-statement or SDLC requirement it comes from (see [
 | [FR-07](srs/SRS.md#fr-07--playlist-rules) | Playlist rules | FR-5 | | | | video-to-playlist | |
 | [FR-08](srs/SRS.md#fr-08--confirm-before-creating) | Confirm before creating | FR-5 | | | | video-to-playlist | |
 | [FR-09](srs/SRS.md#fr-09--check-before-creating) | Check before creating | FR-5 | | | | video-to-playlist | |
-| [FR-10](srs/SRS.md#fr-10--sign-in) | Sign-in | FR-3, FR-4 | | | |  | |
+| [FR-10](srs/SRS.md#fr-10--sign-in) | Sign-in | FR-3, FR-4 | | | |  | [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]] |
 | [FR-11](srs/SRS.md#fr-11--quota) | Quota | — | | | |  | |
 | [FR-12](srs/SRS.md#fr-12--data-use) | Data use | — | | | |  | |
 | [FR-13](srs/SRS.md#fr-13--errors) | Errors | — | | | |  | |
 | [FR-14](srs/SRS.md#fr-14--mcp-and-test-mode) | MCP and test mode | — | | | | local-check | |
-| [NFR-01](srs/SRS.md#nfr-01--keep-keys-and-local-data-safe) | Keep keys and local data safe | — | | | |  | |
+| [NFR-01](srs/SRS.md#nfr-01--keep-keys-and-local-data-safe) | Keep keys and local data safe | — | | | |  | [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]] |
 | [NFR-02](srs/SRS.md#nfr-02--privacy) | Privacy | — | | | |  | |
 | [NFR-03](srs/SRS.md#nfr-03--treat-video-details-as-data) | Treat video details as data | — | | | |  | |
 | [NFR-04](srs/SRS.md#nfr-04--limit-requests) | Limit requests | — | | | |  | |
@@ -40,3 +40,4 @@ Legend: *Brief* = the project-statement or SDLC requirement it comes from (see [
 | ADR | Decision | Requirements | Brain notes |
 | --- | --- | --- | --- |
 | [0001](adr/0001-record-architecture-decisions.md) | Record architecture decisions | PR-02 (SE-3) | [[sdlc-course-requirements]], [[second-brain-method]] |
+| [0002](adr/0002-oauth-flow-and-token-storage.md) | OAuth sign-in flow and token storage (proposed) | FR-10, FR-13, NFR-01, NFR-02 | [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]] |
