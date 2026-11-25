@@ -40,4 +40,4 @@ Legend: *Brief* = the project-statement or SDLC requirement it comes from (see [
 | ADR | Decision | Requirements | Brain notes |
 | --- | --- | --- | --- |
 | [0001](adr/0001-record-architecture-decisions.md) | Record architecture decisions | PR-02 (SE-3) | [[sdlc-course-requirements]], [[second-brain-method]] |
-| [0002](adr/0002-oauth-flow-and-token-storage.md) | OAuth sign-in flow and token storage (proposed) | FR-10, FR-13, NFR-01, NFR-02 | [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]] |
+| [0002](adr/0002-oauth-flow-and-token-storage.md) | OAuth sign-in flow and token storage | FR-10, FR-13, NFR-01, NFR-02 | [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]] |

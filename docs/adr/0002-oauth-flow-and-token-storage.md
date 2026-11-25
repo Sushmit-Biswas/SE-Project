@@ -1,8 +1,6 @@
 # ADR-0002: OAuth sign-in flow and token storage
 
-- **Status:** Proposed (awaiting review)
 - **Date:** 2026-11-25
-- **Deciders:** Het Chavadia (author). Reviewer: Sasipreetam Sajja.
 - **Requirements:** FR-10, FR-13, NFR-01, NFR-02, FR-09 (write scope)
 - **Issue / PR:** `docs/adr-oauth-flow-and-token-storage`
 - **Related ADRs:** ADR-0003 (config and secrets, to be written) decides where the OAuth client ID and secret come from.

@@ -16,7 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Traceability matrix skeleton covering every SRS requirement.
 - Markdown copy of SRS v1.1 with linkable requirement headings.
 - Development plan and work split across three lanes (`docs/development-plan.md`); deadlines to be added.
-- ADR-0002 (proposed): OAuth sign-in flow and token storage, with Mermaid sequence diagrams in `docs/design/`.
+- ADR-0002: OAuth sign-in flow and token storage, with Mermaid sequence diagrams in `docs/design/`.
 
 ### Changed
 

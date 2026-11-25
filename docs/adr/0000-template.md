@@ -1,10 +1,9 @@
 # ADR-NNNN: <short title of the decision>
 
-- **Status:** Proposed | Accepted | Superseded by ADR-XXXX | Deprecated
 - **Date:** YYYY-MM-DD
-- **Deciders:** <names>
 - **Requirements:** <FR-xx, NFR-xx, …>
 - **Issue / PR:** <#n>
+- **Supersedes:** <ADR-XXXX, only if it replaces an earlier decision>
 
 ## Context
 <!-- What forces are at play? What problem are we solving? Link the evidence. -->
