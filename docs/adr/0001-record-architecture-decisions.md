@@ -1,8 +1,6 @@
 # ADR-0001: Record architecture decisions
 
-- **Status:** Accepted
 - **Date:** 2026-11-22
-- **Deciders:** Project team (proposed by Het Chavadia)
 - **Requirements:** PR-02 (SE-3)
 - **Issue / PR:** `chore/stage1-setup`
 
@@ -13,7 +11,8 @@ The course requires significant design decisions to be recorded as Architecture 
 - Record each significant decision as `docs/adr/NNNN-kebab-title.md`, numbered in sequence, starting from [the template](0000-template.md).
 - Each ADR lists the requirement IDs it addresses, its issue/PR, the options considered, and its consequences.
 - Each ADR **must** link at least one note under `brain/`. `npm run validate:brain` fails the build otherwise.
-- ADRs are immutable once accepted. To change a decision, write a new ADR and mark the old one `Superseded by ADR-XXXX`.
+- An ADR states the plan: context, decision, options, consequences. It has no status, deciders or reviewer lines. Review happens in the pull request.
+- ADRs are not edited after they are merged. To change a decision, write a new ADR with a `Supersedes: ADR-XXXX` header line. The old ADR is left as it is.
 - An ADR is added in the same PR as the change it justifies (or before it), and is reviewed like code.
 - Each ADR gets an entry in the [traceability matrix](../traceability.md).
 
