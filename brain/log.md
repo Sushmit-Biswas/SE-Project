@@ -16,3 +16,4 @@ Format: `- YYYY-MM-DD | <skill or manual> | <author> | <what changed> | <PR/issu
 - 2026-11-25 | brain-ingest | Het Chavadia | Added [[oauth-pkce-loopback]] (Google OAuth native-app docs) | brain/het-stage1-research-notes
 - 2026-11-25 | brain-ingest | Het Chavadia | Added [[oauth-scopes-and-testing-mode]] (YouTube auth guide, Google OAuth overview) | brain/het-stage1-research-notes
 - 2026-11-25 | brain-ingest | Het Chavadia | Added [[youtube-playlist-write-api]] (playlists/playlistItems insert, channels.list, quota page) | brain/het-stage1-research-notes
+- 2026-11-26 | manual | Sushmit Biswas | Swapped Lane A research notes and testing/security ownership with Muawiyah Surve in [[stage-1-requirements]] | docs/update-lane-a-split
