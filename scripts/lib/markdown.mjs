@@ -1,9 +1,10 @@
 // Shared helpers for the repository validators (skills, brain notes, ADRs).
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
 
-export const REPO_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..");
+export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const BRAIN_DIR = path.join(REPO_ROOT, "brain");
 
 /** Recursively list files under `dir`, skipping directory names in `skip`. */
