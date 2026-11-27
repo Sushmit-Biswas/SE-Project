@@ -18,6 +18,7 @@ Entry point for the team's knowledge base. Open this folder (`brain/`) as an Obs
 - AI sessions (`areas/ai-sessions/`)
   - [[2026-11-22-stage-1-repo-setup]]
   - [[2026-11-26-stage-2-config-and-playlist-design]]
+  - [[2026-11-27-lane-b-stage-1-2]]
 
 ## Resources (reference)
 - [[second-brain-method]]: PARA layout, brain skills, note conventions
@@ -32,6 +33,10 @@ Entry point for the team's knowledge base. Open this folder (`brain/`) as an Obs
 - [[prompt-injection-tool-output]]: indirect prompt injection via YouTube metadata and confirmation-bypass defenses (NFR-03, FR-08)
 - [[youtube-developer-policies-data]]: YouTube III.E.4 30-day caching limit and account data privacy mapping (FR-12, NFR-02)
 - [[ci-secret-scanning]]: GitHub Actions permissions, gitleaks scanning, and budget-capped live-API CI (PR-04, NFR-01)
+- [[youtube-api-read-methods]]: YouTube API read methods
+- [[youtube-quota-costs]]: YouTube API quota costs and separate budgets
+- [[similarity-tfidf-cosine]]: TF-IDF and cosine similarity for discovery
+- [[youtube-ids-and-errors]]: YouTube input identifiers and API errors
 
 ## Archive
 _Empty._

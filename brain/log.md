@@ -23,3 +23,9 @@ Format: `- YYYY-MM-DD | <skill or manual> | <author> | <what changed> | <PR/issu
 - 2026-11-26 | brain-ingest | Sushmit Biswas | Added [[prompt-injection-tool-output]] (MCP security spec, elicitation spec, OWASP LLM Top 10) | brain/sushmit-stage1-research-notes
 - 2026-11-26 | brain-ingest | Sushmit Biswas | Added [[youtube-developer-policies-data]] (YouTube Developer Policies III.E.4) | brain/sushmit-stage1-research-notes
 - 2026-11-26 | brain-ingest | Sushmit Biswas | Added [[ci-secret-scanning]] (GitHub Actions permissions docs, gitleaks-action) | brain/sushmit-stage1-research-notes
+- 2026-11-27 | brain-ingest (AI-assisted) | Sasipreetam Sajja | Added [[youtube-api-read-methods]] | #8
+- 2026-11-27 | brain-ingest (AI-assisted) | Sasipreetam Sajja | Added [[youtube-quota-costs]] | #8
+- 2026-11-27 | brain-ingest (AI-assisted) | Sasipreetam Sajja | Added [[similarity-tfidf-cosine]] | #8
+- 2026-11-27 | brain-ingest (AI-assisted) | Sasipreetam Sajja | Added [[youtube-ids-and-errors]] | #8
+- 2026-11-27 | manual (AI-assisted) | Sasipreetam Sajja | Added [[2026-11-27-lane-b-stage-1-2]] | #8
+- 2026-11-27 | manual (AI-assisted) | Sasipreetam Sajja | Revised [[similarity-tfidf-cosine]], [[youtube-ids-and-errors]], [[youtube-quota-costs]] and [[2026-11-27-lane-b-stage-1-2]] after Lane A/C review | #8
