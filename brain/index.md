@@ -17,6 +17,7 @@ Entry point for the team's knowledge base. Open this folder (`brain/`) as an Obs
 - [[sdlc-course-requirements]]: course process rules (SB, SE, TQ, AI policy, stages)
 - AI sessions (`areas/ai-sessions/`)
   - [[2026-11-22-stage-1-repo-setup]]
+  - [[2026-11-27-lane-b-stage-1-2]]
 
 ## Resources (reference)
 - [[second-brain-method]]: PARA layout, brain skills, note conventions
@@ -26,6 +27,11 @@ Entry point for the team's knowledge base. Open this folder (`brain/`) as an Obs
 - [[oauth-pkce-loopback]]: Google OAuth for desktop apps, PKCE and the loopback listener (FR-10)
 - [[oauth-scopes-and-testing-mode]]: YouTube scopes, no incremental consent for desktop apps, 7-day Testing-mode tokens (FR-10)
 - [[youtube-playlist-write-api]]: playlist write calls, channel check, quota cost of one playlist (FR-08, FR-09, FR-11)
+
+- [[youtube-api-read-methods]]: YouTube API read methods
+- [[youtube-quota-costs]]: YouTube API quota costs and separate budgets
+- [[similarity-tfidf-cosine]]: TF-IDF and cosine similarity for discovery
+- [[youtube-ids-and-errors]]: YouTube input identifiers and API errors
 
 ## Archive
 _Empty._

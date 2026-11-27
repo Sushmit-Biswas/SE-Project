@@ -18,6 +18,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Development plan and work split across three lanes (`docs/development-plan.md`); deadlines to be added.
 - ADR-0002: OAuth sign-in flow and token storage, with Mermaid sequence diagrams in `docs/design/`.
 
+- Proposed Lane B Stage 1 research notes and Stage 2 provider, similarity, quota and cache ADRs; discovery diagrams and Section 9 verification findings.
+
 ### Changed
 
 - Moved course briefs to `docs/course/` and the SRS to `docs/srs/`.
