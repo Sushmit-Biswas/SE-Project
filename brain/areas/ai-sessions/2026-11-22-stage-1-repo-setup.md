@@ -28,7 +28,7 @@ Set up the repository and Second Brain according to the SDLC Stage 1 deliverable
 - The local machine had Node 20. CI pins Node 22.
 
 ## Human review
-Reviewed by: _pending_ (PR for `chore/stage1-setup`).
+Reviewed in the pull request for `chore/stage1-setup`, which was merged into `main`. Later setup changes (CI permission fix, branching rule, ADR format) went through PR #1 and PR #2.
 
 ## Related
 - [[sdlc-course-requirements]]

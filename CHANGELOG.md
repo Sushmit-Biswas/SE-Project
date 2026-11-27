@@ -19,6 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - ADR-0002: OAuth sign-in flow and token storage, with Mermaid sequence diagrams in `docs/design/`.
 - ADR-0003: configuration and secrets, with a resolution diagram, and the brain note `mcp-server-config-and-secrets`.
 - ADR-0004: playlist proposals and confirmed creation, with sequence and state diagrams for FR-06 to FR-09.
+- ADR-0005: playlist rules and video selection, and `docs/design/lane-c-components.md` (Lane C components, contracts and selection flow).
 - Traceability matrix rows for FR-06, FR-08, FR-09, FR-11 and NFR-01 to NFR-03 now link their brain notes.
 
 ### Changed

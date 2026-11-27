@@ -12,7 +12,7 @@ Legend: *Brief* = the project-statement or SDLC requirement it comes from (see [
 | [FR-04](srs/SRS.md#fr-04--recommendations) | Recommendations | FR-3 | | | |  | |
 | [FR-05](srs/SRS.md#fr-05--engagement-analysis) | Engagement analysis | FR-4 | | | |  | |
 | [FR-06](srs/SRS.md#fr-06--proposal) | Proposal | FR-5 | | | | video-to-playlist | [[youtube-playlist-write-api]] |
-| [FR-07](srs/SRS.md#fr-07--playlist-rules) | Playlist rules | FR-5 | | | | video-to-playlist | |
+| [FR-07](srs/SRS.md#fr-07--playlist-rules) | Playlist rules | FR-5 | | | | video-to-playlist | [[youtube-playlist-write-api]] |
 | [FR-08](srs/SRS.md#fr-08--confirm-before-creating) | Confirm before creating | FR-5 | | | | video-to-playlist | [[mcp-elicitation-form-mode]], [[youtube-playlist-write-api]] |
 | [FR-09](srs/SRS.md#fr-09--check-before-creating) | Check before creating | FR-5 | | | | video-to-playlist | [[youtube-playlist-write-api]], [[oauth-scopes-and-testing-mode]] |
 | [FR-10](srs/SRS.md#fr-10--sign-in) | Sign-in | FR-3, FR-4 | | | |  | [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]] |
@@ -43,3 +43,4 @@ Legend: *Brief* = the project-statement or SDLC requirement it comes from (see [
 | [0002](adr/0002-oauth-flow-and-token-storage.md) | OAuth sign-in flow and token storage | FR-10, FR-13, NFR-01, NFR-02 | [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]] |
 | [0003](adr/0003-config-and-secrets.md) | Configuration and secrets | NFR-01, NFR-02, FR-10, FR-13, FR-14 | [[mcp-server-config-and-secrets]], [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]] |
 | [0004](adr/0004-playlist-proposals-and-confirmation.md) | Playlist proposals and confirmed creation | FR-06 to FR-14, NFR-01 to NFR-03, NFR-06 | [[mcp-elicitation-form-mode]], [[youtube-playlist-write-api]], [[oauth-scopes-and-testing-mode]] |
+| [0005](adr/0005-playlist-rules-and-selection.md) | Playlist rules and video selection | FR-06, FR-07, FR-11, FR-13, NFR-03, NFR-04 | [[youtube-playlist-write-api]], [[mcp-elicitation-form-mode]] |
