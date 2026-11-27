@@ -36,7 +36,7 @@ What the research shows (see the cited note):
    | OAuth client secret | `YOUTUBE_OAUTH_CLIENT_SECRET` | `oauthClientSecret` | `auth login` only if Google requires it (open item in ADR-0002) |
    | App folder | `YOUTUBE_MCP_HOME` | not applicable | All |
 
-   Test mode (FR-14) is chosen by a switch named in the test-mode design. It needs none of these settings.
+   Test mode (FR-14) is chosen by a switch named in the test-mode design. It needs none of these settings, and **in test mode the server does not read the environment variables or `config.json` for them at all**, so a test run can never pick up a real key.
 
 4. **Resolution order.** Environment variable first, then `config.json`, then "missing". There are **no built-in defaults for any secret**. A value is treated as missing if it is empty, only whitespace, or still looks like an unexpanded `${...}` reference.
 
@@ -46,7 +46,7 @@ What the research shows (see the cited note):
 
 7. **`auth status` also reports configuration.** For each setting it shows "set" or "missing" and where the value came from (environment or file), never the value. On Linux and macOS it warns if `config.json` or the folder is readable by other users.
 
-8. **Nothing sensitive leaves the process.** Logs go to stderr and a redaction step removes any known setting value before a message is written. Two cases value matching cannot catch are handled separately:
+8. **Nothing sensitive leaves the process.** Logs go to stderr and a redaction step removes any known setting value before a message is written. The step masks each value in its plain form **and** its URL-encoded form (`encodeURIComponent`), because an encoded secret can appear in query or body strings. Two cases value matching cannot catch are handled separately:
    - A `config.json` that is missing, unreadable or not valid JSON is its own configuration error. The message says only "config.json is not valid JSON" or "cannot read config.json" and never includes a snippet of the file, because `JSON.parse` errors can quote part of the text, including a key.
    - The API key travels in the request URL (`?key=`). Errors that carry a URL have the query string removed before they are logged or returned. Errors, tool results, test output and fixtures never contain a real key or secret. Fixtures use obvious fakes, for example `test-api-key-not-real`. CI runs gitleaks (AGENTS.md rule 6).
 
@@ -66,6 +66,7 @@ What the research shows (see the cited note):
 
 - Every member must create their own `config.json` before running real calls. CI never needs credentials (TQ-5).
 - Implementation needs one config loader, one path helper and one redaction helper, all behind the provider boundary so tests can swap them.
+- Required tests: a secret is masked in plain and URL-encoded form, a malformed `config.json` error carries no snippet, an unexpanded `${...}` value counts as missing, the API key is stripped from a logged URL, and test mode never reads real settings.
 - The error-model ADR (Lane A) must include "missing configuration" as an error type next to the auth errors from ADR-0002.
 - All members share the quota of the one Google Cloud project (10,000 units a day, `search.list` counted separately), and OAuth-based calls count against it too. A per-process local tracker cannot see other members' use, which is why FR-11 labels its numbers as estimates. Live tests and demos have to be scheduled so one member does not exhaust it. This is a team coordination point, not a code change.
 - The API key restriction (YouTube Data API v3 only) is a manual setup step and goes into the credentials guide.
