@@ -28,6 +28,10 @@ Entry point for the team's knowledge base. Open this folder (`brain/`) as an Obs
 - [[oauth-scopes-and-testing-mode]]: YouTube scopes, no incremental consent for desktop apps, 7-day Testing-mode tokens (FR-10)
 - [[youtube-playlist-write-api]]: playlist write calls, channel check, quota cost of one playlist (FR-08, FR-09, FR-11)
 - [[mcp-server-config-and-secrets]]: how MCP clients pass env variables, where config files live, API key versus OAuth client (NFR-01)
+- [[testing-mcp-servers]]: Vitest, InMemoryTransport, mock providers, stdio spies, and fixtures (FR-14, NFR-05)
+- [[prompt-injection-tool-output]]: indirect prompt injection via YouTube metadata and confirmation-bypass defenses (NFR-03, FR-08)
+- [[youtube-developer-policies-data]]: YouTube III.E.4 30-day caching limit and account data privacy mapping (FR-12, NFR-02)
+- [[ci-secret-scanning]]: GitHub Actions permissions, gitleaks scanning, and budget-capped live-API CI (PR-04, NFR-01)
 
 ## Archive
 _Empty._
