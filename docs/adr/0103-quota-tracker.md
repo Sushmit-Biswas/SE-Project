@@ -30,5 +30,4 @@ Test boundary, parallel reservations, Pacific midnight/DST, failures, cache hit,
 ## Brain notes cited (SB-3)
 
 - [youtube-quota-costs](../../brain/inbox/youtube-quota-costs.md)
-- [Quota costs](../../brain/inbox/youtube-quota-costs.md)
 - [Input and errors](../../brain/inbox/youtube-ids-and-errors.md)

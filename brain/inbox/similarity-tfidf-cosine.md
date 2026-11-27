@@ -7,9 +7,9 @@ tags: [research, lane-b]
 status: inbox
 sources:
   - url: https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction
-    accessed: 2026-11-27 # reference only; not retrieved
+    accessed: 2026-11-27
   - url: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html
-    accessed: 2026-11-27 # reference only; not retrieved
+    accessed: 2026-11-27
   - url: https://developers.google.com/youtube/terms/developer-policies
     accessed: 2026-11-27
 requirements: [FR-02, FR-03, FR-04]
@@ -19,7 +19,7 @@ requirements: [FR-02, FR-03, FR-04]
 
 ## Summary
 
-A bag-of-words representation can compare documents by word overlap. TF-IDF downweights common corpus terms and cosine compares normalized vectors. This is a proposed algorithm for synthetic fixtures only until the YouTube derived-data policy question is resolved.
+A bag-of-words representation can compare documents by word overlap. TF-IDF downweights common corpus terms and cosine compares normalized vectors. This is a proposed internal discovery-ordering algorithm, evaluated using synthetic fixtures. The PR #8 review distinguishes discovery ordering from analytics; FR-02/FR-03 implementation can proceed under that design interpretation.
 
 ## Key points
 
@@ -28,8 +28,8 @@ A bag-of-words representation can compare documents by word overlap. TF-IDF down
 - Fit vocabulary and IDF on source plus bounded candidates; use the same vocabulary for all vectors in a request.
 - Example with unweighted vectors (1,1,0) and (1,0,1): cosine = 0.5. A disjoint vector scores zero.
 - Use deterministic tie-breaking by ID. Explain shared terms, not unsupported judgments of video quality.
-- These formulas are standard mathematical background; the scikit-learn links are reference reading, not verified in this session.
-- Policy III.E.4.h restricts creating derived data or metrics from API data. Labeling a score as local does not by itself resolve that restriction.
+- Both scikit-learn references were retrieved and checked on 2026-11-27: the feature-extraction guide confirms smoothed IDF and L2 normalization, and the cosine reference confirms the normalized dot product and zero-vector example.
+- Policy III.E.4.h prohibits substituting independently computed values for API data and restricts derived data or metrics from API data. Use local text matching solely for discovery ordering; return ordered results and matched words, preserve YouTube metadata, and do not publish or persist scores. The team interpretation is not formal YouTube approval, and disclosure alone does not establish permission.
 
 ## Relevance to the project
 
@@ -41,7 +41,7 @@ A bag-of-words representation can compare documents by word overlap. TF-IDF down
 
 ## Open questions / to verify
 
-- Obtain team/instructor compliance decision before applying ranking to live YouTube API data; test synthetic examples meanwhile.
+- Confirm the discovery-only interpretation before live release. If the internal ordering is not permitted, use native search ordering and discuss SRS impact with the instructor. No Analytics & Reporting amendment is assumed.
 
 ## Related
 

@@ -71,7 +71,7 @@ sequenceDiagram
   P-->>D: candidate IDs
   D->>P: hydrate bounded distinct IDs
   P-->>D: normalized metadata
-  D->>D: filter and rank (policy approval required for live)
+  D->>D: filter and order for discovery (ADR-0102 boundary)
   D-->>T: ranked results or typed error
 ```
 
@@ -115,7 +115,7 @@ Conceptual entities, not a database schema. Persist only quota counters; public 
 - SRS §3.2 bounds: videos default 10 / max 25; channels default/max 10; candidate videos max 50; two searches per workflow; account records max 200 per source; engagement playlists max 4; proposals max 15 videos, 1–180 minutes.
 - Proposed input cap 2048 characters, timeout 10 seconds per live request, no retry by default. Reject malformed input before provider. Parse ISO 8601 duration into seconds; accept nonnegative day/hour/minute/second components, reject unsupported calendar months/years and malformed values; missing duration stays unknown. Lane C excludes unknown durations when enforcing hard constraints.
 - Lane A integrates tools, error model, recommendations/engagement; Lane C owns OAuth and playlist confirmation. Shared provider contracts in [ADR-0101](../adr/0101-provider-interface.md).
-- Planned tests: invalid URL/host, IDs, handle resolution, zero results, upstream error, missing duration, live exclusion, duplicate/source exclusion, ranking ties, cache expiry, quota pre-check, Pacific reset and concurrent requests. Synthetic fixtures only until policy approval.
+- Planned tests: invalid URL/host, IDs, handle resolution, zero results, upstream error, missing duration, live exclusion, duplicate/source exclusion, ranking ties, cache expiry, quota pre-check, Pacific reset and concurrent requests. PR CI uses synthetic fixtures. Live ordering follows ADR-0102; native search ordering is the fallback if the policy boundary cannot be justified.
 
 ## Related decisions
 
