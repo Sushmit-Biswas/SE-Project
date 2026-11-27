@@ -2,7 +2,7 @@
 
 Maps every SRS requirement to its issue, pull request, tests, skill and brain notes (SE-5, PR-02). **Update this table in every PR that implements, tests or documents a requirement.** Brain notes may be written as wikilink names; they live in [`brain/`](../brain/index.md).
 
-Legend: *Brief* = the project-statement or SDLC requirement it comes from (see [SRS §8](srs/SRS.md#8-requirement-links)). ✅ = done.
+Legend: *Issue* = a defect issue, filled in only when a problem was found after the code existed. *Brief* = the project-statement or SDLC requirement it comes from (see [SRS §8](srs/SRS.md#8-requirement-links)). ✅ = done.
 
 | Req | Title | Brief | Issue | PR | Tests | Skill | Brain notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |

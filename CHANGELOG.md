@@ -24,4 +24,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- Issue rule: issues are opened only for defects found after the code exists (`CONTRIBUTING.md`, `AGENTS.md`).
 - Moved course briefs to `docs/course/` and the SRS to `docs/srs/`.

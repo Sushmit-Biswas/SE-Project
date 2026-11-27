@@ -40,12 +40,13 @@ Types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`, `brain`, `skill
 
 ## Issues
 
-- All work and all defects are tracked as GitHub Issues. Use the issue templates (feature, defect, brain note).
+- **Open an issue only for a problem found after the code exists.** Do not open issues for planned work. Planned work is tracked in [the development plan](docs/development-plan.md) and the [traceability matrix](docs/traceability.md).
+- Use the defect template. Link the issue in the fix PR, and add a regression test (TQ-8).
 - Label issues with the stage (`stage-1` … `stage-4`) and the requirement IDs they cover.
 
 ## Pull requests
 
-- Fill in the PR template: linked issue, requirement IDs, tests, brain notes, and the AI-assistance disclosure.
+- Fill in the PR template: linked issue (only if one exists), requirement IDs, tests, brain notes, and the AI-assistance disclosure.
 - **At least one approving review from another team member** before merging. A human must review every AI-generated change (SDLC §6).
 - CI must be green: build, lint, format, tests, secret scan, skill validation and brain validation.
 - Update [docs/traceability.md](docs/traceability.md) when a PR implements or tests a requirement.
