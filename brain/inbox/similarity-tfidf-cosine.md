@@ -19,17 +19,17 @@ requirements: [FR-02, FR-03, FR-04]
 
 ## Summary
 
-A bag-of-words representation can compare documents by word overlap. TF-IDF downweights common corpus terms and cosine compares normalized vectors. This is a proposed internal discovery-ordering algorithm, evaluated using synthetic fixtures. The PR #8 review distinguishes discovery ordering from analytics; FR-02/FR-03 implementation can proceed under that design interpretation.
+TF-IDF weights terms by frequency and rarity; cosine compares normalized vectors. Use this mathematical method as a synthetic-fixture baseline. For live discovery, compare literal shared words to order bounded candidates and explain matches, without exposing numeric similarity scores or changing API metadata.
 
 ## Key points
 
-- Proposed smoothed IDF: log((1+N)/(1+df))+1. Multiply term count by IDF and normalize each vector to unit L2 norm.
+- Smoothed IDF: log((1+N)/(1+df))+1. Multiply term count by IDF and normalize each vector to unit L2 norm.
 - Cosine = dot(a,b)/(norm(a) norm(b)); define zero-vector similarity as zero. Nonnegative text vectors give scores from 0 to 1.
 - Fit vocabulary and IDF on source plus bounded candidates; use the same vocabulary for all vectors in a request.
 - Example with unweighted vectors (1,1,0) and (1,0,1): cosine = 0.5. A disjoint vector scores zero.
-- Use deterministic tie-breaking by ID. Explain shared terms, not unsupported judgments of video quality.
-- Both scikit-learn references were retrieved and checked on 2026-11-27: the feature-extraction guide confirms smoothed IDF and L2 normalization, and the cosine reference confirms the normalized dot product and zero-vector example.
-- Policy III.E.4.h prohibits substituting independently computed values for API data and restricts derived data or metrics from API data. Use local text matching solely for discovery ordering; return ordered results and matched words, preserve YouTube metadata, and do not publish or persist scores. The team interpretation is not formal YouTube approval, and disclosure alone does not establish permission.
+- For live comparison, use stable source-term priority order and compare the presence of each literal term; the first differing match determines order, with ID as the tie-break. Explain actual shared words, not unsupported judgments of video quality. The fixture baseline uses cosine and ID tie-breaking.
+- Both scikit-learn references were retrieved and rechecked with AI assistance on 2026-11-27: the feature-extraction guide confirms smoothed IDF and L2 normalization, and the cosine reference confirms the normalized dot product and zero-vector example.
+- YouTube Developer Policies III.E.4.h prohibits replacing API data and using API data to create new or derived data or metrics; its disclosure rule applies to information not based on API data. The discovery design treats literal text matching, filtering and ordering as result selection rather than an analytics output. Preserve the API metadata unchanged, identify the order and matched words as local discovery, and return no numeric similarity score, rating, popularity metric, or persisted ranking profile. This is a design interpretation, not an explicit authorization from YouTube. Implement FR-02/FR-03 discovery now; use TF-IDF/cosine on synthetic fixtures as a reproducible comparison baseline, and use direct literal matching (not numerical derived scores) for live discovery. If custom live ordering is found to be incompatible with the policy, retain native search ordering and raise the resulting SRS comparison limitation with the team/instructor. Do not assume or pursue an Analytics & Reporting amendment.
 
 ## Relevance to the project
 
@@ -37,11 +37,11 @@ A bag-of-words representation can compare documents by word overlap. TF-IDF down
 
 - FR-02: compare metadata text, not transcripts.
 - FR-03: compare channel descriptions and recent-video text.
-- FR-04: share ranking interface with Lane A; do not persist account profiles.
+- FR-04: share discovery comparison interface with Lane A; do not persist account profiles or expose derived scores.
 
 ## Open questions / to verify
 
-- Confirm the discovery-only interpretation before live release. If the internal ordering is not permitted, use native search ordering and discuss SRS impact with the instructor. No Analytics & Reporting amendment is assumed.
+- Validate the live discovery behavior against the documented boundary. If custom live ordering is found incompatible, use native search ordering and record the SRS comparison limitation with the team/instructor.
 
 ## Related
 

@@ -6,8 +6,8 @@ Sasipreetam Sajja · 2026-11-27 · Documentation review, no live account/API cal
 | --- | --- | --- |
 | Quota | 100 search calls/day separate from 10,000 general units/day; 1 per list, 50 per playlist write; midnight Pacific reset | Owner verifies actual Cloud Console project quota |
 | OAuth | Public reads use API key; readonly for account reads per SRS; force-ssl accepted for both playlist writes; desktop incremental auth unsupported | Lane C tests actual account read scopes and full reauthorization, with test account |
-| Retention | Non-authorized API data limited to necessary storage and at most 30 calendar days; refresh/delete after limit | Adopt proposed 15-minute memory-only public cache; no account persistence; review user-data deletion path |
-| Similarity and analytics | Developer Policies III.E.4.h restrict creation of derived data/metrics using API data | Compliance interpretation required before live ranking/analytics; raise with instructor/team, use synthetic fixtures pending decision |
+| Retention | Non-authorized API data limited to necessary storage and at most 30 calendar days; refresh/delete after limit | Use 15-minute memory-only public cache; no account persistence; review user-data deletion path |
+| Similarity and analytics | Developer Policies III.E.4.h prohibits replacing API data and creating derived data or metrics; disclosure covers information not based on API data | Implement FR-02/03 discovery using literal shared-word ordering without numerical scores; TF-IDF/cosine on synthetic fixtures only. Keep API metadata unchanged. This selection-only interpretation is not formal approval; if incompatible, use native search ordering and raise the SRS comparison limitation. No analytics amendment assumed. |
 
 ## Evidence
 

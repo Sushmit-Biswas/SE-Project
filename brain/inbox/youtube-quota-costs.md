@@ -32,7 +32,7 @@ Google documents separate daily allowances for search, upload, and other operati
 - Reset at midnight Pacific time; use America/Los_Angeles, not local machine midnight or fixed UTC offset.
 - Additional pages and invalid requests incur cost. Reserve before dispatch; retain debit after attempted failure.
 - Example: one source lookup, two searches and one batched lookup consume 2 search calls plus 2 general units; cache hits consume neither.
-- A 15-item playlist creation uses 800 general units for writes alone (50 + 15 × 50).
+- A 15-item playlist creation uses 800 general units for writes alone (50 + 15 × 50), or 802 including one channel check and one batched video availability check. Reserve all `50 + 50 * videoCount + 2` units before the first confirmed workflow API call; consume from that handle and release only undispatched units at exit.
 
 ## Relevance to the project
 

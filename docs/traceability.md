@@ -41,7 +41,7 @@ Legend: *Brief* = the project-statement or SDLC requirement it comes from (see [
 | --- | --- | --- | --- |
 | [0001](adr/0001-record-architecture-decisions.md) | Record architecture decisions | PR-02 (SE-3) | [[sdlc-course-requirements]], [[second-brain-method]] |
 | [0002](adr/0002-oauth-flow-and-token-storage.md) | OAuth sign-in flow and token storage | FR-10, FR-13, NFR-01, NFR-02 | [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]] |
-| [0101](adr/0101-provider-interface.md) | Provider interface and fixture boundary (proposed) | FR-01, FR-02, FR-03, FR-10, FR-13, FR-14, NFR-05 | [[youtube-api-read-methods]] |
-| [0102](adr/0102-similarity-method.md) | Metadata similarity method (proposed) | FR-02, FR-03, FR-04, NFR-03, NFR-04 | [[similarity-tfidf-cosine]] |
-| [0103](adr/0103-quota-tracker.md) | Quota tracker and workflow budget (proposed) | FR-11, FR-13, PR-04, NFR-04 | [[youtube-quota-costs]] |
-| [0104](adr/0104-caching.md) | Public metadata caching and retention (proposed) | FR-12, NFR-01, NFR-02, NFR-03, FR-09 | [[youtube-api-read-methods]] |
+| [0006](adr/0006-provider-interface.md) | Provider interface and fixture boundary | FR-01, FR-02, FR-03, FR-10, FR-13, FR-14, NFR-05 | [[youtube-api-read-methods]] |
+| [0007](adr/0007-similarity-method.md) | Metadata similarity method | FR-02, FR-03, FR-04, NFR-03, NFR-04 | [[similarity-tfidf-cosine]] |
+| [0008](adr/0008-quota-tracker.md) | Quota tracker and workflow budget | FR-11, FR-13, PR-04, NFR-04 | [[youtube-quota-costs]] |
+| [0009](adr/0009-caching.md) | Public metadata caching and retention | FR-12, NFR-01, NFR-02, NFR-03, FR-09 | [[youtube-api-read-methods]] |
