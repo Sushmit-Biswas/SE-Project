@@ -10,6 +10,7 @@ A local [Model Context Protocol](https://modelcontextprotocol.io) server. It let
 - Course briefs: [docs/course/](docs/course/)
 - Architecture decisions: [docs/adr/](docs/adr/)
 - Traceability matrix: [docs/traceability.md](docs/traceability.md)
+- Credentials setup: [docs/credentials-guide.md](docs/credentials-guide.md)
 - Development plan and work split: [docs/development-plan.md](docs/development-plan.md)
 - Second Brain (Obsidian vault): [brain/index.md](brain/index.md)
 - Agent and contributor rules: [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md)

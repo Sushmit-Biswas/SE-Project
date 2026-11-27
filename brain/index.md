@@ -17,6 +17,7 @@ Entry point for the team's knowledge base. Open this folder (`brain/`) as an Obs
 - [[sdlc-course-requirements]]: course process rules (SB, SE, TQ, AI policy, stages)
 - AI sessions (`areas/ai-sessions/`)
   - [[2026-11-22-stage-1-repo-setup]]
+  - [[2026-11-26-stage-2-config-and-playlist-design]]
 
 ## Resources (reference)
 - [[second-brain-method]]: PARA layout, brain skills, note conventions
@@ -26,6 +27,7 @@ Entry point for the team's knowledge base. Open this folder (`brain/`) as an Obs
 - [[oauth-pkce-loopback]]: Google OAuth for desktop apps, PKCE and the loopback listener (FR-10)
 - [[oauth-scopes-and-testing-mode]]: YouTube scopes, no incremental consent for desktop apps, 7-day Testing-mode tokens (FR-10)
 - [[youtube-playlist-write-api]]: playlist write calls, channel check, quota cost of one playlist (FR-08, FR-09, FR-11)
+- [[mcp-server-config-and-secrets]]: how MCP clients pass env variables, where config files live, API key versus OAuth client (NFR-01)
 - [[testing-mcp-servers]]: Vitest, InMemoryTransport, mock providers, stdio spies, and fixtures (FR-14, NFR-05)
 - [[prompt-injection-tool-output]]: indirect prompt injection via YouTube metadata and confirmation-bypass defenses (NFR-03, FR-08)
 - [[youtube-developer-policies-data]]: YouTube III.E.4 30-day caching limit and account data privacy mapping (FR-12, NFR-02)

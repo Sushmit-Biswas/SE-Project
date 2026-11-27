@@ -36,10 +36,10 @@ Each member uses **brain-ingest** for their own topics and commits under their o
 - [ ] `youtube-ids-and-errors`: Formats of video/channel IDs, handles and URLs, plus the API error reasons (quotaExceeded, youtubeSignupRequired, videoNotFound, …). Feeds §3.2, FR-13, TQ-4.
 
 ### Het Chavadia: account access and playlist workflow
-- [ ] `oauth-pkce-loopback`: Google OAuth 2.0 for installed apps: PKCE and the loopback redirect listener. Feeds §3.3, FR-10.
-- [ ] `oauth-scopes-and-testing-mode`: youtube.readonly vs youtube.force-ssl, incremental authorisation, 7-day refresh-token expiry in Testing mode. Feeds FR-10.
-- [ ] `mcp-elicitation-form-mode`: MCP Elicitation (`elicitation/create`, form mode), and which clients support it (*SRS §9 open decision, Member 3*). Feeds FR-08.
-- [ ] `youtube-playlist-write-api`: playlists.insert and playlistItems.insert, the channel requirement (channels.list mine=true), partial failures. Feeds FR-08, FR-09.
+- [x] `oauth-pkce-loopback`: Google OAuth 2.0 for installed apps: PKCE and the loopback redirect listener. Feeds §3.3, FR-10.
+- [x] `oauth-scopes-and-testing-mode`: youtube.readonly vs youtube.force-ssl, incremental authorisation, 7-day refresh-token expiry in Testing mode. Feeds FR-10.
+- [x] `mcp-elicitation-form-mode`: MCP Elicitation (`elicitation/create`, form mode), and which clients support it (*SRS §9 open decision, Member 3*). Feeds FR-08.
+- [x] `youtube-playlist-write-api`: playlists.insert and playlistItems.insert, the channel requirement (channels.list mine=true), partial failures. Feeds FR-08, FR-09.
 
 ### Muawiyah Surve: scope, MCP and integration
 - [ ] `mcp-architecture`: MCP architecture and primitives (tools, resources, prompts; client/server roles; capability negotiation). Feeds FR-14.

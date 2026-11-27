@@ -2,7 +2,7 @@
 
 Maps every SRS requirement to its issue, pull request, tests, skill and brain notes (SE-5, PR-02). **Update this table in every PR that implements, tests or documents a requirement.** Brain notes may be written as wikilink names; they live in [`brain/`](../brain/index.md).
 
-Legend: *Brief* = the project-statement or SDLC requirement it comes from (see [SRS §8](srs/SRS.md#8-requirement-links)). ✅ = done.
+Legend: *Issue* = a defect issue, filled in only when a problem was found after the code existed. *Brief* = the project-statement or SDLC requirement it comes from (see [SRS §8](srs/SRS.md#8-requirement-links)). ✅ = done.
 
 | Req | Title | Brief | Issue | PR | Tests | Skill | Brain notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -11,18 +11,18 @@ Legend: *Brief* = the project-statement or SDLC requirement it comes from (see [
 | [FR-03](srs/SRS.md#fr-03--similar-channels) | Similar channels | FR-2 | | | |  | |
 | [FR-04](srs/SRS.md#fr-04--recommendations) | Recommendations | FR-3 | | | |  | |
 | [FR-05](srs/SRS.md#fr-05--engagement-analysis) | Engagement analysis | FR-4 | | | |  | |
-| [FR-06](srs/SRS.md#fr-06--proposal) | Proposal | FR-5 | | | | video-to-playlist | |
-| [FR-07](srs/SRS.md#fr-07--playlist-rules) | Playlist rules | FR-5 | | | | video-to-playlist | |
-| [FR-08](srs/SRS.md#fr-08--confirm-before-creating) | Confirm before creating | FR-5 | | | | video-to-playlist | |
-| [FR-09](srs/SRS.md#fr-09--check-before-creating) | Check before creating | FR-5 | | | | video-to-playlist | |
+| [FR-06](srs/SRS.md#fr-06--proposal) | Proposal | FR-5 | | | | video-to-playlist | [[youtube-playlist-write-api]] |
+| [FR-07](srs/SRS.md#fr-07--playlist-rules) | Playlist rules | FR-5 | | | | video-to-playlist | [[youtube-playlist-write-api]] |
+| [FR-08](srs/SRS.md#fr-08--confirm-before-creating) | Confirm before creating | FR-5 | | | | video-to-playlist | [[mcp-elicitation-form-mode]], [[youtube-playlist-write-api]] |
+| [FR-09](srs/SRS.md#fr-09--check-before-creating) | Check before creating | FR-5 | | | | video-to-playlist | [[youtube-playlist-write-api]], [[oauth-scopes-and-testing-mode]] |
 | [FR-10](srs/SRS.md#fr-10--sign-in) | Sign-in | FR-3, FR-4 | | | |  | [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]] |
-| [FR-11](srs/SRS.md#fr-11--quota) | Quota | — | | | |  | |
+| [FR-11](srs/SRS.md#fr-11--quota) | Quota | — | | | |  | [[youtube-playlist-write-api]] |
 | [FR-12](srs/SRS.md#fr-12--data-use) | Data use | — | | | |  | |
 | [FR-13](srs/SRS.md#fr-13--errors) | Errors | — | | | |  | |
 | [FR-14](srs/SRS.md#fr-14--mcp-and-test-mode) | MCP and test mode | — | | | | local-check | |
-| [NFR-01](srs/SRS.md#nfr-01--keep-keys-and-local-data-safe) | Keep keys and local data safe | — | | | |  | [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]] |
-| [NFR-02](srs/SRS.md#nfr-02--privacy) | Privacy | — | | | |  | |
-| [NFR-03](srs/SRS.md#nfr-03--treat-video-details-as-data) | Treat video details as data | — | | | |  | |
+| [NFR-01](srs/SRS.md#nfr-01--keep-keys-and-local-data-safe) | Keep keys and local data safe | — | | | |  | [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]], [[mcp-server-config-and-secrets]] |
+| [NFR-02](srs/SRS.md#nfr-02--privacy) | Privacy | — | | | |  | [[mcp-server-config-and-secrets]] |
+| [NFR-03](srs/SRS.md#nfr-03--treat-video-details-as-data) | Treat video details as data | — | | | |  | [[mcp-elicitation-form-mode]] |
 | [NFR-04](srs/SRS.md#nfr-04--limit-requests) | Limit requests | — | | | |  | |
 | [NFR-05](srs/SRS.md#nfr-05--easy-testing) | Easy testing | — | | | |  | |
 | [NFR-06](srs/SRS.md#nfr-06--reliability) | Reliability | — | | | |  | |
@@ -41,3 +41,6 @@ Legend: *Brief* = the project-statement or SDLC requirement it comes from (see [
 | --- | --- | --- | --- |
 | [0001](adr/0001-record-architecture-decisions.md) | Record architecture decisions | PR-02 (SE-3) | [[sdlc-course-requirements]], [[second-brain-method]] |
 | [0002](adr/0002-oauth-flow-and-token-storage.md) | OAuth sign-in flow and token storage | FR-10, FR-13, NFR-01, NFR-02 | [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]] |
+| [0003](adr/0003-config-and-secrets.md) | Configuration and secrets | NFR-01, NFR-02, FR-10, FR-13, FR-14 | [[mcp-server-config-and-secrets]], [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]] |
+| [0004](adr/0004-playlist-proposals-and-confirmation.md) | Playlist proposals and confirmed creation | FR-06 to FR-14, NFR-01 to NFR-03, NFR-06 | [[mcp-elicitation-form-mode]], [[youtube-playlist-write-api]], [[oauth-scopes-and-testing-mode]] |
+| [0005](adr/0005-playlist-rules-and-selection.md) | Playlist rules and video selection | FR-06, FR-07, FR-11, FR-13, NFR-03, NFR-04 | [[youtube-playlist-write-api]], [[mcp-elicitation-form-mode]] |
