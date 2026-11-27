@@ -16,6 +16,13 @@ Format: `- YYYY-MM-DD | <skill or manual> | <author> | <what changed> | <PR/issu
 - 2026-11-25 | brain-ingest | Het Chavadia | Added [[oauth-pkce-loopback]] (Google OAuth native-app docs) | brain/het-stage1-research-notes
 - 2026-11-25 | brain-ingest | Het Chavadia | Added [[oauth-scopes-and-testing-mode]] (YouTube auth guide, Google OAuth overview) | brain/het-stage1-research-notes
 - 2026-11-25 | brain-ingest | Het Chavadia | Added [[youtube-playlist-write-api]] (playlists/playlistItems insert, channels.list, quota page) | brain/het-stage1-research-notes
+- 2026-11-26 | brain-ingest | Het Chavadia | Added [[mcp-server-config-and-secrets]] (Claude Code MCP docs, XDG spec, YouTube credentials page) | docs/design-config-and-playlist-flow
+- 2026-11-26 | manual (AI-assisted) | Het Chavadia | Added [[2026-11-26-stage-2-config-and-playlist-design]] | docs/design-config-and-playlist-flow
+- 2026-11-26 | manual | Sushmit Biswas | Swapped Lane A research notes and testing/security ownership with Muawiyah Surve in [[stage-1-requirements]] | docs/update-lane-a-split
+- 2026-11-26 | brain-ingest | Sushmit Biswas | Added [[testing-mcp-servers]] (Vitest docs, MCP TypeScript SDK) | brain/sushmit-stage1-research-notes
+- 2026-11-26 | brain-ingest | Sushmit Biswas | Added [[prompt-injection-tool-output]] (MCP security spec, elicitation spec, OWASP LLM Top 10) | brain/sushmit-stage1-research-notes
+- 2026-11-26 | brain-ingest | Sushmit Biswas | Added [[youtube-developer-policies-data]] (YouTube Developer Policies III.E.4) | brain/sushmit-stage1-research-notes
+- 2026-11-26 | brain-ingest | Sushmit Biswas | Added [[ci-secret-scanning]] (GitHub Actions permissions docs, gitleaks-action) | brain/sushmit-stage1-research-notes
 - 2026-11-27 | brain-ingest (AI-assisted) | Sasipreetam Sajja | Added [[youtube-api-read-methods]] | #8
 - 2026-11-27 | brain-ingest (AI-assisted) | Sasipreetam Sajja | Added [[youtube-quota-costs]] | #8
 - 2026-11-27 | brain-ingest (AI-assisted) | Sasipreetam Sajja | Added [[similarity-tfidf-cosine]] | #8
