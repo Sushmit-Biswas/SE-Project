@@ -11,18 +11,18 @@ Legend: *Issue* = a defect issue, filled in only when a problem was found after 
 | [FR-03](srs/SRS.md#fr-03--similar-channels) | Similar channels | FR-2 | | | |  | [[youtube-api-read-methods]], [[similarity-tfidf-cosine]], [[youtube-ids-and-errors]] |
 | [FR-04](srs/SRS.md#fr-04--recommendations) | Recommendations | FR-3 | | | |  | [[similarity-tfidf-cosine]] |
 | [FR-05](srs/SRS.md#fr-05--engagement-analysis) | Engagement analysis | FR-4 | | | |  | |
-| [FR-06](srs/SRS.md#fr-06--proposal) | Proposal | FR-5 | | | | video-to-playlist | [[youtube-playlist-write-api]] |
-| [FR-07](srs/SRS.md#fr-07--playlist-rules) | Playlist rules | FR-5 | | | | video-to-playlist | [[youtube-playlist-write-api]] |
-| [FR-08](srs/SRS.md#fr-08--confirm-before-creating) | Confirm before creating | FR-5 | | | | video-to-playlist | [[mcp-elicitation-form-mode]], [[youtube-playlist-write-api]] |
+| [FR-06](srs/SRS.md#fr-06--proposal) | Proposal | FR-5 | | `feat/lane-c-config-playlist-core` | [rules](../tests/playlist/rules.test.ts) (partial) | video-to-playlist | [[youtube-playlist-write-api]] |
+| [FR-07](srs/SRS.md#fr-07--playlist-rules) | Playlist rules | FR-5 | | `feat/lane-c-config-playlist-core` | [rules](../tests/playlist/rules.test.ts) (partial) | video-to-playlist | [[youtube-playlist-write-api]] |
+| [FR-08](srs/SRS.md#fr-08--confirm-before-creating) | Confirm before creating | FR-5 | | `feat/lane-c-config-playlist-core` | [proposal store](../tests/playlist/proposal-store.test.ts) (partial) | video-to-playlist | [[mcp-elicitation-form-mode]], [[youtube-playlist-write-api]] |
 | [FR-09](srs/SRS.md#fr-09--check-before-creating) | Check before creating | FR-5 | | | | video-to-playlist | [[youtube-playlist-write-api]], [[oauth-scopes-and-testing-mode]] |
 | [FR-10](srs/SRS.md#fr-10--sign-in) | Sign-in | FR-3, FR-4 | | | |  | [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]] |
 | [FR-11](srs/SRS.md#fr-11--quota) | Quota | — | | | |  | [[youtube-quota-costs]], [[youtube-playlist-write-api]], [[ci-secret-scanning]] |
 | [FR-12](srs/SRS.md#fr-12--data-use) | Data use | — | | | |  | [[youtube-api-read-methods]], [[youtube-developer-policies-data]] |
 | [FR-13](srs/SRS.md#fr-13--errors) | Errors | — | | | |  | [[youtube-ids-and-errors]], [[prompt-injection-tool-output]] |
-| [FR-14](srs/SRS.md#fr-14--mcp-and-test-mode) | MCP and test mode | — | | | | local-check | [[testing-mcp-servers]] |
-| [NFR-01](srs/SRS.md#nfr-01--keep-keys-and-local-data-safe) | Keep keys and local data safe | — | | | |  | [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]], [[mcp-server-config-and-secrets]], [[ci-secret-scanning]] |
-| [NFR-02](srs/SRS.md#nfr-02--privacy) | Privacy | — | | | |  | [[youtube-api-read-methods]], [[mcp-server-config-and-secrets]], [[youtube-developer-policies-data]] |
-| [NFR-03](srs/SRS.md#nfr-03--treat-video-details-as-data) | Treat video details as data | — | | | |  | [[prompt-injection-tool-output]], [[mcp-elicitation-form-mode]] |
+| [FR-14](srs/SRS.md#fr-14--mcp-and-test-mode) | MCP and test mode | — | | `feat/lane-c-config-playlist-core` | [config](../tests/config/load.test.ts) (partial) | local-check | [[testing-mcp-servers]] |
+| [NFR-01](srs/SRS.md#nfr-01--keep-keys-and-local-data-safe) | Keep keys and local data safe | — | | `feat/lane-c-config-playlist-core` | [config](../tests/config/load.test.ts), [redact](../tests/config/redact.test.ts), [paths](../tests/config/paths.test.ts), [proposal store](../tests/playlist/proposal-store.test.ts) (partial) |  | [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]], [[mcp-server-config-and-secrets]], [[ci-secret-scanning]] |
+| [NFR-02](srs/SRS.md#nfr-02--privacy) | Privacy | — | | `feat/lane-c-config-playlist-core` | [proposal store](../tests/playlist/proposal-store.test.ts) (partial) |  | [[youtube-api-read-methods]], [[mcp-server-config-and-secrets]], [[youtube-developer-policies-data]] |
+| [NFR-03](srs/SRS.md#nfr-03--treat-video-details-as-data) | Treat video details as data | — | | `feat/lane-c-config-playlist-core` | [rules](../tests/playlist/rules.test.ts), [proposal store](../tests/playlist/proposal-store.test.ts) (partial) |  | [[prompt-injection-tool-output]], [[mcp-elicitation-form-mode]] |
 | [NFR-04](srs/SRS.md#nfr-04--limit-requests) | Limit requests | — | | | |  | [[youtube-api-read-methods]], [[youtube-quota-costs]], [[youtube-ids-and-errors]] |
 | [NFR-05](srs/SRS.md#nfr-05--easy-testing) | Easy testing | — | | | |  | [[youtube-api-read-methods]], [[testing-mcp-servers]] |
 | [NFR-06](srs/SRS.md#nfr-06--reliability) | Reliability | — | | | |  | [[youtube-ids-and-errors]] |

@@ -30,10 +30,10 @@ Fixed by the SRS: exactly one of topic or source video; a target of 1 to 180 min
 
 2. **Candidates.** Selection runs on a list of candidate videos with details already loaded, in the order Lane B returns them.
    - *Topic:* `search.list` (type video), one page of up to 50. A second page is fetched only if the selection is still short and a next page exists (at most two searches, FR-11). Results keep YouTube's search order, then `videos.list` loads details (at most 50 per call).
-   - *Source video:* Lane B's similar-video pipeline (ADR-0102), up to 25 results. The source video itself is **not** in the playlist, matching FR-02. Playlists from a source video may therefore be shorter.
+   - *Source video:* Lane B's similar-video pipeline ([discovery design](../design/lane-b-discovery.md)), up to 25 results. The source video itself is **not** in the playlist, matching FR-02. Playlists from a source video may therefore be shorter.
    - All reads go through the provider and the quota tracker. No account data is read.
 
-3. **Hard rules (FR-07).** A candidate is dropped, and counted under its reason, if any of these hold. They are never relaxed to fill the playlist.
+3. **Hard rules (FR-07).** A candidate is dropped, and counted under its reason, if any of these hold. They are never relaxed to fill the playlist. Each dropped candidate is counted once, under the first reason that applies, and `duplicate` is checked first (a repeated video ID is `duplicate` even if its first copy was dropped for another reason).
 
    | Reason | Rule |
    | --- | --- |
@@ -54,7 +54,7 @@ Fixed by the SRS: exactly one of topic or source video; a target of 1 to 180 min
 
 8. **Pure core.** Steps 1, 3, 4 and 6 are pure functions with no I/O, so every rule can be tested with plain data. Lane B calls and the proposal store sit around that core.
 
-9. **Quota.** A topic proposal uses at most 2 search calls and 1 or 2 `videos.list` calls. A source-video proposal follows ADR-0102. Both are checked through Lane B's tracker before each call.
+9. **Quota.** A topic proposal uses at most 2 search calls and 1 or 2 `videos.list` calls. A source-video proposal follows Lane B's [discovery design](../design/lane-b-discovery.md). Both are checked through Lane B's tracker before each call.
 
 10. **Required tests.**
     - Boundaries: target 1 and 180, 0 and 181 rejected, exactly 15 videos, 16 candidates.
@@ -81,7 +81,7 @@ Fixed by the SRS: exactly one of topic or source video; a target of 1 to 180 min
 
 ## Consequences
 
-- Lane B's similar-video pipeline and provider must return the language, live state and duration fields this ADR needs. Missing fields stay absent, as ADR-0101 says.
+- Lane B's similar-video pipeline and provider must return the language, live state and duration fields this ADR needs. Missing fields stay absent, as Lane B's provider design says.
 - Lane A's tool-schema ADR takes the input and output shapes from [the component doc](../design/lane-c-components.md).
 - Results can be shorter than requested. That is allowed by FR-07 and reported honestly.
 - A topic proposal always spends search quota, which is the scarcer budget (100 a day).
