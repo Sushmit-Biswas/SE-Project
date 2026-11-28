@@ -118,7 +118,7 @@ What the research adds (see the cited notes):
 - **Team decision:** is it right that `decline` and `cancel` keep the proposal open until expiry? The alternative is to delete it.
 - **Team decision:** store full video details in the proposal, or only IDs and rules (see options)? FR-12 limits how long public video details may be kept. Confirm that 30 minutes of titles and lengths is within YouTube's current rules.
 - Does best-effort cleanup (no background process) satisfy NFR-01's "removed when expired or used"? If not, add a timer inside the server.
-- What request timeout does the MCP SDK apply to the elicitation, and is it long enough for a person reviewing 15 videos? A timeout is safe (nothing is created) but would make the feature unusable. (UNVERIFIED)
+- ~~What request timeout does the MCP SDK apply to the elicitation?~~ Answered in the [demo client check](../design/demo-client-check.md): SDK 1.32.2 waits 60 seconds unless a `timeout` option is passed, so `create_playlist` passes an explicit one and reports a timeout as "no answer, nothing created". The same check defines the capability test: `form` declared, or an empty `elicitation` object; `url` only is refused.
 - The Claude Code docs say a question is cancelled in non-interactive runs (`claude -p`, Agent SDK). This affects how the FR-08 end-to-end tests are run (see the elicitation note).
 - Is `privacyStatus: private` accepted by `playlists.insert`? Where does `youtubeSignupRequired` appear? What does `channels.list mine=true` return for an account with no channel? All three need a live test (see the playlist write API note).
 - How long a `message` does the demo client display and let the user review? Test with a 15-video list.
