@@ -18,13 +18,13 @@ Legend: *Issue* = a defect issue, filled in only when a problem was found after 
 | [FR-10](srs/SRS.md#fr-10--sign-in) | Sign-in | FR-3, FR-4 | | | |  | [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]] |
 | [FR-11](srs/SRS.md#fr-11--quota) | Quota | — | | | |  | [[youtube-quota-costs]], [[youtube-playlist-write-api]] |
 | [FR-12](srs/SRS.md#fr-12--data-use) | Data use | — | | | |  | [[youtube-api-read-methods]] |
-| [FR-13](srs/SRS.md#fr-13--errors) | Errors | — | | | |  | [[youtube-ids-and-errors]] |
-| [FR-14](srs/SRS.md#fr-14--mcp-and-test-mode) | MCP and test mode | — | | `feat/lane-c-config-playlist-core` | [config](../tests/config/load.test.ts) (partial) | local-check | |
+| [FR-13](srs/SRS.md#fr-13--errors) | Errors | — | | | |  | [[youtube-ids-and-errors]], [[prompt-injection-tool-output]] |
+| [FR-14](srs/SRS.md#fr-14--mcp-and-test-mode) | MCP and test mode | — | | `feat/lane-c-config-playlist-core` | [config](../tests/config/load.test.ts) (partial) | local-check | [[testing-mcp-servers]] |
 | [NFR-01](srs/SRS.md#nfr-01--keep-keys-and-local-data-safe) | Keep keys and local data safe | — | | `feat/lane-c-config-playlist-core` | [config](../tests/config/load.test.ts), [redact](../tests/config/redact.test.ts), [paths](../tests/config/paths.test.ts), [proposal store](../tests/playlist/proposal-store.test.ts) (partial) |  | [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]], [[mcp-server-config-and-secrets]] |
-| [NFR-02](srs/SRS.md#nfr-02--privacy) | Privacy | — | | `feat/lane-c-config-playlist-core` | [proposal store](../tests/playlist/proposal-store.test.ts) (partial) |  | [[youtube-api-read-methods]], [[mcp-server-config-and-secrets]] |
-| [NFR-03](srs/SRS.md#nfr-03--treat-video-details-as-data) | Treat video details as data | — | | `feat/lane-c-config-playlist-core` | [rules](../tests/playlist/rules.test.ts), [proposal store](../tests/playlist/proposal-store.test.ts) (partial) |  | [[mcp-elicitation-form-mode]] |
+| [NFR-02](srs/SRS.md#nfr-02--privacy) | Privacy | — | | `feat/lane-c-config-playlist-core` | [proposal store](../tests/playlist/proposal-store.test.ts) (partial) |  | [[youtube-api-read-methods]], [[mcp-server-config-and-secrets]], [[youtube-developer-policies-data]] |
+| [NFR-03](srs/SRS.md#nfr-03--treat-video-details-as-data) | Treat video details as data | — | | `feat/lane-c-config-playlist-core` | [rules](../tests/playlist/rules.test.ts), [proposal store](../tests/playlist/proposal-store.test.ts) (partial) |  | [[prompt-injection-tool-output]], [[mcp-elicitation-form-mode]] |
 | [NFR-04](srs/SRS.md#nfr-04--limit-requests) | Limit requests | — | | | |  | [[youtube-api-read-methods]], [[youtube-quota-costs]], [[youtube-ids-and-errors]] |
-| [NFR-05](srs/SRS.md#nfr-05--easy-testing) | Easy testing | — | | | |  | [[youtube-api-read-methods]] |
+| [NFR-05](srs/SRS.md#nfr-05--easy-testing) | Easy testing | — | | | |  | [[youtube-api-read-methods]], [[testing-mcp-servers]] |
 | [NFR-06](srs/SRS.md#nfr-06--reliability) | Reliability | — | | | |  | [[youtube-ids-and-errors]] |
 | [SK-01](srs/SRS.md#6-project-skills-and-engineering-deliverables) | local-check skill | §3 (local-check) | |  | | local-check |  |
 | [SK-02](srs/SRS.md#6-project-skills-and-engineering-deliverables) | video-to-playlist skill | §3 (video-to-playlist) | |  | | video-to-playlist |  |
@@ -44,7 +44,8 @@ Legend: *Issue* = a defect issue, filled in only when a problem was found after 
 | [0003](adr/0003-config-and-secrets.md) | Configuration and secrets | NFR-01, NFR-02, FR-10, FR-13, FR-14 | [[mcp-server-config-and-secrets]], [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]] |
 | [0004](adr/0004-playlist-proposals-and-confirmation.md) | Playlist proposals and confirmed creation | FR-06 to FR-14, NFR-01 to NFR-03, NFR-06 | [[mcp-elicitation-form-mode]], [[youtube-playlist-write-api]], [[oauth-scopes-and-testing-mode]] |
 | [0005](adr/0005-playlist-rules-and-selection.md) | Playlist rules and video selection | FR-06, FR-07, FR-11, FR-13, NFR-03, NFR-04 | [[youtube-playlist-write-api]], [[mcp-elicitation-form-mode]] |
-| [0006](adr/0006-provider-interface.md) | Provider interface and fixture boundary | FR-01, FR-02, FR-03, FR-10, FR-13, FR-14, NFR-05 | [[youtube-api-read-methods]] |
-| [0007](adr/0007-similarity-method.md) | Metadata similarity method | FR-02, FR-03, FR-04, NFR-03, NFR-04 | [[similarity-tfidf-cosine]] |
-| [0008](adr/0008-quota-tracker.md) | Quota tracker and workflow budget | FR-11, FR-13, PR-04, NFR-04 | [[youtube-quota-costs]] |
-| [0009](adr/0009-caching.md) | Public metadata caching and retention | FR-12, NFR-01, NFR-02, NFR-03, FR-09 | [[youtube-api-read-methods]] |
+| [0006](adr/0006-test-strategy-and-fixtures.md) | Test strategy, dependency injection, and fixture policy | FR-08, FR-13, FR-14, NFR-01..03, NFR-05, NFR-06, TQ-1..05, TQ-8 | [[testing-mcp-servers]], [[prompt-injection-tool-output]], [[youtube-developer-policies-data]] |
+| [0010](adr/0010-provider-interface.md) | Provider interface and fixture boundary | FR-01, FR-02, FR-03, FR-10, FR-13, FR-14, NFR-05 | [[youtube-api-read-methods]] |
+| [0011](adr/0011-similarity-method.md) | Metadata similarity method | FR-02, FR-03, FR-04, NFR-03, NFR-04 | [[similarity-tfidf-cosine]] |
+| [0012](adr/0012-quota-tracker.md) | Quota tracker and workflow budget | FR-11, FR-13, PR-04, NFR-04 | [[youtube-quota-costs]] |
+| [0013](adr/0013-caching.md) | Public metadata caching and retention | FR-12, NFR-01, NFR-02, NFR-03, FR-09 | [[youtube-api-read-methods]] |

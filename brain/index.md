@@ -18,7 +18,9 @@ Entry point for the team's knowledge base. Open this folder (`brain/`) as an Obs
 - AI sessions (`areas/ai-sessions/`)
   - [[2026-11-22-stage-1-repo-setup]]
   - [[2026-11-26-stage-2-config-and-playlist-design]]
+  - [[2026-11-26-stage-1-sushmit]]
   - [[2026-11-27-lane-b-stage-1-2]]
+  - [[2026-11-28-stage-2-sushmit]]
   - [[2026-11-28-lane-c-config-playlist-core]]
 
 ## Resources (reference)

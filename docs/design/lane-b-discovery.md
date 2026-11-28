@@ -86,7 +86,7 @@ sequenceDiagram
   P-->>D: candidate IDs
   D->>P: hydrate bounded distinct IDs
   P-->>D: normalized metadata
-  D->>D: filter and order by literal shared words (ADR-0007)
+  D->>D: filter and order by literal shared words (ADR-0011)
   D-->>T: ordered results and matched words or typed error
 ```
 
@@ -131,11 +131,11 @@ Conceptual entities, not a database schema. Persist only quota counters; public 
 
 - SRS §3.2 bounds: videos default 10 / max 25; channels default/max 10; candidate videos max 50; two searches per workflow; account records max 200 per source; engagement playlists max 4; proposals max 15 videos, 1–180 minutes.
 - Input cap 2048 characters, timeout 10 seconds per live request, no retry by default. Reject malformed input before provider. Parse ISO 8601 duration into seconds; accept nonnegative day/hour/minute/second components, reject unsupported calendar months/years and malformed values; missing duration stays unknown. Lane C excludes unknown durations when enforcing hard constraints.
-- Lane A integrates tools, error model, recommendations/engagement; Lane C owns OAuth and playlist confirmation. Shared provider contracts in [ADR-0006](../adr/0006-provider-interface.md).
-- Planned tests: invalid URL/host, IDs, handle resolution, zero results, upstream error, missing duration, live exclusion, duplicate/source exclusion, ranking ties, cache expiry, quota pre-check, Pacific reset and concurrent requests. PR CI uses synthetic fixtures. Live ordering follows ADR-0007: literal shared-word comparison, no numeric derived scores, TF-IDF/cosine fixture baseline; native search ordering is the fallback if custom ordering is incompatible. Test whole-workflow quota reservations, partial failure release and typed provider reasons.
+- Lane A integrates tools, error model, recommendations/engagement; Lane C owns OAuth and playlist confirmation. Shared provider contracts in [ADR-0010](../adr/0010-provider-interface.md).
+- Planned tests: invalid URL/host, IDs, handle resolution, zero results, upstream error, missing duration, live exclusion, duplicate/source exclusion, ranking ties, cache expiry, quota pre-check, Pacific reset and concurrent requests. PR CI uses synthetic fixtures. Live ordering follows ADR-0011: literal shared-word comparison, no numeric derived scores, TF-IDF/cosine fixture baseline; native search ordering is the fallback if custom ordering is incompatible. Test whole-workflow quota reservations, partial failure release and typed provider reasons.
 
 ## Related decisions
 
-- [Similarity](../adr/0007-similarity-method.md)
-- [Quota](../adr/0008-quota-tracker.md)
-- [Caching](../adr/0009-caching.md)
+- [Similarity](../adr/0011-similarity-method.md)
+- [Quota](../adr/0012-quota-tracker.md)
+- [Caching](../adr/0013-caching.md)

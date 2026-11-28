@@ -32,8 +32,8 @@ Lane A is shared, but each of its tasks names **one** owner, and each member com
 | Architecture doc and UML/ER diagrams (SE-2); each lane contributes diagrams for its area | A (Muawiyah lead; Sushmit testing/security) | ⏳ Lane A overview not started. Lane B and C diagrams merged |
 | This plan: task breakdown (SE-4), tracked here and in PRs, not as issues | A (Sushmit + Muawiyah) | ✅ This file |
 | ADRs: MCP SDK and transport, tool schemas, error model | A (Muawiyah) | ⏳ Not started |
-| ADRs: test strategy and fixtures, live-API CI budget | A (Sushmit) | 🔍 PRs #12 and #13 |
-| ADRs: provider interface (SE-6), similarity method, quota tracker, caching | B | ✅ Merged (PR #8). Renumbering in PR #15 |
+| ADRs: test strategy and fixtures, live-API CI budget | A (Sushmit) | ✅ Test strategy merged (ADR-0006, PR #12). 🔍 Live-API budget in PR #13 |
+| ADRs: provider interface (SE-6), similarity method, quota tracker, caching | B | ✅ Merged (PR #8), now ADR-0010 to ADR-0013 (PR #15) |
 | ADRs: OAuth and token storage, config and secrets, saved proposals, playlist rules | C | ✅ Merged (PR #2, PR #9) |
 | Skills `brain-query`, `brain-refine` (SK-03) | A (Muawiyah) | 🔍 PR #14 |
 | Skill `local-check` v1 (SK-01) | A (Sushmit) | 🔍 PR #10 |

@@ -24,6 +24,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Traceability matrix rows for FR-06, FR-08, FR-09, FR-11 and NFR-01 to NFR-03 now link their brain notes.
 - Reference machine specification in `docs/design/reference-machine.md` (SRS §9).
 - Lane B Stage 1 research notes and Stage 2 provider, similarity, quota and cache ADRs; discovery diagrams and Section 9 verification findings (PR #8).
+- ADR-0006: Test strategy, dependency injection (`createServer(deps)`), and synthetic fixture policy.
 - Lane C code: app paths, config loader, redaction and stderr logger (ADR-0003), playlist rules and greedy selection (ADR-0005), and the proposal store with atomic single-use claim (ADR-0004), with tests. OAuth, the confirmer and the tools are not included yet.
 
 ### Changed
