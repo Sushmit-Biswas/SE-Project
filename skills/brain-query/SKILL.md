@@ -44,3 +44,8 @@ When appropriate, structure the response as:
 - [Project knowledge index](../../brain/index.md)
 - [[stage-1-requirements]]
 - [[sdlc-course-requirements]]
+
+## Brain notes cited (SB-3)
+
+- [SDLC course requirements](../../brain/areas/sdlc-course-requirements.md)
+- [Stage 1 requirements](../../brain/projects/stage-1-requirements.md)

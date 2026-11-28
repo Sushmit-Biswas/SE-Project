@@ -36,6 +36,10 @@ Maintain the project knowledge vault so that information is organized, searchabl
 - Do not silently overwrite important existing documentation.
 - Flag substantial restructuring for review.
 
+## Brain notes cited (SB-3)
+
+- [Second Brain method](../../brain/resources/second-brain-method.md)
+- [SDLC course requirements](../../brain/areas/sdlc-course-requirements.md)
 
 ## References
 
