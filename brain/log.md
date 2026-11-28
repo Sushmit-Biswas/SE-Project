@@ -34,3 +34,6 @@ Format: `- YYYY-MM-DD | <skill or manual> | <author> | <what changed> | <PR/issu
 - 2026-11-28 | manual (AI-assisted draft) | Muawiyah Surve | Added [[2026-11-28-stage-1-review]] and Stage 1 snapshot checklist updates | #14
 - 2026-11-28 | brain-refine (AI-assisted draft) | Muawiyah Surve | Added `skills/brain-query/SKILL.md` and `skills/brain-refine/SKILL.md` Stage 2 skill drafts | #14
 
+- 2026-11-26 | manual (AI-assisted session) | Sushmit Biswas | Added [[2026-11-26-stage-1-sushmit]] (Stage 1 SRS formatting, Lane A split, research notes) | brain/sushmit-stage1-ai-session
+- 2026-11-28 | manual (AI-assisted session) | Sushmit Biswas | Added [[2026-11-28-stage-2-sushmit]] (Stage 2 testing/CI ADRs, local-check skill, and ADR coordination) | #12
+- 2026-11-28 | manual (AI-assisted) | Het Chavadia | Added [[2026-11-28-lane-c-config-playlist-core]] | feat/lane-c-config-playlist-core

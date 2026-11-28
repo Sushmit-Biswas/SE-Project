@@ -21,7 +21,7 @@ Deliverables (from [[sdlc-course-requirements]] §Stage deliverables):
 
 ## Research topics: who ingests what
 
-Each member uses **brain-ingest** for their own topics and commits under their own git identity (SB-6). Topics follow each member's SRS review focus (SRS §1.5) and the open decisions in SRS §9. Notes land in `inbox/`. Name each note after its topic slug (for example `inbox/oauth-pkce-loopback.md`). Tick the box when the PR merges. Target: 16 notes (the minimum is 10).
+Each member uses **brain-ingest** for their own topics and commits under their own git identity (SB-6). Topics follow each member's lane in the [development plan](../../docs/development-plan.md) (PR #4 swapped the testing/security and MCP roles between Sushmit and Muawiyah, so SRS §1.5 no longer matches) and the open decisions in SRS §9. Notes land in `inbox/`. Name each note after its topic slug (for example `inbox/oauth-pkce-loopback.md`). Tick the box when the PR merges. Target: 16 notes (the minimum is 10).
 
 ### Sushmit Biswas: quality, testing, security
 - [x] `testing-mcp-servers`: Testing MCP servers: Vitest, mock providers, recorded fixtures, in-process MCP client tests. Feeds TQ-1…TQ-3, TQ-5.
