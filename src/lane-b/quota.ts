@@ -68,7 +68,9 @@ export class QuotaTracker {
       const st = await lstat(this.folder);
       if (!st.isDirectory() || st.isSymbolicLink()) fail();
       if (process.platform === "win32") {
-        if (!this.verifyWindowsFolder || !(await this.verifyWindowsFolder(this.folder))) fail();
+        // ADR-0003: the caller supplies the private per-user app folder (or a test temp folder).
+        // Windows inherits its ACL; an explicitly supplied verifier can enforce stricter checks.
+        if (this.verifyWindowsFolder && !(await this.verifyWindowsFolder(this.folder))) fail();
       } else {
         if (st.uid !== process.getuid?.()) fail();
         await chmod(this.folder, 0o700);

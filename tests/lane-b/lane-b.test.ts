@@ -253,3 +253,33 @@ test("FR-09 shared reservation is charged once across provider calls", () =>
     assert.equal(calls, 2);
     assert.equal((await q.snapshot()).used.general, 51);
   }));
+
+test("FR-11 default quota folder without a verifier", async () => {
+  const folder = await mkdtemp(join(tmpdir(), "lane-b-default-"));
+  try {
+    const quota = new QuotaTracker(folder);
+    const workflow = { searchAttempts: 0 };
+    const reservation = await quota.reserve("general", 1, workflow);
+    await quota.consume(reservation, "videos.list", workflow);
+    await quota.release(reservation);
+    assert.equal((await quota.snapshot()).used.general, 1);
+  } finally {
+    await rm(folder, { recursive: true, force: true });
+  }
+});
+
+test("FR-11 explicit Windows folder verifier rejection fails closed", async () => {
+  if (process.platform !== "win32") return;
+  const folder = await mkdtemp(join(tmpdir(), "lane-b-reject-"));
+  try {
+    const quota = new QuotaTracker(
+      folder,
+      { search: 5, general: 1000 },
+      Date.now,
+      async () => false,
+    );
+    await assert.rejects(quota.snapshot(), { category: "quota" });
+  } finally {
+    await rm(folder, { recursive: true, force: true });
+  }
+});

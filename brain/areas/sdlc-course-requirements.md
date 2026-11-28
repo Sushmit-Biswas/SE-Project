@@ -32,7 +32,7 @@ A working summary of the course's process rules, so they can be linked from ADRs
 - **SE-7** User docs and developer API docs.
 
 ## GitHub and CI
-- Meaningful incremental commits from every member, a documented branching strategy ([CONTRIBUTING](../../CONTRIBUTING.md)), Issues for all work, ≥1 review per PR, release tags and a changelog.
+- Meaningful incremental commits from every member, a documented branching strategy ([CONTRIBUTING](../../CONTRIBUTING.md)), Issues for all work (the brief's rule; the team narrowed it to defects found after code exists, see AGENTS.md rule 9, and still has to confirm that), ≥1 review per PR, release tags and a changelog.
 - CI on every PR runs build, lint, tests, secret scanning, SKILL.md validation, and brain validation (schema and broken links).
 
 ## Testing and quality

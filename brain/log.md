@@ -31,4 +31,5 @@ Format: `- YYYY-MM-DD | <skill or manual> | <author> | <what changed> | <PR/issu
 - 2026-11-27 | manual (AI-assisted) | Sasipreetam Sajja | Revised [[similarity-tfidf-cosine]], [[youtube-ids-and-errors]], [[youtube-quota-costs]] and [[2026-11-27-lane-b-stage-1-2]] after Lane A/C review | #8
 - 2026-11-26 | manual (AI-assisted session) | Sushmit Biswas | Added [[2026-11-26-stage-1-sushmit]] (Stage 1 SRS formatting, Lane A split, research notes) | brain/sushmit-stage1-ai-session
 - 2026-11-28 | manual (AI-assisted session) | Sushmit Biswas | Added [[2026-11-28-stage-2-sushmit]] (Stage 2 testing/CI ADRs, local-check skill, and ADR coordination) | #12
+- 2026-11-28 | manual (AI-assisted) | Het Chavadia | Added [[2026-11-28-lane-c-config-playlist-core]] | feat/lane-c-config-playlist-core
 - 2026-11-28 | manual (AI-assisted) | Sasipreetam Sajja | Added [[2026-11-28-lane-b-implementation]] | lane-b/implementation

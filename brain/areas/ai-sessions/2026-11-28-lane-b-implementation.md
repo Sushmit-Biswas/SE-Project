@@ -24,7 +24,7 @@ Available TypeScript compiler type-checked the source and independent Node tests
 
 ## What failed or was changed
 
-Locked npm dependencies were not available offline. Exact repository CI, live API and cross-lane integration are not verified. Production Windows ACL verification is a required injected dependency; live policy interpretation remains subject to ADR-0011 review. See implementation handoff for remaining checks.
+Locked npm dependencies were not available offline. Exact repository CI, live API and cross-lane integration are not verified. PR #17 review: aligned Windows quota folder handling with ADR-0003; a stricter ACL verifier is optional, and inherited ACLs are best effort. Added regression coverage for default construction and explicit Windows verifier rejection. live policy interpretation remains subject to ADR-0011 review. See implementation handoff for remaining checks.
 
 ## Human review
 

@@ -4,10 +4,10 @@ Owner: Sasipreetam Sajja (BT2024124). Implementation of ADRs 0010–0013, subjec
 
 ## Imports and assembly
 
-Import the public port, classes and types from `src/lane-b/index.ts` (ESM `.js` imports in TypeScript). A server factory should construct one `QuotaTracker` per process and pass the app folder resolved by Lane C. On Windows the tracker requires an injected `verifyWindowsFolder` function that actually verifies the per-user owner-only ACL; it fails closed without it. The production ACL verifier is an integration dependency, not provided by this patch. Tests use a trusted temporary-folder stub only. On POSIX the tracker checks ownership and enforces mode 0700/0600 for its directory and newly written files.
+Import the public port, classes and types from `src/lane-b/index.ts` (ESM `.js` imports in TypeScript). A server factory should construct one `QuotaTracker` per process and pass the app folder resolved by Lane C. On Windows the tracker follows ADR-0003 and relies on the inherited ACL of the trusted per-user app folder supplied by Lane C (or an isolated test temporary directory). It rejects non-directories and symbolic links. An optional `verifyWindowsFolder` callback can enforce stricter ACL checks; a rejection fails closed. Default behavior is best effort and does not independently audit ACLs. On POSIX the tracker checks ownership and enforces mode 0700/0600 for its directory and newly written files.
 
 ```ts
-const quota = new QuotaTracker(appFolder, { search: 100, general: 10000 }, Date.now, verifyWindowsFolder);
+const quota = new QuotaTracker(appFolder, { search: 100, general: 10000 }, Date.now);
 const provider = new LiveProvider({
   quota,
   apiKey: () => config.apiKey,
@@ -16,7 +16,7 @@ const provider = new LiveProvider({
 const discovery = new DiscoveryService(provider);
 ```
 
-`appFolder`, `verifyWindowsFolder`, `config` and `auth` above are provided by server integration, not globals. API key/token callbacks must use the approved configuration/auth flow. Pass an explicit opaque authorization reference for account methods. In test mode construct `FixtureProvider` with synthetic data instead; do not read real credentials. The public methods use API-key context; `playlistItems` uses OAuth when an authorization reference is supplied. Keep public discovery contexts separate from account contexts.
+`appFolder`, `config` and `auth` above are provided by server integration, not globals. API key/token callbacks must use the approved configuration/auth flow. Pass an explicit opaque authorization reference for account methods. In test mode construct `FixtureProvider` with synthetic data instead; do not read real credentials. The public methods use API-key context; `playlistItems` uses OAuth when an authorization reference is supplied. Keep public discovery contexts separate from account contexts.
 
 ## Lane A tool registration
 
@@ -32,4 +32,4 @@ After confirmation and local validation, reserve `50 + 50 * videoCount + 2` gene
 
 ## Validation and limitations
 
-Run `npm ci`, format only `src/lane-b` and `tests/lane-b`, then `npm run check`. Tests use fixture data and injected fetch responses only. No real API calls or credentials. Independent Node test run and TypeScript 5.8 type check used here because repository-locked dependencies were unavailable; exact Vitest/ESLint/Prettier/TypeScript 6 CI still needs to run. Cross-process lock implementation uses exclusive file creation; tests exercise separate tracker instances, not spawned processes. Production Windows ACL verification, crash/stale-lock recovery procedure, live API/OAuth, MCP-level integration and team review remain outstanding. No claim of end-to-end completion.
+Run `npm ci`, format only `src/lane-b` and `tests/lane-b`, then `npm run check`. Tests use fixture data and injected fetch responses only. No real API calls or credentials. Independent Node test run and TypeScript 5.8 type check used here because repository-locked dependencies were unavailable; exact Vitest/ESLint/Prettier/TypeScript 6 CI still needs to run. Cross-process lock implementation uses exclusive file creation; tests exercise separate tracker instances, not spawned processes. Independent Windows ACL auditing, crash/stale-lock recovery procedure, live API/OAuth, MCP-level integration and team review remain outstanding. No claim of end-to-end completion.
