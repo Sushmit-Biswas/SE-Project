@@ -1,4 +1,4 @@
-# ADR-0006: Provider interface and fixture boundary
+# ADR-0010: Provider interface and fixture boundary
 
 - **Date:** 2026-11-27
 - **Requirements:** FR-01, FR-02, FR-03, FR-10, FR-13, FR-14, NFR-05
