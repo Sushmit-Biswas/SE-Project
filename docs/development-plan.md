@@ -2,7 +2,7 @@
 
 Development plan and task breakdown (SE-4, PR-02). Requirement IDs refer to the [SRS](srs/SRS.md). Lanes follow each member's SRS review focus (SRS §1.5).
 
-> **Deadlines:** to be added. Each stage will get a GitHub milestone.
+> **Deadlines:** to be added. Status below is as of 2026-11-28.
 
 ## Lanes
 
@@ -12,7 +12,7 @@ Development plan and task breakdown (SE-4, PR-02). Requirement IDs refer to the 
 | **B** | Sasipreetam Sajja | YouTube provider, input handling, discovery and similarity, quota |
 | **C** | Het Chavadia | OAuth sign-in and the full playlist workflow |
 
-Lane A is shared, but each of its issues names **one** owner, and each member commits their own work under their own git identity (SB-6, PR-03). Integration tasks (`FR-04`, `FR-05`, `SK-02`) remain shared between Sushmit and Muawiyah and will be split one owner per issue in Stage 2.
+Lane A is shared, but each of its tasks names **one** owner, and each member commits their own work under their own git identity (SB-6, PR-03). Integration tasks (`FR-04`, `FR-05`, `SK-02`) remain shared between Sushmit and Muawiyah and will be split one owner per task in Stage 2. Tasks are tracked in this plan and in pull requests. Issues are opened only for defects found after code exists (see [CONTRIBUTING](../CONTRIBUTING.md) and AGENTS.md rule 9). The SDLC brief asks for issues for all work, so the team still has to confirm this rule.
 
 ## Stage 1: Requirements
 
@@ -20,26 +20,26 @@ Lane A is shared, but each of its issues names **one** owner, and each member co
 | --- | --- | --- |
 | SRS v1.1 (FR, NFR, SK) | Team | ✅ Submitted |
 | Repo, CI skeleton, AGENTS.md, brain vault, brain-ingest skill | Het | ✅ Done |
-| Research notes, 4 per member (see [stage-1-requirements](../brain/projects/stage-1-requirements.md)) | Everyone | ⏳ |
-| Stage 1 review note (SB-2) | TBD | ⏳ |
+| Research notes, 4 per member (see [stage-1-requirements](../brain/projects/stage-1-requirements.md)) | Everyone | ✅ 12 merged (Het, Sushmit, Sasipreetam). Muawiyah's 4 are in PR #14 |
+| Stage 1 review note (SB-2) | Muawiyah | 🔍 In PR #14 |
 
 **Deadline:** TBD
 
 ## Stage 2: Design
 
-| Work | Lane |
-| --- | --- |
-| Architecture doc and UML/ER diagrams (SE-2); each lane contributes diagrams for its area | A (Muawiyah lead; Sushmit testing/security) |
-| This plan: task breakdown and GitHub issues (SE-4) | A (Sushmit + Muawiyah) |
-| ADRs: MCP SDK and transport, tool schemas, error model | A (Muawiyah) |
-| ADRs: test strategy and fixtures, live-API CI budget | A (Sushmit) |
-| ADRs: provider interface (SE-6), similarity method, quota tracker, caching | B |
-| ADRs: OAuth and token storage, config and secrets, saved proposals | C |
-| Skills `brain-query`, `brain-refine` (SK-03) | A (Muawiyah) |
-| Skill `local-check` v1 (SK-01) | A (Sushmit) |
-| SRS §9 open decision: check current quota costs, OAuth scopes, data-retention rules | B |
-| SRS §9 open decision: choose and test the demo MCP client and its confirmation UI | C |
-| SRS §9 open decision: record the reference machine for performance measurements | A (Sushmit) |
+| Work | Lane | Status |
+| --- | --- | --- |
+| Architecture doc and UML/ER diagrams (SE-2); each lane contributes diagrams for its area | A (Muawiyah lead; Sushmit testing/security) | ⏳ Lane A overview not started. Lane B and C diagrams merged |
+| This plan: task breakdown (SE-4), tracked here and in PRs, not as issues | A (Sushmit + Muawiyah) | ✅ This file |
+| ADRs: MCP SDK and transport, tool schemas, error model | A (Muawiyah) | ⏳ Not started |
+| ADRs: test strategy and fixtures, live-API CI budget | A (Sushmit) | 🔍 PRs #12 and #13 |
+| ADRs: provider interface (SE-6), similarity method, quota tracker, caching | B | ✅ Merged (PR #8). Renumbering in PR #15 |
+| ADRs: OAuth and token storage, config and secrets, saved proposals, playlist rules | C | ✅ Merged (PR #2, PR #9) |
+| Skills `brain-query`, `brain-refine` (SK-03) | A (Muawiyah) | 🔍 PR #14 |
+| Skill `local-check` v1 (SK-01) | A (Sushmit) | 🔍 PR #10 |
+| SRS §9 open decision: check current quota costs, OAuth scopes, data-retention rules | B | ✅ Merged (PR #8) |
+| SRS §9 open decision: choose and test the demo MCP client and its confirmation UI | C | ⏳ Not done |
+| SRS §9 open decision: record the reference machine for performance measurements | A (Sushmit) | ✅ Merged (PR #7) |
 
 **Deadline:** TBD
 
@@ -59,6 +59,8 @@ Lane A is shared, but each of its issues names **one** owner, and each member co
 | `propose_playlist` and the playlist-rules logic | FR-06, FR-07 | C |
 | Elicitation confirmation, saved proposals (30-minute expiry, single use) | FR-08 | C |
 | `create_playlist` (channel check, availability re-check, partial failures) | FR-09 | C |
+
+**Started 2026-11-28 (Lane C, `feat/lane-c-config-playlist-core`):** the parts that need no other lane: app paths, config loader and redaction (ADR-0003), playlist rules and selection (ADR-0005), and the proposal store (ADR-0004). OAuth, the confirmer and both tools wait for Lane A's CLI layout and Lane B's provider and quota tracker.
 
 ### Order of work
 1. **Provider interface and mock provider (B)** and the **server core (A)** come first. Everything else depends on them.
