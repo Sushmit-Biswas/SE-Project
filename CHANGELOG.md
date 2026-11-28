@@ -34,3 +34,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - ADR-0004 and ADR-0005: cleanup keeps files younger than one minute, and a duplicate is counted first. Development plan now shows stage status.
 - Issue rule: issues are opened only for defects found after the code exists (`CONTRIBUTING.md`, `AGENTS.md`).
 - Moved course briefs to `docs/course/` and the SRS to `docs/srs/`.
+
+### Fixed
+
+- Proposal claim: concurrent claims could both succeed on Windows, so one confirmation could create two playlists. The claim now uses an exclusive lock file, then renames (#20).
