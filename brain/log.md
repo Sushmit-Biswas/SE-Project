@@ -41,3 +41,4 @@ Format: `- YYYY-MM-DD | <skill or manual> | <author> | <what changed> | <PR/issu
 - 2026-11-28 | manual (AI-assisted) | Het Chavadia | Added [[2026-11-28-lane-c-auth-core]] | feat/lane-c-auth-service
 - 2026-11-28 | manual (AI-assisted) | Het Chavadia | Added [[2026-11-28-proposal-claim-fix]] | fix/proposal-claim-lock
 - 2026-11-28 | manual (AI-assisted) | Sasipreetam Sajja | Added [[2026-11-28-lane-b-implementation]] | lane-b/implementation
+- 2026-11-28 | manual (AI-assisted) | Het Chavadia | Added [[2026-11-28-lane-c-playlist-workflow]] | feat/lane-c-playlist-workflow
