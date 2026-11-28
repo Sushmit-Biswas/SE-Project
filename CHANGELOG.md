@@ -28,6 +28,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - ADR-0007: Live-API CI separation, secret boundaries, and 500-unit / 5-search quota cap.
 - `local-check` Agent Skill (`skills/local-check/SKILL.md`, SK-01) for offline build, test, and read-only tool verification.
 - Lane C code: app paths, config loader, redaction and stderr logger (ADR-0003), playlist rules and greedy selection (ADR-0005), and the proposal store with atomic single-use claim (ADR-0004), with tests. OAuth, the confirmer and the tools are not included yet.
+- Demo MCP client check (`docs/design/demo-client-check.md`, SRS §9): form-mode elicitation tested with an SDK client and headless Claude Code, plus the SDK timeout finding. The interactive check is still to do.
 
 ### Changed
 

@@ -38,7 +38,7 @@ Lane A is shared, but each of its tasks names **one** owner, and each member com
 | Skills `brain-query`, `brain-refine` (SK-03) | A (Muawiyah) | 🔍 PR #14 |
 | Skill `local-check` v1 (SK-01) | A (Sushmit) | ✅ Merged (PR #10) |
 | SRS §9 open decision: check current quota costs, OAuth scopes, data-retention rules | B | ✅ Merged (PR #8) |
-| SRS §9 open decision: choose and test the demo MCP client and its confirmation UI | C | ⏳ Not done |
+| SRS §9 open decision: choose and test the demo MCP client and its confirmation UI | C | 🔍 Headless and SDK checks done, interactive check pending ([demo-client-check](design/demo-client-check.md)) |
 | SRS §9 open decision: record the reference machine for performance measurements | A (Sushmit) | ✅ Merged (PR #7) |
 
 **Deadline:** TBD
