@@ -1,6 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import type { Logger } from "../config/redact.js";
+import { ToolRegistry } from "./registry.js";
 
 export interface CoreServerDependencies {
   logger: Logger;
@@ -8,6 +9,7 @@ export interface CoreServerDependencies {
 
 export interface CoreServer {
   server: McpServer;
+  tools: ToolRegistry;
   close(): Promise<void>;
 }
 
@@ -19,9 +21,11 @@ export function createServer(deps: CoreServerDependencies): CoreServer {
 
   deps.logger.info("MCP server created");
 
+  const tools = new ToolRegistry(server);
   let closePromise: Promise<void> | undefined;
   return {
     server,
+    tools,
     close() {
       closePromise ??= (async () => {
         deps.logger.info("MCP server closing");
@@ -44,3 +48,5 @@ export async function connectServer(core: CoreServer, transport: Transport): Pro
     throw error;
   }
 }
+
+export { ToolRegistry };
