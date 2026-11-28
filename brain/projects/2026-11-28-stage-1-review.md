@@ -4,7 +4,7 @@ type: review
 author: Muawiyah Surve
 created: 2026-11-28
 tags: [stage-1, review, sdlc]
-status: draft-for-team-review
+status: submitted-live-pr
 requirements: [SB-2, PR-01, PR-02, PR-03, PR-04, PR-05, SK-03]
 ---
 
@@ -21,7 +21,7 @@ requirements: [SB-2, PR-01, PR-02, PR-03, PR-04, PR-05, SK-03]
 - Lane A's four research topics had no notes in the repository snapshot when this review began.
 - Several Stage 2 decisions and design artifacts were either provisional or not yet recorded for Lane A.
 - The SRS has open decisions and some designs are dependent on selecting/verifying an MCP client and SDK compatibility.
-- GitHub ownership, member-specific commits, PR review/approval and merge status cannot be verified from a ZIP snapshot; these must be completed by the actual contributors in GitHub.
+- GitHub ownership, member-specific commits, PR review/approval and merge status for this work are tracked in live PR #14; final merge approval remains with the team.
 
 ## Improvements for Stage 2
 - Define the core server and provider/auth interfaces before implementing feature handlers.
@@ -34,18 +34,18 @@ requirements: [SB-2, PR-01, PR-02, PR-03, PR-04, PR-05, SK-03]
 ## Member 4 contribution (requirements review)
 The SRS review package records Member 4's review focus as Sections 6–10 and Appendices B–C. The revision history credits Member 4 with making NFRs and verification more measurable, expanding security and negative-test coverage, improving traceability and friction-pair analysis, and clarifying editable diagram sources versus rendered PNG previews. The final SRS revision retains Member 4's 0.4 review entry and describes the quality/testing/security/documentation focus in the team responsibility table. This is the requirements-review contribution; the later development-plan lane split is the implementation assignment and should be followed for Stage 2.
 
-## Research status in this snapshot
-- The 13 existing notes from other members are present in the repository snapshot.
-- Four Lane A notes were added as AI-assisted drafts: [[mcp-architecture]], [[mcp-typescript-sdk-stdio]], [[mcp-tool-annotations]], and [[agent-skills-format]].
-- The repository now contains 17 research notes, exceeding the minimum 10. Team member review, contributor-specific commits and PR/merge confirmation are still pending.
+## Research status for live PR #14
+- The 13 existing notes from other members are present in the repository.
+- Four Lane A notes were submitted in live PR #14: [[mcp-architecture]], [[mcp-typescript-sdk-stdio]], [[mcp-tool-annotations]], and [[agent-skills-format]].
+- The repository now contains 17 research notes, exceeding the minimum 10. Contributor-specific reviews and final team merge approval remain outstanding.
 
 ## Stage 1 exit checklist
 - [x] SRS and repo baseline exist
 - [x] Second Brain and ingest workflow exist
-- [x] At least 10 research-note files are present in this snapshot
-- [x] Member 4's four research-note drafts are present
-- [x] Stage 1 review note drafted (this file)
-- [ ] Human/member review and PRs completed under each contributor's Git identity
+- [x] At least 10 research-note files are present in the repository
+- [x] Member 4's four research-note submissions are present in live PR #14
+- [x] Stage 1 review documentation submitted in live PR #14
+- [ ] Human/member review and merge approval completed under each contributor's Git identity
 - [ ] Team confirms Stage 1 closure
 
 ## Related

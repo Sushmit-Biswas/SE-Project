@@ -16,8 +16,8 @@ Deliverables (from [[sdlc-course-requirements]] §Stage deliverables):
 - [x] AGENTS.md: [AGENTS.md](../../AGENTS.md)
 - [x] Repository and CI skeleton (`chore/stage1-setup` PR)
 - [x] brain-ingest skill: [SKILL.md](../../skills/brain-ingest/SKILL.md)
-- [x] **≥10 research notes present in the repository snapshot** (topic split below; member review/own-identity PRs remain pending)
-- [x] Stage 1 review note (draft for team review): [[2026-11-28-stage-1-review]]
+- [x] **≥10 research notes present in the repository** (topic split below; Lane A work is submitted in live PR #14)
+- [x] Stage 1 review documentation submitted in live PR #14: [[2026-11-28-stage-1-review]]
 
 ## Research topics: who ingests what
 
@@ -51,4 +51,4 @@ Each member uses **brain-ingest** for their own topics and commits under their o
 - [[index]]
 - [[2026-11-22-stage-1-repo-setup]]
 
-> **Review caveat (2026-11-28):** The checked boxes reflect files present in this working snapshot, not confirmed merged PRs or verified member-authored commits. Stage 1 closure still requires contributor review, PRs under each member identity, and team sign-off.
+> **Review caveat (2026-11-28):** The checked boxes reflect files submitted in live PR #14 and earlier member contributions. Final Stage 1 closure remains subject to contributor review, merge approval and team sign-off.
