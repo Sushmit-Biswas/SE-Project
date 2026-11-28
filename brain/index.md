@@ -12,6 +12,7 @@ Entry point for the team's knowledge base. Open this folder (`brain/`) as an Obs
 
 ## Projects (active, with deadlines)
 - [[stage-1-requirements]]: Stage 1 deliverables and research-topic split
+- [[2026-11-28-stage-1-review]]: Member 4 Stage 1 review and exit status
 
 ## Areas (ongoing)
 - [[sdlc-course-requirements]]: course process rules (SB, SE, TQ, AI policy, stages)
@@ -23,11 +24,17 @@ Entry point for the team's knowledge base. Open this folder (`brain/`) as an Obs
   - [[2026-11-28-stage-2-sushmit]]
   - [[2026-11-28-lane-c-config-playlist-core]]
   - [[2026-11-28-lane-c-auth-core]]
+  - [[2026-11-28-proposal-claim-fix]]
+  - [[2026-11-28-lane-b-implementation]]
 
 ## Resources (reference)
 - [[second-brain-method]]: PARA layout, brain skills, note conventions
 
 ## Inbox (unsorted; to be filed by brain-refine)
+- [[mcp-architecture]]: MCP host/server roles, capabilities, tools/resources/prompts and transport
+- [[mcp-typescript-sdk-stdio]]: official TypeScript SDK options and stdio protocol-stream rules
+- [[mcp-tool-annotations]]: tool input/output schemas, annotations as hints, server-side enforcement
+- [[agent-skills-format]]: Agent Skills format and progressive disclosure
 - [[mcp-elicitation-form-mode]]: MCP Elicitation form mode, the two spec revisions, and client support (FR-08)
 - [[oauth-pkce-loopback]]: Google OAuth for desktop apps, PKCE and the loopback listener (FR-10)
 - [[oauth-scopes-and-testing-mode]]: YouTube scopes, no incremental consent for desktop apps, 7-day Testing-mode tokens (FR-10)
@@ -48,3 +55,7 @@ _Empty._
 ## Outside the vault
 - [SRS v1.1](../docs/srs/SRS.md) · [ADRs](../docs/adr/) · [Traceability matrix](../docs/traceability.md) · [AGENTS.md](../AGENTS.md)
 - Skills: [brain-ingest](../skills/brain-ingest/SKILL.md)
+
+## Skills (Stage 2 drafts)
+- [brain-query](../skills/brain-query/SKILL.md): answer project questions from repo sources with evidence
+- [brain-refine](../skills/brain-refine/SKILL.md): organize and link the vault
