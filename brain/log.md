@@ -29,7 +29,15 @@ Format: `- YYYY-MM-DD | <skill or manual> | <author> | <what changed> | <PR/issu
 - 2026-11-27 | brain-ingest (AI-assisted) | Sasipreetam Sajja | Added [[youtube-ids-and-errors]] | #8
 - 2026-11-27 | manual (AI-assisted) | Sasipreetam Sajja | Added [[2026-11-27-lane-b-stage-1-2]] | #8
 - 2026-11-27 | manual (AI-assisted) | Sasipreetam Sajja | Revised [[similarity-tfidf-cosine]], [[youtube-ids-and-errors]], [[youtube-quota-costs]] and [[2026-11-27-lane-b-stage-1-2]] after Lane A/C review | #8
+
+- 2026-11-28 | brain-ingest (AI-assisted draft) | Muawiyah Surve | Added [[mcp-architecture]], [[mcp-typescript-sdk-stdio]], [[mcp-tool-annotations]], and [[agent-skills-format]] for Lane A Stage 1 research | #14
+- 2026-11-28 | manual (AI-assisted draft) | Muawiyah Surve | Added [[2026-11-28-stage-1-review]] and Stage 1 snapshot checklist updates | #14
+- 2026-11-28 | brain-refine (AI-assisted draft) | Muawiyah Surve | Added `skills/brain-query/SKILL.md` and `skills/brain-refine/SKILL.md` Stage 2 skill drafts | #14
+
 - 2026-11-26 | manual (AI-assisted session) | Sushmit Biswas | Added [[2026-11-26-stage-1-sushmit]] (Stage 1 SRS formatting, Lane A split, research notes) | brain/sushmit-stage1-ai-session
 - 2026-11-28 | manual (AI-assisted session) | Sushmit Biswas | Added [[2026-11-28-stage-2-sushmit]] (Stage 2 testing/CI ADRs, local-check skill, and ADR coordination) | #12
 - 2026-11-28 | manual (AI-assisted) | Het Chavadia | Added [[2026-11-28-lane-c-config-playlist-core]] | feat/lane-c-config-playlist-core
 - 2026-11-28 | manual (AI-assisted) | Het Chavadia | Added [[2026-11-28-demo-client-check]] | docs/demo-client-check
+- 2026-11-28 | manual (AI-assisted) | Het Chavadia | Added [[2026-11-28-lane-c-auth-core]] | feat/lane-c-auth-service
+- 2026-11-28 | manual (AI-assisted) | Het Chavadia | Added [[2026-11-28-proposal-claim-fix]] | fix/proposal-claim-lock
+- 2026-11-28 | manual (AI-assisted) | Sasipreetam Sajja | Added [[2026-11-28-lane-b-implementation]] | lane-b/implementation

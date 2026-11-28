@@ -1,10 +1,12 @@
 // Proposal store (ADR-0004 points 2, 3 and 6). One JSON file per proposal in `proposals/`.
 //
 // - The proposal ID is untrusted input. It must match the UUID pattern before any file access,
-//   and file names are only ever built as `<uuid>.json`, `<uuid>.used` or `<uuid>.tmp`.
+//   and file names are only ever built as `<uuid>.json`, `.used`, `.claim` or `.tmp`.
 // - Files are written atomically (temp file, then rename) with mode 0600.
-// - Single use: `claim` renames `<uuid>.json` to `<uuid>.used`. A rename within one folder is
-//   atomic, so of two concurrent claims only one succeeds. Only ENOENT means "not found".
+// - Single use: `claim` first creates `<uuid>.claim` with exclusive create (`wx`), which succeeds
+//   for exactly one caller on every platform. Only then does it rename `<uuid>.json` to
+//   `<uuid>.used`. A rename alone is not enough: on Windows it is a replacing move, so two
+//   concurrent renames can both succeed (issue #20).
 // - Cleanup is best effort, with no background process (see `sweep`).
 import { randomUUID } from "node:crypto";
 import { chmod, readdir, readFile, rename, stat, unlink, writeFile } from "node:fs/promises";
@@ -26,12 +28,12 @@ import {
 
 const UUID_SOURCE = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
 export const PROPOSAL_ID_PATTERN = new RegExp(`^${UUID_SOURCE}$`);
-const FILE_NAME_PATTERN = new RegExp(`^(${UUID_SOURCE})\\.(json|used|tmp)$`);
+const FILE_NAME_PATTERN = new RegExp(`^(${UUID_SOURCE})\\.(json|used|claim|tmp)$`);
 const VIDEO_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
 
 export const PROPOSAL_TTL_MS = 30 * 60 * 1000;
 export const MAX_OPEN_PROPOSALS = 20;
-/** `.used` and `.tmp` files younger than this may belong to another running process. */
+/** `.used`, `.claim` and `.tmp` files younger than this may belong to another running process. */
 export const STALE_FILE_MS = 60 * 1000;
 
 export interface ProposalStoreOptions {
@@ -131,31 +133,51 @@ export class ProposalStore {
 
   /**
    * Claims a proposal for use. Returns undefined for a malformed ID, a missing file, a proposal
-   * that was already claimed, and one that expired (including while a form was open). Any other
-   * error is thrown, nothing is created, and the proposal stays as it was.
+   * that is already claimed or was claimed before, and one that expired (including while a form
+   * was open). Any other error is thrown, nothing is created, and the proposal stays as it was.
+   *
+   * The claim is an exclusive-create lock file, because a rename alone can succeed twice on
+   * Windows (issue #20). The winner then renames the proposal to `.used`, so it can never be
+   * claimed again even after the lock file is gone.
    */
   async claim(id: string): Promise<ClaimedProposal | undefined> {
     if (!isValidProposalId(id)) return undefined;
-    const used = this.file(id, "used");
+    const lock = this.file(id, "claim");
     try {
-      await rename(this.file(id, "json"), used);
+      await writeFile(lock, "", { flag: "wx", mode: 0o600 });
     } catch (error) {
-      if (isErrno(error, "ENOENT")) return undefined;
+      // Already claimed by someone else, or the proposals folder does not exist yet.
+      if (isErrno(error, "EEXIST") || isErrno(error, "ENOENT")) return undefined;
       throw error;
     }
 
-    const text = await readIfPresent(used);
-    const proposal = text === undefined ? undefined : parseProposal(text, id);
-    if (proposal === undefined || this.isExpired(proposal)) {
-      await removeQuietly(used);
-      return undefined;
+    let claimed: ClaimedProposal | undefined;
+    try {
+      const used = this.file(id, "used");
+      try {
+        await rename(this.file(id, "json"), used);
+      } catch (error) {
+        if (isErrno(error, "ENOENT")) return undefined; // not found, expired or used before
+        throw error;
+      }
+      const text = await readIfPresent(used);
+      const proposal = text === undefined ? undefined : parseProposal(text, id);
+      if (proposal === undefined || this.isExpired(proposal)) {
+        await removeQuietly(used);
+        return undefined;
+      }
+      claimed = { proposal };
+      return claimed;
+    } finally {
+      // Every way out except a successful claim gives the lock back.
+      if (claimed === undefined) await bestEffortRemove(lock);
     }
-    return { proposal };
   }
 
-  /** Deletes the used file once the workflow ends, whether it succeeded or failed. */
+  /** Deletes the used file and the lock once the workflow ends, whether it succeeded or failed. */
   async release(claimed: ClaimedProposal): Promise<void> {
     await removeQuietly(this.file(claimed.proposal.id, "used"));
+    await removeQuietly(this.file(claimed.proposal.id, "claim"));
   }
 
   /**
@@ -217,7 +239,7 @@ export class ProposalStore {
   }
 
   /** The only place a proposal file name is built. The ID has been checked by the caller. */
-  private file(id: string, kind: "json" | "used" | "tmp"): string {
+  private file(id: string, kind: "json" | "used" | "claim" | "tmp"): string {
     if (!PROPOSAL_ID_PATTERN.test(id)) throw new Error("Invalid proposal ID.");
     return path.join(this.dir, `${id}.${kind}`);
   }
