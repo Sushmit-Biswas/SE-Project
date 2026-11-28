@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Lane B: reusable Windows ACL audit, isolated quota verification and bounded public read-only smoke runner with mocked regression coverage.
+
 - Stage 1 repository setup: AGENTS.md, CONTRIBUTING.md, README, PR and issue templates.
 - CI workflow: build, lint, format check, tests, gitleaks secret scan, SKILL.md validation and brain validation.
 - Empty TypeScript scaffold (Node 22, strict TS, ESLint, Prettier, Vitest).

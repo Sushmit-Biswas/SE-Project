@@ -27,6 +27,7 @@ Entry point for the team's knowledge base. Open this folder (`brain/`) as an Obs
   - [[2026-11-28-lane-c-auth-core]]
   - [[2026-11-28-proposal-claim-fix]]
   - [[2026-11-28-lane-b-implementation]]
+  - [[2026-11-28-lane-b-final-verification]]
 
 ## Resources (reference)
 - [[second-brain-method]]: PARA layout, brain skills, note conventions
