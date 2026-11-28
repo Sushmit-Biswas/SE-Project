@@ -78,6 +78,8 @@ Research findings that shape the decision (see the cited notes):
 - Confirm `youtube.readonly` is enough for liked videos, subscriptions and playlists.
 - The SRS asks the server to "explain how to sign in, allow playlist creation, and sign out" (§3.3). Confirm the team accepts that this is done through the commands and error messages above.
 
+- **Implementation note:** the authorization URL is never printed (point 6), so on a computer without a browser the sign-in fails with "could not open a browser". Decide whether a `--print-url` option is acceptable. The listener also refuses a request whose Host header is not the loopback address, and two sign-in problems that are not about a stored token (`SIGN_IN_FAILED`, `AUTH_UNAVAILABLE`) are added next to the three in point 5 for Lane A's error model.
+
 ## Brain notes cited (SB-3)
 
 - [Google OAuth 2.0 for desktop apps (PKCE and loopback redirect)](../../brain/inbox/oauth-pkce-loopback.md)
