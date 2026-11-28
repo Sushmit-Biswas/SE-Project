@@ -1,4 +1,4 @@
-# ADR-0009: Public metadata caching and retention
+# ADR-0013: Public metadata caching and retention
 
 - **Date:** 2026-11-27
 - **Requirements:** FR-12, NFR-01, NFR-02, NFR-03, FR-09

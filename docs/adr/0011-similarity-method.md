@@ -1,4 +1,4 @@
-# ADR-0007: Metadata similarity method
+# ADR-0011: Metadata similarity method
 
 - **Date:** 2026-11-27
 - **Requirements:** FR-02, FR-03, FR-04, NFR-03, NFR-04

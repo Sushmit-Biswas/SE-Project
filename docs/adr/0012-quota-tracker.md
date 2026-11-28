@@ -1,4 +1,4 @@
-# ADR-0008: Quota tracker and workflow budget
+# ADR-0012: Quota tracker and workflow budget
 
 - **Date:** 2026-11-27
 - **Requirements:** FR-11, FR-13, PR-04, NFR-04

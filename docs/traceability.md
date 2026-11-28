@@ -44,7 +44,7 @@ Legend: *Issue* = a defect issue, filled in only when a problem was found after 
 | [0003](adr/0003-config-and-secrets.md) | Configuration and secrets | NFR-01, NFR-02, FR-10, FR-13, FR-14 | [[mcp-server-config-and-secrets]], [[oauth-pkce-loopback]], [[oauth-scopes-and-testing-mode]] |
 | [0004](adr/0004-playlist-proposals-and-confirmation.md) | Playlist proposals and confirmed creation | FR-06 to FR-14, NFR-01 to NFR-03, NFR-06 | [[mcp-elicitation-form-mode]], [[youtube-playlist-write-api]], [[oauth-scopes-and-testing-mode]] |
 | [0005](adr/0005-playlist-rules-and-selection.md) | Playlist rules and video selection | FR-06, FR-07, FR-11, FR-13, NFR-03, NFR-04 | [[youtube-playlist-write-api]], [[mcp-elicitation-form-mode]] |
-| [0006](adr/0006-provider-interface.md) | Provider interface and fixture boundary | FR-01, FR-02, FR-03, FR-10, FR-13, FR-14, NFR-05 | [[youtube-api-read-methods]] |
-| [0007](adr/0007-similarity-method.md) | Metadata similarity method | FR-02, FR-03, FR-04, NFR-03, NFR-04 | [[similarity-tfidf-cosine]] |
-| [0008](adr/0008-quota-tracker.md) | Quota tracker and workflow budget | FR-11, FR-13, PR-04, NFR-04 | [[youtube-quota-costs]] |
-| [0009](adr/0009-caching.md) | Public metadata caching and retention | FR-12, NFR-01, NFR-02, NFR-03, FR-09 | [[youtube-api-read-methods]] |
+| [0010](adr/0010-provider-interface.md) | Provider interface and fixture boundary | FR-01, FR-02, FR-03, FR-10, FR-13, FR-14, NFR-05 | [[youtube-api-read-methods]] |
+| [0011](adr/0011-similarity-method.md) | Metadata similarity method | FR-02, FR-03, FR-04, NFR-03, NFR-04 | [[similarity-tfidf-cosine]] |
+| [0012](adr/0012-quota-tracker.md) | Quota tracker and workflow budget | FR-11, FR-13, PR-04, NFR-04 | [[youtube-quota-costs]] |
+| [0013](adr/0013-caching.md) | Public metadata caching and retention | FR-12, NFR-01, NFR-02, NFR-03, FR-09 | [[youtube-api-read-methods]] |
