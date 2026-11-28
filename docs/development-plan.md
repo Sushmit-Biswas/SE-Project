@@ -38,7 +38,7 @@ Lane A is shared, but each of its tasks names **one** owner, and each member com
 | Skills `brain-query`, `brain-refine` (SK-03) | A (Muawiyah) | 🔍 PR #14 |
 | Skill `local-check` v1 (SK-01) | A (Sushmit) | ✅ Merged (PR #10) |
 | SRS §9 open decision: check current quota costs, OAuth scopes, data-retention rules | B | ✅ Merged (PR #8) |
-| SRS §9 open decision: choose and test the demo MCP client and its confirmation UI | C | ⏳ Not done |
+| SRS §9 open decision: choose and test the demo MCP client and its confirmation UI | C | 🔍 Headless and SDK checks done, interactive check pending ([demo-client-check](design/demo-client-check.md)) |
 | SRS §9 open decision: record the reference machine for performance measurements | A (Sushmit) | ✅ Merged (PR #7) |
 
 **Deadline:** TBD
@@ -60,7 +60,7 @@ Lane A is shared, but each of its tasks names **one** owner, and each member com
 | Elicitation confirmation, saved proposals (30-minute expiry, single use) | FR-08 | C |
 | `create_playlist` (channel check, availability re-check, partial failures) | FR-09 | C |
 
-**Started 2026-11-28 (Lane C, `feat/lane-c-config-playlist-core`):** the parts that need no other lane: app paths, config loader and redaction (ADR-0003), playlist rules and selection (ADR-0005), and the proposal store (ADR-0004). OAuth, the confirmer and both tools wait for Lane A's CLI layout and Lane B's provider and quota tracker.
+**Started 2026-11-28 (Lane C, `feat/lane-c-config-playlist-core`):** the parts that need no other lane: app paths, config loader and redaction (ADR-0003), playlist rules and selection (ADR-0005), and the proposal store (ADR-0004). The OAuth core (`src/auth/`, ADR-0002) followed in a second PR. The `auth` command wiring waits for Lane A's CLI layout. The confirmer and both tools wait for Lane B's provider and quota tracker (PR #17) and Lane A's server core.
 
 ### Order of work
 1. **Provider interface and mock provider (B)** and the **server core (A)** come first. Everything else depends on them.

@@ -1,0 +1,45 @@
+# Scheduled and manual live YouTube Data API v3 verification (PR-04, TQ-5, ADR-0007/0011).
+# Never triggers on pull_request and never uses OAuth user tokens (NFR-01, NFR-02).
+name: Live API Check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-api-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  live-smoke:
+    name: Capped public read-only live check
+    runs-on: ubuntu-latest
+    env:
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      YOUTUBE_QUOTA_GENERAL_CAP: "500"
+      YOUTUBE_QUOTA_SEARCH_CAP: "5"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Run capped live smoke check (Stage 3 hook)
+        run: |
+          if [ -z "${YOUTUBE_API_KEY}" ]; then
+            echo "YOUTUBE_API_KEY repository secret is not configured yet; skipping live smoke run."
+            exit 0
+          fi
+          echo "Stage 3 live smoke check will run here with general cap=${YOUTUBE_QUOTA_GENERAL_CAP} and search cap=${YOUTUBE_QUOTA_SEARCH_CAP}."

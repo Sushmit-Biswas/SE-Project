@@ -182,7 +182,7 @@ describe("single use through an atomic claim (ADR-0004 point 6)", () => {
     const saved = await store().save(sample());
     const claimed = await store().claim(saved.id);
     expect(claimed?.proposal).toEqual(saved);
-    expect(await names()).toEqual([`${saved.id}.used`]);
+    expect(await names()).toEqual([`${saved.id}.claim`, `${saved.id}.used`]);
     expect(await store().load(saved.id)).toBeUndefined();
     expect(await store().claim(saved.id)).toBeUndefined();
   });
@@ -208,6 +208,40 @@ describe("single use through an atomic claim (ADR-0004 point 6)", () => {
     expect(await names()).toEqual([]);
   });
 
+  it("refuses a claim while another claim holds the lock, and leaves the proposal alone", async () => {
+    const saved = await store().save(sample());
+    await writeFile(path.join(dir, `${saved.id}.claim`), "");
+    expect(await store().claim(saved.id)).toBeUndefined();
+    expect(await names()).toEqual([`${saved.id}.claim`, `${saved.id}.json`]);
+    expect(await store().load(saved.id)).toBeDefined();
+  });
+
+  it("gives the lock back when the proposal is missing, so no .claim file is left", async () => {
+    const id = "11111111-1111-4111-8111-111111111111";
+    await mkdir(dir, { recursive: true });
+    expect(await store().claim(id)).toBeUndefined();
+    expect(await names()).toEqual([]);
+  });
+
+  it("gives the lock back when the proposal expired", async () => {
+    const saved = await store().save(sample());
+    now = START + PROPOSAL_TTL_MS + 1;
+    expect(await store().claim(saved.id)).toBeUndefined();
+    expect(await names()).toEqual([]);
+  });
+
+  it("answers 'not found' when the proposals folder does not exist yet", async () => {
+    expect(await store().claim("11111111-1111-4111-8111-111111111111")).toBeUndefined();
+  });
+
+  it("a used proposal cannot be claimed again even after the lock is released", async () => {
+    const saved = await store().save(sample());
+    const claimed = await store().claim(saved.id);
+    await store().release(claimed!);
+    expect(await store().claim(saved.id)).toBeUndefined();
+    expect(await names()).toEqual([]);
+  });
+
   it("answers an unknown but well-formed ID with 'not found'", async () => {
     await store().save(sample());
     expect(await store().claim("11111111-1111-4111-8111-111111111111")).toBeUndefined();
@@ -222,6 +256,7 @@ describe("single use through an atomic claim (ADR-0004 point 6)", () => {
     await writeFile(path.join(dir, `${id}.used`, "keep"), "x");
     await expect(store().claim(id)).rejects.toThrow();
     expect(await readFile(path.join(dir, `${id}.json`), "utf8")).toBe("{}");
+    expect(await names()).not.toContain(`${id}.claim`); // the lock is given back
   });
 });
 
@@ -299,19 +334,24 @@ describe("cleanup is best effort (ADR-0004 point 6)", () => {
     expect(old.id).not.toBe(fresh.id);
   });
 
-  it("removes stale .used and .tmp files but keeps recent ones", async () => {
+  it("removes stale .used, .claim and .tmp files but keeps recent ones", async () => {
     await mkdir(dir, { recursive: true });
     const stale = path.join(dir, "66666666-6666-4666-8666-666666666666.used");
     const staleTmp = path.join(dir, "77777777-7777-4777-8777-777777777777.tmp");
+    const staleClaim = path.join(dir, "99999999-9999-4999-8999-999999999999.claim");
     const recent = path.join(dir, "88888888-8888-4888-8888-888888888888.used");
-    for (const file of [stale, staleTmp, recent]) await writeFile(file, "{}");
+    const recentClaim = path.join(dir, "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.claim");
+    for (const file of [stale, staleTmp, staleClaim, recent, recentClaim])
+      await writeFile(file, "{}");
     const past = new Date(Date.now() - STALE_FILE_MS - 5_000);
-    await utimes(stale, past, past);
-    await utimes(staleTmp, past, past);
+    for (const file of [stale, staleTmp, staleClaim]) await utimes(file, past, past);
 
     await store().sweep();
 
-    expect(await names()).toEqual(["88888888-8888-4888-8888-888888888888.used"]);
+    expect(await names()).toEqual([
+      "88888888-8888-4888-8888-888888888888.used",
+      "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.claim",
+    ]);
   });
 
   it("does nothing when the folder does not exist yet", async () => {

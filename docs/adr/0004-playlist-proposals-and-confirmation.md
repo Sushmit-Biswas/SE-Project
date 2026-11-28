@@ -57,10 +57,10 @@ What the research adds (see the cited notes):
    - After `decline` or `cancel` the proposal stays open until it expires, so the user can ask again.
 
 6. **Single use through an atomic claim, and cleanup.**
-   - Claiming renames `<uuid>.json` to `<uuid>.used`. Within one directory a rename is atomic on local file systems, so of two concurrent attempts only one succeeds. The claim happens **before the first write call** (FR-08).
-   - Only a missing source file (`ENOENT`) means "not found, expired or already used". Any other error (for example a Windows sharing violation) is reported as a real error, nothing is created, and the proposal is left as it was. The read handle from step 1 is closed before the rename.
-   - The `.used` file is deleted when the workflow ends, whether it succeeded or failed. If the process dies after the claim, the proposal is gone on purpose and the user must propose again. The error text says so.
-   - **Cleanup is best effort, with no background process.** Expired files and leftover `.used` or `.tmp` files are deleted when the server starts, before each propose or create call, and whenever an expired file is read. A `.used` or `.tmp` file younger than one minute is kept, because another server process may still be using it (refined during implementation). A failed delete never fails the call. NFR-01 ("removed when expired or used") is therefore met at the next server activity. The files hold no account data, which limits what a leftover file can expose.
+   - Claiming first creates `<uuid>.claim` with exclusive create (`wx`), which succeeds for exactly one caller, also on Windows. The winner then renames `<uuid>.json` to `<uuid>.used`. A rename alone is not enough: on Windows it is a replacing move, so two concurrent renames can both succeed (defect [#20](https://github.com/Sushmit-Biswas/SE-Project/issues/20)). The claim happens **before the first write call** (FR-08).
+   - Only an existing lock (`EEXIST`) or a missing proposal file (`ENOENT`) means "not found, expired or already used". Any other error (for example a Windows sharing violation) is reported as a real error, nothing is created, and the proposal is left as it was. Every way out of `claim` except success deletes the lock again. The read handle from step 1 is closed before the rename.
+   - The `.used` and `.claim` files are deleted when the workflow ends, whether it succeeded or failed. If the process dies after the claim, the proposal is gone on purpose and the user must propose again. The error text says so.
+   - **Cleanup is best effort, with no background process.** Expired files and leftover `.used`, `.claim` or `.tmp` files are deleted when the server starts, before each propose or create call, and whenever an expired file is read. A `.used`, `.claim` or `.tmp` file younger than one minute is kept, because another server process may still be using it (refined during implementation). A failed delete never fails the call. NFR-01 ("removed when expired or used") is therefore met at the next server activity. The files hold no account data, which limits what a leftover file can expose.
 
 7. **Creation and partial failure.**
    - `playlists.insert` with `privacyStatus: private`, then one `playlistItems.insert` per video, **sequentially, in proposal order**.
@@ -94,7 +94,8 @@ What the research adds (see the cited notes):
 | **`create_playlist` takes only a saved proposal ID (chosen)** | What was confirmed is what is created. Injected text in a video title cannot change the list. Matches FR-08. | Needs a proposal store with expiry, cleanup and ID validation. |
 | `create_playlist` takes a full video list from the caller | No storage. | The caller, or text it read from a video, can change the list after the user saw it. Breaks NFR-03. |
 | Proposals only in memory | No files to protect. | Lost on restart, and the SRS says saved locally for 30 minutes. |
-| **Claim by atomic rename (chosen)** | Safe against two concurrent confirms, even from two processes. No lock library. | Relies on rename being atomic. Not guaranteed on network file systems. |
+| **Exclusive-create lock file, then rename (chosen)** | Safe against two concurrent confirms, even from two processes and on Windows. No lock library. | One more file per claim. Exclusive create is not guaranteed on network file systems. |
+| Claim by rename alone (first version) | One step. | A rename can succeed twice on Windows (defect #20). |
 | In-process flag or lock | Simple. | Does not protect against two server processes. |
 | **Run the checks before the confirmation (chosen)** | The user confirms the real list. | Spends 2 units even if the user declines. Differs from SRS Appendix A.4. |
 | Confirm first, check afterwards (as in A.4) | Spends nothing if the user declines. | The user may confirm a list that then shrinks, or be told "no channel" after saying yes. |
@@ -117,7 +118,7 @@ What the research adds (see the cited notes):
 - **Team decision:** is it right that `decline` and `cancel` keep the proposal open until expiry? The alternative is to delete it.
 - **Team decision:** store full video details in the proposal, or only IDs and rules (see options)? FR-12 limits how long public video details may be kept. Confirm that 30 minutes of titles and lengths is within YouTube's current rules.
 - Does best-effort cleanup (no background process) satisfy NFR-01's "removed when expired or used"? If not, add a timer inside the server.
-- What request timeout does the MCP SDK apply to the elicitation, and is it long enough for a person reviewing 15 videos? A timeout is safe (nothing is created) but would make the feature unusable. (UNVERIFIED)
+- ~~What request timeout does the MCP SDK apply to the elicitation?~~ Answered in the [demo client check](../design/demo-client-check.md): SDK 1.32.2 waits 60 seconds unless a `timeout` option is passed, so `create_playlist` passes an explicit one and reports a timeout as "no answer, nothing created". The same check defines the capability test: `form` declared, or an empty `elicitation` object; `url` only is refused.
 - The Claude Code docs say a question is cancelled in non-interactive runs (`claude -p`, Agent SDK). This affects how the FR-08 end-to-end tests are run (see the elicitation note).
 - Is `privacyStatus: private` accepted by `playlists.insert`? Where does `youtubeSignupRequired` appear? What does `channels.list mine=true` return for an account with no channel? All three need a live test (see the playlist write API note).
 - How long a `message` does the demo client display and let the user review? Test with a 15-video list.

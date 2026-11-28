@@ -28,9 +28,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - ADR-0007: Live-API CI separation, secret boundaries, and 500-unit / 5-search quota cap.
 - `local-check` Agent Skill (`skills/local-check/SKILL.md`, SK-01) for offline build, test, and read-only tool verification.
 - Lane C code: app paths, config loader, redaction and stderr logger (ADR-0003), playlist rules and greedy selection (ADR-0005), and the proposal store with atomic single-use claim (ADR-0004), with tests. OAuth, the confirmer and the tools are not included yet.
+- Demo MCP client check (`docs/design/demo-client-check.md`, SRS §9): form-mode elicitation tested with an SDK client and headless Claude Code, plus the SDK timeout finding. The interactive check is still to do.
+- Lane C auth core (`src/auth/`, ADR-0002): PKCE and loopback listener, token store, Google OAuth endpoints behind a port, and `AuthService` (login, status, logout, scope checks, in-memory access tokens). The `auth` command wiring waits for Lane A's CLI layout.
+- Lane B implementation: shared provider port, live and synthetic fixture adapters, input parsing, discovery services, quota reservations, public metadata cache and offline tests. MCP integration pending.
+- Stage 3 testing & CI base: synthetic/adversarial fixtures (`tests/fixtures/`), markdown validator tests (`tests/scripts/markdown.test.ts`), security/isolation tests (`tests/security/security-and-isolation.test.ts`), cross-lane discovery-to-proposal integration tests (`tests/integration/discovery-to-playlist.test.ts`), and weekly/manual `.github/workflows/live-api.yml` skeleton.
 
 ### Changed
 
 - ADR-0004 and ADR-0005: cleanup keeps files younger than one minute, and a duplicate is counted first. Development plan now shows stage status.
 - Issue rule: issues are opened only for defects found after the code exists (`CONTRIBUTING.md`, `AGENTS.md`).
 - Moved course briefs to `docs/course/` and the SRS to `docs/srs/`.
+
+### Fixed
+
+- Proposal claim: concurrent claims could both succeed on Windows, so one confirmation could create two playlists. The claim now uses an exclusive lock file, then renames (#20).

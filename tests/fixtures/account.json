@@ -1,0 +1,24 @@
+{
+  "myChannel": {
+    "id": "UCmySynth000000000000000",
+    "title": "Synthetic Learner Account",
+    "description": "Mock channel for offline account-scoped tests only.",
+    "uploadsPlaylistId": "UUmySynth000000000000000"
+  },
+  "likedVideoIds": ["vidTsMcp001", "vidTsMcp002", "vidTsMcp003"],
+  "subscriptionChannelIds": ["UCdevTools00000000000001", "UCdevTools00000000000002"],
+  "accountPlaylists": [
+    {
+      "id": "PL_SYNTHETIC_01",
+      "title": "MCP Study Queue",
+      "privacyStatus": "private",
+      "videoIds": ["vidTsMcp001", "vidTsMcp003", "vidUnkDur07"]
+    },
+    {
+      "id": "PL_SYNTHETIC_02",
+      "title": "Weekend Cooking",
+      "privacyStatus": "unlisted",
+      "videoIds": ["vidCook0009"]
+    }
+  ]
+}
