@@ -46,6 +46,8 @@ Legend: *Issue* = a defect issue, filled in only when a problem was found after 
 | [0005](adr/0005-playlist-rules-and-selection.md) | Playlist rules and video selection | FR-06, FR-07, FR-11, FR-13, NFR-03, NFR-04 | [[youtube-playlist-write-api]], [[mcp-elicitation-form-mode]] |
 | [0006](adr/0006-test-strategy-and-fixtures.md) | Test strategy, dependency injection, and fixture policy | FR-08, FR-13, FR-14, NFR-01..03, NFR-05, NFR-06, TQ-1..05, TQ-8 | [[testing-mcp-servers]], [[prompt-injection-tool-output]], [[youtube-developer-policies-data]] |
 | [0007](adr/0007-live-api-ci-budget.md) | Live-API CI separation, secret boundaries, and quota budget | PR-04, TQ-5, TQ-6, FR-11, FR-12, NFR-01, NFR-02 | [[ci-secret-scanning]], [[youtube-developer-policies-data]], [[sdlc-course-requirements]] |
+| [0008](adr/0008-mcp-sdk-transport-and-error-model.md) | MCP SDK, stdio transport, and server error model | FR-13, FR-14, NFR-01, NFR-02, NFR-03, NFR-05, NFR-06 | [[mcp-typescript-sdk-stdio]], [[mcp-architecture]] |
+| [0009](adr/0009-mcp-tool-schemas-registry-annotations-and-resources.md) | MCP tool schemas, registry, annotations, and resources | §3.1–§3.5, FR-01 to FR-08, FR-10, FR-13, FR-14, NFR-03, NFR-05 | [[mcp-tool-annotations]], [[mcp-architecture]], [[mcp-elicitation-form-mode]] |
 | [0010](adr/0010-provider-interface.md) | Provider interface and fixture boundary | FR-01, FR-02, FR-03, FR-10, FR-13, FR-14, NFR-05 | [[youtube-api-read-methods]] |
 | [0011](adr/0011-similarity-method.md) | Metadata similarity method | FR-02, FR-03, FR-04, NFR-03, NFR-04 | [[similarity-tfidf-cosine]] |
 | [0012](adr/0012-quota-tracker.md) | Quota tracker and workflow budget | FR-11, FR-13, PR-04, NFR-04 | [[youtube-quota-costs]] |
