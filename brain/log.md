@@ -29,3 +29,4 @@ Format: `- YYYY-MM-DD | <skill or manual> | <author> | <what changed> | <PR/issu
 - 2026-11-27 | brain-ingest (AI-assisted) | Sasipreetam Sajja | Added [[youtube-ids-and-errors]] | #8
 - 2026-11-27 | manual (AI-assisted) | Sasipreetam Sajja | Added [[2026-11-27-lane-b-stage-1-2]] | #8
 - 2026-11-27 | manual (AI-assisted) | Sasipreetam Sajja | Revised [[similarity-tfidf-cosine]], [[youtube-ids-and-errors]], [[youtube-quota-costs]] and [[2026-11-27-lane-b-stage-1-2]] after Lane A/C review | #8
+- 2026-11-28 | manual (AI-assisted) | Het Chavadia | Added [[2026-11-28-lane-c-config-playlist-core]] | feat/lane-c-config-playlist-core
