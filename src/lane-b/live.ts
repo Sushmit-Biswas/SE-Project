@@ -131,7 +131,13 @@ export class LiveProvider implements YouTubeProvider {
       if (!value || !value.trim() || /^\$\{.*\}$/.test(value)) throw new Error();
       if (account) headers.Authorization = `Bearer ${value}`;
       else url.searchParams.set("key", value);
-    } catch {
+    } catch (error) {
+      // A sign-in or settings problem has a fixed message that says what to do ("run `auth login`").
+      // It is passed on unchanged, so the user is not told only that authorization is unavailable
+      // (#29). It is matched by name because the provider must not import the auth module.
+      if (error instanceof Error && (error.name === "AuthError" || error.name === "ConfigError")) {
+        throw error;
+      }
       throw new ProviderFailure("auth", "Required YouTube authorization is unavailable");
     }
     const cost = methodCost(method);

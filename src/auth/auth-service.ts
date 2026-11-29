@@ -56,8 +56,8 @@ export class AuthService {
 
   /**
    * Signs in with a new full authorization (Google has no incremental consent for desktop
-   * apps). The new token replaces the old one, and the old refresh token is revoked on a best
-   * effort basis so tokens do not pile up toward Google's per-client limit.
+   * apps). The new token replaces the old one in the token file. The old refresh token is left
+   * alone, because revoking it made the new token fail in a live test (#29).
    */
   async login(access: Access): Promise<AuthStatus> {
     const clientId = await this.deps.config.get("oauthClientId");
@@ -110,15 +110,14 @@ export class AuthService {
       }
       const granted = response.scope.split(/\s+/).filter((scope) => scope !== "");
 
-      const previous = await this.deps.tokens.load();
+      // The old refresh token is not revoked. In the first live write test the new token stopped
+      // working right after the old one was revoked (#29). Only `logout` revokes. Old tokens
+      // expire on their own (7 days in Testing status).
       await this.deps.tokens.save({ refreshToken: response.refreshToken, scopes: granted });
       this.accessToken = {
         value: response.accessToken,
         expiresAt: this.clock() + response.expiresInSeconds * 1000,
       };
-      if (previous !== undefined && previous.refreshToken !== response.refreshToken) {
-        await this.deps.endpoints.revoke(previous.refreshToken).catch(() => undefined);
-      }
 
       if (!satisfies(granted, access)) {
         throw new AuthError(

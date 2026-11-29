@@ -46,4 +46,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- Sign-in: a second sign-in (for example `login --write` after `login`) revoked the old refresh token, and the new token then failed with `invalid_grant`, so `create_playlist` failed and the token file was deleted. The old token is no longer revoked on login. A failed token lookup now tells the user to sign in again, instead of a generic message (#29).
 - Proposal claim: concurrent claims could both succeed on Windows, so one confirmation could create two playlists. The claim now uses an exclusive lock file, then renames (#20).

@@ -45,3 +45,4 @@ Format: `- YYYY-MM-DD | <skill or manual> | <author> | <what changed> | <PR/issu
 - 2026-11-28 | manual (AI-assisted) | Sasipreetam Sajja | Added [[2026-11-28-lane-b-final-verification]] | lane-b/final-verification
 - 2026-11-29 | manual (AI-assisted session) | Sushmit Biswas | Added [[2026-11-29-stage-3-analytics-skills-e2e]] (`FR-04`, `FR-05`, `SK-02`, `TQ-3`, `TQ-7`, live-api hook) | feat/account-analytics-and-e2e
 - 2026-11-29 | manual (AI-assisted) | Het Chavadia | Added [[2026-11-29-lane-c-auth-cli]] (`FR-10`, `NFR-01`) | feat/lane-c-auth-cli
+- 2026-11-29 | manual (AI-assisted) | Het Chavadia | Added [[2026-11-29-login-revoke-fix]] (`FR-10`, #29) | fix/login-keeps-new-token

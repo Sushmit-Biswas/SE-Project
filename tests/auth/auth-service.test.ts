@@ -35,6 +35,9 @@ class FakeEndpoints implements OAuthEndpoints {
   };
   refreshResult: (() => Promise<TokenResponse>) | undefined;
   revokeFails = false;
+  /** Like Google: revoking one token of a grant invalidates every token of that grant (#29). */
+  revokeKillsGrant = false;
+  private grantDead = false;
   urls: string[] = [];
   private readonly real = new GoogleOAuthEndpoints();
 
@@ -52,11 +55,13 @@ class FakeEndpoints implements OAuthEndpoints {
   }
   async refresh(params: Parameters<OAuthEndpoints["refresh"]>[0]): Promise<TokenResponse> {
     this.refreshes.push(params);
+    if (this.grantDead) throw new OAuthEndpointError("invalid_grant", 400);
     if (this.refreshResult) return this.refreshResult();
     return { accessToken: "refreshed-access-not-real", expiresInSeconds: 3600 };
   }
   async revoke(token: string): Promise<void> {
     this.revoked.push(token);
+    if (this.revokeKillsGrant) this.grantDead = true;
     if (this.revokeFails) throw new OAuthEndpointError("network_error");
   }
 }
@@ -217,17 +222,26 @@ describe("login (write access)", () => {
     expect(result.scopes).toEqual([SCOPE_READONLY, SCOPE_WRITE]);
   });
 
-  it("replaces the old token and revokes the old refresh token", async () => {
+  it("replaces the old token and does not revoke it (#29)", async () => {
     await tokens.save({ refreshToken: "old-refresh-not-real", scopes: [SCOPE_READONLY] });
     await service().login("write");
     expect((await tokens.load())?.refreshToken).toBe(REFRESH);
-    expect(endpoints.revoked).toEqual(["old-refresh-not-real"]);
+    expect(endpoints.revoked).toEqual([]);
   });
 
-  it("still succeeds when revoking the old token fails", async () => {
-    await tokens.save({ refreshToken: "old-refresh-not-real", scopes: [SCOPE_READONLY] });
-    endpoints.revokeFails = true;
-    await expect(service().login("write")).resolves.toMatchObject({ signedIn: true });
+  it("leaves a token that still refreshes after a second sign-in (#29)", async () => {
+    endpoints.revokeKillsGrant = true;
+    await service().login("read");
+    endpoints.exchangeResult = {
+      accessToken: ACCESS,
+      expiresInSeconds: 3600,
+      refreshToken: "new-refresh-not-real",
+      scope: BOTH,
+    };
+    await service().login("write");
+    // A new service has no access token in memory, like the server started after the sign-in.
+    await expect(service().getAccessToken("write")).resolves.toBe("refreshed-access-not-real");
+    expect((await tokens.load())?.scopes).toEqual([SCOPE_READONLY, SCOPE_WRITE]);
   });
 
   it("reports missing write access when the user allowed read only, and keeps what was granted", async () => {
