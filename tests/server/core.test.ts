@@ -6,7 +6,7 @@ import { createLogger } from "../../src/config/redact.js";
 import { connectServer, createServer } from "../../src/server/server.js";
 import { createStdioTransport } from "../../src/server/stdio.js";
 import { ServerError, sanitizeServerError } from "../../src/server/errors.js";
-import { runCli, createShutdownHandler } from "../../src/index.js";
+import { runCli, createShutdownHandler, parseCliArgs, startServer } from "../../src/index.js";
 
 function loggerWith(output: string[] = []) {
   return createLogger({
@@ -154,5 +154,27 @@ describe("core MCP server", () => {
     await Promise.resolve();
 
     expect(write).toHaveBeenCalledWith("[error] MCP server shutdown failed\n");
+  });
+
+  it("parses --test-mode from CLI arguments", () => {
+    expect(parseCliArgs([])).toEqual({ testMode: false });
+    expect(parseCliArgs(["--test-mode"])).toEqual({ testMode: true });
+  });
+
+  it("logs test mode startup when testMode is enabled", async () => {
+    const output: string[] = [];
+    const running = await startServer({
+      logger: loggerWith(output),
+      testMode: true,
+      transportFactory: () =>
+        ({
+          start: async () => undefined,
+          close: async () => undefined,
+          send: async () => undefined,
+        }) as unknown as ReturnType<typeof createStdioTransport>,
+    });
+
+    expect(output).toContain("[info] MCP server starting in test mode\n");
+    await running.close();
   });
 });
