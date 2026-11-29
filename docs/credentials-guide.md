@@ -2,7 +2,7 @@
 
 How to set up the Google credentials the server needs, and where to keep them. This guide contains **no real keys, secrets or tokens**, and you must never add any to the repository, an issue, a chat message or an AI prompt. See [ADR-0003](adr/0003-config-and-secrets.md) for the design and [SRS §3.3](srs/SRS.md#33-authorization-and-configuration) for the requirement.
 
-Command and setting names (`auth login`, `YOUTUBE_API_KEY` and so on) are provisional until the server's command layout is fixed. The Google Cloud Console wording changes over time, so check the current screens if a step does not match.
+Until the server has its own command layout, run the commands below as `npm run auth -- <command>` (for example `npm run auth -- status`). Command and setting names may still change. The Google Cloud Console wording changes over time, so check the current screens if a step does not match.
 
 ## What you need
 
@@ -67,7 +67,7 @@ Create `config.json` in that folder with your own values:
 
 | Command | What it does |
 | --- | --- |
-| `auth login` | Opens your browser for read access (`youtube.readonly`). |
+| `auth login` | Opens your browser for read access (`youtube.readonly`). If no browser can be opened, it prints a link to open by hand on the same computer. |
 | `auth login --write` | A second, full sign-in that adds write access (`youtube.force-ssl`), needed only to create playlists. The command first explains what write access allows. |
 | `auth status` | Shows which settings are set or missing, where each came from, and which access you have. It never prints a value or token. |
 | `auth logout` | Revokes the sign-in and deletes the stored token. |
