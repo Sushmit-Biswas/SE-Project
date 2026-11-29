@@ -6,13 +6,29 @@ import type { Readable, Writable } from "node:stream";
 import type { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import type { Logger } from "./config/redact.js";
 import { createLogger, sanitizeForLog } from "./config/redact.js";
-import { connectServer, createServer } from "./server/server.js";
+import { connectServer, createServer, type ResourceDependencies } from "./server/server.js";
+import { createProductionRuntime } from "./server/production.js";
 import { createStdioTransport, type StdioTransportOptions } from "./server/stdio.js";
+
+export interface CliOptions {
+  testMode: boolean;
+}
+
+export function parseCliArgs(argv: readonly string[]): CliOptions {
+  return {
+    testMode: argv.includes("--test-mode"),
+  };
+}
 
 export interface StartServerOptions {
   stdin?: Readable;
   stdout?: Writable;
   logger?: Logger;
+  testMode?: boolean;
+  /** Overrides the production dependencies (tests). Default: real services, or sample data in test mode. */
+  resources?: ResourceDependencies;
+  /** Set false to start a bare server with no tools (tests of the core only). */
+  registerTools?: boolean;
   transportFactory?: (options: StdioTransportOptions) => StdioServerTransport;
 }
 
@@ -24,7 +40,13 @@ export async function startServer(options: StartServerOptions = {}): Promise<{
     createLogger({
       redact: (text) => sanitizeForLog(text, (value) => value),
     });
-  const core = createServer({ logger });
+  if (options.testMode) {
+    logger.info("MCP server starting in test mode");
+  }
+  const runtime = createProductionRuntime({ testMode: options.testMode ?? false, logger });
+  const core = createServer({ logger, resources: options.resources ?? runtime.resources });
+  core.resources.register();
+  if (options.registerTools !== false) runtime.registerTools(core);
 
   try {
     const transportFactory = options.transportFactory ?? createStdioTransport;
@@ -37,6 +59,7 @@ export async function startServer(options: StartServerOptions = {}): Promise<{
   } catch (error) {
     try {
       await core.close();
+      await runtime.cleanup();
     } catch {
       // Preserve the startup error; cleanup failure is secondary.
     }
@@ -44,7 +67,13 @@ export async function startServer(options: StartServerOptions = {}): Promise<{
   }
 
   return {
-    close: () => core.close(),
+    close: async () => {
+      try {
+        await core.close();
+      } finally {
+        await runtime.cleanup();
+      }
+    },
   };
 }
 
@@ -61,16 +90,23 @@ export function createShutdownHandler(
   };
 }
 
-export async function runCli(options: StartServerOptions = {}): Promise<void> {
+export async function runCli(
+  options: StartServerOptions = {},
+  argv: readonly string[] = process.argv.slice(2),
+): Promise<void> {
   const logger =
     options.logger ??
     createLogger({
       redact: (text) => sanitizeForLog(text, (value) => value),
     });
+  const cli = parseCliArgs(argv);
 
   let running: Awaited<ReturnType<typeof startServer>>;
   try {
-    running = await startServer(options);
+    running = await startServer({
+      ...options,
+      testMode: options.testMode ?? cli.testMode,
+    });
   } catch {
     logger.error("MCP server startup failed");
     return;
