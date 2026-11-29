@@ -5,7 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-11-29
+
 ### Added
+
+- Lane A: full MCP server integration (`src/server/production.ts`, `src/server/registry.ts`, `src/server/resources.ts`, `src/server/sample-data.ts`, `src/index.ts`) wiring all 7 tools (`summarise_video`, `find_similar_videos`, `find_similar_channels`, `get_recommendations`, `analyse_engagement`, `propose_playlist`, `create_playlist`), 2 read-only resources (`youtube://quota/status`, `youtube://videos/{id}`), `--test-mode` fixture isolation (FR-14), and `brain-query` / `brain-refine` evaluation tests (`tests/skills/brain-skills.test.ts`).
+- Stage 4: final traceability walk-through (`docs/traceability.md`), `--test-mode` stdio smoke verification, and `v1.0.0` release tag (PR-03, PR-05).
 
 - Lane C: `auth` commands (`login`, `login --write`, `status`, `logout`) as `npm run auth` (`src/auth/cli.ts`, ADR-0002). The sign-in link is printed only when no browser can be opened.
 - Lane B: reusable Windows ACL audit, isolated quota verification and bounded public read-only smoke runner with mocked regression coverage.
