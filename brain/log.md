@@ -42,3 +42,4 @@ Format: `- YYYY-MM-DD | <skill or manual> | <author> | <what changed> | <PR/issu
 - 2026-11-28 | manual (AI-assisted) | Het Chavadia | Added [[2026-11-28-proposal-claim-fix]] | fix/proposal-claim-lock
 - 2026-11-28 | manual (AI-assisted) | Sasipreetam Sajja | Added [[2026-11-28-lane-b-implementation]] | lane-b/implementation
 - 2026-11-28 | manual (AI-assisted) | Het Chavadia | Added [[2026-11-28-lane-c-playlist-workflow]] | feat/lane-c-playlist-workflow
+- 2026-11-29 | manual (AI-assisted session) | Sushmit Biswas | Added [[2026-11-29-stage-3-analytics-skills-e2e]] (`FR-04`, `FR-05`, `SK-02`, `TQ-3`, `TQ-7`, live-api hook) | feat/account-analytics-and-e2e
