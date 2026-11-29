@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Lane C: `auth` commands (`login`, `login --write`, `status`, `logout`) as `npm run auth` (`src/auth/cli.ts`, ADR-0002). The sign-in link is printed only when no browser can be opened.
 - Lane B: reusable Windows ACL audit, isolated quota verification and bounded public read-only smoke runner with mocked regression coverage.
 
 - Stage 1 repository setup: AGENTS.md, CONTRIBUTING.md, README, PR and issue templates.
