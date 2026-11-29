@@ -124,6 +124,19 @@ What the research adds (see the cited notes):
 - How long a `message` does the demo client display and let the user review? Test with a 15-video list.
 - How is the playlist title generated, and what length cap does YouTube enforce? Lane B (proposal tool) decides, after checking the API docs.
 
+## Implementation notes
+
+Decided while writing `src/playlist/` (`proposal-service.ts`, `confirmer.ts`, `create-workflow.ts`). They fill gaps in the points above and do not change them.
+
+- **Refusal or result.** A refusal before the claim throws (`PlaylistError`, `AuthError` or `ProviderFailure`, each with its own category). After the claim the outcome is always a `CreateResult`, so partial progress is never lost in an exception.
+- **Declined, cancelled, no answer.** Decline and cancel both give `CONFIRMATION_DECLINED`. A timeout or an error gives `CONFIRMATION_UNAVAILABLE`. In all three the proposal stays open, as point 5 says.
+- **The claim is the second expiry check.** `claim` refuses an expired proposal, so a proposal that expired while the form was open is refused before any write.
+- **Quota.** The whole cost is reserved with the tracker, and the same reservation is passed to every provider call, so each call consumes from it. What a dropped video did not use is released at the end. The availability re-check bypasses the provider cache.
+- **When `playlists.insert` fails.** A failure that came with an HTTP answer (invalid input, missing, auth, quota, rate limit) means the playlist was not created (`not_created`). A timeout, a transport failure or any other error means `outcome_unknown`. Both use up the proposal and are never retried.
+- **Per-video result.** `inserted`, `skipped` (dropped at the re-check), `failed` (with YouTube's short `reason`, or the failure category) and `not_attempted` (after a stop). The status is `partial` when any video failed or was not attempted, and `created` otherwise.
+- **Capability test.** Form support means `form` is declared, or the `elicitation` object is empty. `url` alone is refused. The adapter passes an explicit 5-minute timeout, because the SDK default is 60 seconds.
+- **Source video proposals** use Lane B's similar-videos discovery with its limit of 25. Topic proposals use at most two `search.list` pages of 50, then `videos.list`. A search hit that `videos.list` does not return counts as `unavailable`.
+
 ## Brain notes cited (SB-3)
 
 - [MCP Elicitation (form mode) and client support](../../brain/inbox/mcp-elicitation-form-mode.md)
