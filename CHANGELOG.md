@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- Playlist rules (ADR-0005, FR-07): videos shorter than 2 minutes are no longer proposed, which keeps Shorts and clips out (a smaller target or maximum video length lowers the minimum). A video that states no language is now kept when a language was requested, and the result and the confirmation dialog say the rule could not be checked for it. Before, a language such as `hi` often returned nothing. A video that states a different language is still dropped.
+
 ## [1.0.0] - 2026-11-29
 
 ### Added

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildTitle,
+  effectiveMinSeconds,
   filter,
   formatDuration,
   plan,
@@ -104,6 +105,7 @@ describe("filter: hard rules (FR-07)", () => {
       unavailable: 2,
       live_or_upcoming: 4,
       unknown_duration: 2,
+      too_short: 0,
       too_long: 0,
       language_mismatch: 0,
       duplicate: 0,
@@ -118,7 +120,7 @@ describe("filter: hard rules (FR-07)", () => {
     expect(dropped.too_long).toBe(1);
   });
 
-  it("drops a wrong or unknown language when one was requested", () => {
+  it("drops a video whose stated language differs, and keeps one that states none", () => {
     const { eligible: kept, dropped } = filter(
       [
         video(1, 10, { audioLanguage: "en-GB" }),
@@ -129,8 +131,27 @@ describe("filter: hard rules (FR-07)", () => {
       ],
       { language: "en" },
     );
-    expect(kept.map((v) => v.title)).toEqual(["Video 1", "Video 3"]);
-    expect(dropped.language_mismatch).toBe(3);
+    expect(kept.map((v) => v.title)).toEqual(["Video 1", "Video 3", "Video 4"]);
+    expect(dropped.language_mismatch).toBe(2);
+  });
+
+  it("drops videos shorter than the minimum, but keeps one of exactly that length", () => {
+    const { eligible: kept, dropped } = filter(
+      [
+        { ...video(1, 0), durationSeconds: 35 }, // a Short
+        { ...video(2, 0), durationSeconds: 119 },
+        { ...video(3, 0), durationSeconds: 120 },
+        video(4, 10),
+      ],
+      { minVideoSeconds: 120 },
+    );
+    expect(kept.map((v) => v.title)).toEqual(["Video 3", "Video 4"]);
+    expect(dropped.too_short).toBe(2);
+  });
+
+  it("sets no minimum when none is given", () => {
+    const { eligible: kept } = filter([{ ...video(1, 0), durationSeconds: 5 }], {});
+    expect(kept).toHaveLength(1);
   });
 
   it("ignores language when none was requested", () => {
@@ -237,6 +258,71 @@ describe("plan: the worked example in docs/design/lane-c-components.md", () => {
     const strict = plan({ ...input, targetMinutes: 180 }, candidates);
     expect(strict.videos.map((v) => v.title)).not.toContain("Video 1");
     expect(strict.videos.map((v) => v.title)).not.toContain("Video 4");
+  });
+});
+
+describe("plan: quality rules (minimum length, unknown language)", () => {
+  const short = (n: number, seconds: number): Candidate => ({
+    ...video(n, 0),
+    durationSeconds: seconds,
+  });
+
+  it("keeps Shorts and clips out of the playlist and counts them", () => {
+    const result = plan(base, [short(1, 20), short(2, 35), video(3, 10), short(4, 119)]);
+    expect(result.videos.map((v) => v.title)).toEqual(["Video 3"]);
+    expect(result.excluded.too_short).toBe(3);
+  });
+
+  it("never asks for more than the user's own limits", () => {
+    expect(effectiveMinSeconds({ targetMinutes: 60 })).toBe(120);
+    expect(effectiveMinSeconds({ targetMinutes: 1 })).toBe(60);
+    expect(effectiveMinSeconds({ targetMinutes: 60, maxVideoMinutes: 1 })).toBe(60);
+    expect(effectiveMinSeconds({ targetMinutes: 60, maxVideoMinutes: 5 })).toBe(120);
+  });
+
+  it("still builds a 1 minute playlist from a 1 minute video", () => {
+    const result = plan({ topic: "x", targetMinutes: 1 }, [short(1, 20), short(2, 60)]);
+    expect(result.videos.map((v) => v.title)).toEqual(["Video 2"]);
+  });
+
+  it("keeps a video that states no language and says the rule could not be checked", () => {
+    const result = plan({ ...base, language: "en" }, [
+      video(1, 10),
+      video(2, 10, { audioLanguage: undefined }),
+      video(3, 10, { audioLanguage: "fr" }),
+    ]);
+    expect(result.videos.map((v) => v.title)).toEqual(["Video 1", "Video 2"]);
+    expect(result.excluded.language_mismatch).toBe(1);
+    expect(result.notes).toContain(
+      "1 video states no language, so the language rule could not be checked for it.",
+    );
+  });
+
+  it("uses the plural in the language note", () => {
+    const result = plan({ ...base, language: "en" }, [
+      video(1, 10, { audioLanguage: undefined }),
+      video(2, 10, { audioLanguage: undefined }),
+    ]);
+    expect(result.notes).toContain(
+      "2 videos state no language, so the language rule could not be checked for them.",
+    );
+  });
+
+  it("adds no language note when no language was asked for or every video states one", () => {
+    expect(plan(base, [video(1, 10, { audioLanguage: undefined })]).notes).toEqual([
+      "Shorter than requested by 50 min.",
+    ]);
+    const stated = plan({ ...base, language: "en" }, [video(1, 10)]);
+    expect(stated.notes.some((note) => note.includes("no language"))).toBe(false);
+  });
+
+  it("does not count a dropped or unchosen video in the language note", () => {
+    const result = plan({ ...base, targetMinutes: 10, language: "en" }, [
+      video(1, 10),
+      video(2, 10, { audioLanguage: undefined }), // eligible but did not fit
+    ]);
+    expect(result.videos.map((v) => v.title)).toEqual(["Video 1"]);
+    expect(result.notes.some((note) => note.includes("no language"))).toBe(false);
   });
 });
 

@@ -8,6 +8,7 @@ import {
   MAX_TOPIC_LENGTH,
   MAX_VIDEOS,
   MIN_TARGET_MINUTES,
+  MIN_VIDEO_SECONDS,
   type Candidate,
   type EligibleCandidate,
   type ProposalRules,
@@ -136,6 +137,7 @@ export type DropReason =
   | "unavailable"
   | "live_or_upcoming"
   | "unknown_duration"
+  | "too_short"
   | "too_long"
   | "language_mismatch";
 
@@ -149,6 +151,7 @@ export function emptyCounts(): ExclusionCounts {
     unavailable: 0,
     live_or_upcoming: 0,
     unknown_duration: 0,
+    too_short: 0,
     too_long: 0,
     language_mismatch: 0,
     did_not_fit: 0,
@@ -156,7 +159,21 @@ export function emptyCounts(): ExclusionCounts {
   };
 }
 
+/**
+ * The shortest video a playlist may hold. It is `MIN_VIDEO_SECONDS`, but never more than the
+ * user's own target or maximum video length, so the fixed rule cannot contradict the user's.
+ */
+export function effectiveMinSeconds(
+  input: Pick<ValidatedInput, "targetMinutes" | "maxVideoMinutes">,
+): number {
+  const limits = [MIN_VIDEO_SECONDS, input.targetMinutes * 60];
+  if (input.maxVideoMinutes !== undefined) limits.push(input.maxVideoMinutes * 60);
+  return Math.min(...limits);
+}
+
 export interface FilterRules {
+  /** Videos shorter than this many seconds are dropped as `too_short`. No minimum when absent. */
+  minVideoSeconds?: number;
   maxVideoMinutes?: number;
   language?: string;
   /** IDs that must not appear, such as the source video. Counted as `duplicate`. */
@@ -179,6 +196,7 @@ export function filter(candidates: readonly Candidate[], rules: FilterRules = {}
     unavailable: 0,
     live_or_upcoming: 0,
     unknown_duration: 0,
+    too_short: 0,
     too_long: 0,
     language_mismatch: 0,
   };
@@ -187,7 +205,7 @@ export function filter(candidates: readonly Candidate[], rules: FilterRules = {}
   const maxSeconds = rules.maxVideoMinutes === undefined ? undefined : rules.maxVideoMinutes * 60;
 
   for (const candidate of candidates) {
-    const reason = dropReason(candidate, seen, maxSeconds, rules.language);
+    const reason = dropReason(candidate, seen, rules.minVideoSeconds, maxSeconds, rules.language);
     seen.add(candidate.videoId);
     if (reason !== undefined) {
       dropped[reason] += 1;
@@ -201,6 +219,7 @@ export function filter(candidates: readonly Candidate[], rules: FilterRules = {}
 function dropReason(
   candidate: Candidate,
   seen: ReadonlySet<string>,
+  minSeconds: number | undefined,
   maxSeconds: number | undefined,
   language: string | undefined,
 ): DropReason | undefined {
@@ -214,8 +233,14 @@ function dropReason(
   if (duration === undefined || !Number.isFinite(duration) || duration < 0) {
     return "unknown_duration";
   }
+  if (minSeconds !== undefined && duration < minSeconds) return "too_short";
   if (maxSeconds !== undefined && duration > maxSeconds) return "too_long";
-  if (language !== undefined && videoLanguage(candidate) !== language) return "language_mismatch";
+  // Only a language the video states and that differs breaks the rule. A video that states none
+  // is kept, and the result says so (ADR-0005 point 3).
+  if (language !== undefined) {
+    const declared = videoLanguage(candidate);
+    if (declared !== undefined && declared !== language) return "language_mismatch";
+  }
   return undefined;
 }
 
@@ -328,7 +353,7 @@ export function plan(
 ): PlaylistPlan {
   const rules = proposalRules(input, options);
 
-  const filterRules: FilterRules = {};
+  const filterRules: FilterRules = { minVideoSeconds: effectiveMinSeconds(input) };
   if (input.maxVideoMinutes !== undefined) filterRules.maxVideoMinutes = input.maxVideoMinutes;
   if (input.language !== undefined) filterRules.language = input.language;
   if (options.sourceVideoId !== undefined) filterRules.excludeVideoIds = [options.sourceVideoId];
@@ -342,6 +367,13 @@ export function plan(
   } else if (selection.shortfallSeconds > 0) {
     notes.push(`Shorter than requested by ${formatDuration(selection.shortfallSeconds)}.`);
   }
+  const unknownLanguage = countUnknownLanguage(input.language, eligible, selection.videos);
+  if (unknownLanguage > 0) {
+    notes.push(
+      `${unknownLanguage} ${unknownLanguage === 1 ? "video states" : "videos state"} no language, ` +
+        `so the language rule could not be checked for ${unknownLanguage === 1 ? "it" : "them"}.`,
+    );
+  }
 
   return {
     title: buildTitle(input, options.sourceTitle),
@@ -353,6 +385,17 @@ export function plan(
     notes,
     saveProposal: selection.videos.length > 0,
   };
+}
+
+/** How many chosen videos state no language, when the user asked for one. */
+function countUnknownLanguage(
+  language: string | undefined,
+  eligible: readonly EligibleCandidate[],
+  chosen: readonly ProposalVideo[],
+): number {
+  if (language === undefined) return 0;
+  const ids = new Set(chosen.map((video) => video.videoId));
+  return eligible.filter((c) => ids.has(c.videoId) && videoLanguage(c) === undefined).length;
 }
 
 function proposalRules(input: ValidatedInput, options: PlanOptions): ProposalRules {

@@ -134,7 +134,7 @@ describe("FR-08 confirmation message", () => {
       stored.videos.slice(1),
     );
     expect(message).toContain("each video at most 20 min");
-    expect(message).toContain("language en");
+    expect(message).toContain("language en (videos that state no language may be included)");
     expect(message).toContain("Total: 10 min, 1 video.");
     expect(message).toContain("no longer available (1)");
     expect(message).toContain(`- ${stored.videos[1]?.title ?? ""}`);

@@ -4,6 +4,11 @@
 export const MAX_VIDEOS = 15;
 export const MAX_TITLE_LENGTH = 100;
 export const MAX_TOPIC_LENGTH = 200;
+/**
+ * Videos shorter than this are never proposed (ADR-0005 point 3). It keeps Shorts and clips
+ * out of playlists. A smaller target or maximum video length lowers it, see `effectiveMinSeconds`.
+ */
+export const MIN_VIDEO_SECONDS = 120;
 export const MIN_TARGET_MINUTES = 1;
 export const MAX_TARGET_MINUTES = 180;
 
