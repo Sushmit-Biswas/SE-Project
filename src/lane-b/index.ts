@@ -5,3 +5,4 @@ export * from "./cache.js";
 export * from "./live.js";
 export * from "./fixture.js";
 export * from "./discovery.js";
+export * from "./windows-acl.js";
