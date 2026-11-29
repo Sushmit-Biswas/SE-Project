@@ -146,6 +146,50 @@ test("FR-13 typed reason and quota charge on error; no retry", () =>
     await assert.rejects(p.videosByIds(["invalid"], context()));
     assert.equal(calls, 1);
   }));
+test("a sign-in problem reaches the caller unchanged, with no quota spent (#29)", () =>
+  withQuota(async (q) => {
+    class AuthError extends Error {
+      readonly code = "TOKEN_EXPIRED_OR_REVOKED";
+      constructor() {
+        super("Your sign-in expired or was revoked. Run `auth login` again.");
+        this.name = "AuthError";
+      }
+    }
+    let calls = 0;
+    const p = new LiveProvider({
+      quota: q,
+      apiKey: () => "fixture-key",
+      accessToken: () => {
+        throw new AuthError();
+      },
+      fetch: async () => {
+        calls++;
+        return new Response("{}");
+      },
+    });
+    await assert.rejects(p.myChannel({ ...context(), authorization: "fixture-ref" }), {
+      name: "AuthError",
+      code: "TOKEN_EXPIRED_OR_REVOKED",
+      message: "Your sign-in expired or was revoked. Run `auth login` again.",
+    });
+    assert.equal(calls, 0);
+    assert.equal((await q.snapshot()).used.general, 0);
+  }));
+test("any other token failure stays the generic authorization message (#29)", () =>
+  withQuota(async (q) => {
+    const p = new LiveProvider({
+      quota: q,
+      apiKey: () => "fixture-key",
+      accessToken: () => {
+        throw new Error("secret-detail-not-real");
+      },
+      fetch: async () => new Response("{}"),
+    });
+    await assert.rejects(p.myChannel({ ...context(), authorization: "fixture-ref" }), {
+      category: "auth",
+      message: "Required YouTube authorization is unavailable",
+    });
+  }));
 test("FR-09 availability bypass and quota-free cache hit", () =>
   withQuota(async (q) => {
     let calls = 0;

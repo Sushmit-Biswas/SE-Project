@@ -27,7 +27,7 @@ Research findings that shape the decision (see the cited notes):
 
    Tools that need sign-in fail with a clear message naming the exact command to run (FR-10, FR-13). The command name is provisional until the project's CLI layout is fixed.
 
-2. **Two sign-ins, least privilege.** Normal use asks for `youtube.readonly` only. `auth login --write` runs a new full authorization with both scopes and prints, before opening the browser, what write access allows ("manage your YouTube account, including creating playlists"). The new token replaces the old one. The previous refresh token is revoked on a best-effort basis so tokens do not pile up toward the 100-token cap.
+2. **Two sign-ins, least privilege.** Normal use asks for `youtube.readonly` only. `auth login --write` runs a new full authorization with both scopes and prints, before opening the browser, what write access allows ("manage your YouTube account, including creating playlists"). The new token replaces the old one in the token file. The previous refresh token is **not** revoked (changed 2026-11-29, #29): in the first live write test the new token stopped working right after the old one was revoked, so every call failed with `invalid_grant` and the refresh path deleted the token file. Old tokens expire on their own (7 days in Testing status), and the 100-token cap is far away at this scale. Only `auth logout` revokes.
 
 3. **Flow details.**
    - Authorization code with PKCE, method `S256`, a fresh random `code_verifier` (43 to 128 characters) and a random `state` per attempt.
@@ -79,6 +79,7 @@ Research findings that shape the decision (see the cited notes):
 - The SRS asks the server to "explain how to sign in, allow playlist creation, and sign out" (§3.3). Confirm the team accepts that this is done through the commands and error messages above.
 
 - **Implementation note:** the authorization URL is never printed (point 6), so on a computer without a browser the sign-in fails with "could not open a browser". Decide whether a `--print-url` option is acceptable. The listener also refuses a request whose Host header is not the loopback address, and two sign-in problems that are not about a stored token (`SIGN_IN_FAILED`, `AUTH_UNAVAILABLE`) are added next to the three in point 5 for Lane A's error model.
+- **Provider error (#29):** a failed token lookup used to reach the user only as "Required YouTube authorization is unavailable". `LiveProvider` now passes an `AuthError` or `ConfigError` on unchanged, so the user sees the fixed message with the command to run. Any other failure keeps the generic message.
 
 ## Brain notes cited (SB-3)
 
