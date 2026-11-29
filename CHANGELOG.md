@@ -35,6 +35,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Lane B implementation: shared provider port, live and synthetic fixture adapters, input parsing, discovery services, quota reservations, public metadata cache and offline tests. MCP integration pending.
 - Stage 3 testing & CI base: synthetic/adversarial fixtures (`tests/fixtures/`), markdown validator tests (`tests/scripts/markdown.test.ts`), security/isolation tests (`tests/security/security-and-isolation.test.ts`), cross-lane discovery-to-proposal integration tests (`tests/integration/discovery-to-playlist.test.ts`), and weekly/manual `.github/workflows/live-api.yml` skeleton.
 - Lane C playlist workflow (`src/playlist/`, ADR-0004, ADR-0005): `ProposalService` (propose from a topic or a source video), the `Confirmer` port with an MCP elicitation adapter, and `CreatePlaylistWorkflow` (checks, confirmation, single-use claim, creation, partial-failure report), with offline tests. The MCP tools and the `video-to-playlist` skill wait for Lane A's server core.
+- Account analytics & Stage 3 tests/skills (`src/account/`, `skills/video-to-playlist/`, `tests/account/`, `tests/server/mcp-e2e.test.ts`, `tests/skills/skill-evals.test.ts`): `RecommendationService` (FR-04), `EngagementService` (FR-05), `video-to-playlist` Agent Skill (SK-02), `InMemoryTransport` MCP end-to-end tests across all 7 tools + resources (TQ-3), offline skill evaluations (TQ-7), and step-scoped live-API hook in `.github/workflows/live-api.yml` (TQ-5, PR-04).
 
 ### Changed
 

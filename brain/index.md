@@ -29,6 +29,7 @@ Entry point for the team's knowledge base. Open this folder (`brain/`) as an Obs
   - [[2026-11-28-lane-b-implementation]]
   - [[2026-11-28-lane-c-playlist-workflow]]
   - [[2026-11-28-lane-b-final-verification]]
+  - [[2026-11-29-stage-3-analytics-skills-e2e]]
 
 ## Resources (reference)
 - [[second-brain-method]]: PARA layout, brain skills, note conventions
@@ -57,7 +58,7 @@ _Empty._
 
 ## Outside the vault
 - [SRS v1.1](../docs/srs/SRS.md) · [ADRs](../docs/adr/) · [Traceability matrix](../docs/traceability.md) · [AGENTS.md](../AGENTS.md)
-- Skills: [brain-ingest](../skills/brain-ingest/SKILL.md)
+- Skills: [brain-ingest](../skills/brain-ingest/SKILL.md) · [local-check](../skills/local-check/SKILL.md) · [video-to-playlist](../skills/video-to-playlist/SKILL.md)
 
 ## Skills (Stage 2 drafts)
 - [brain-query](../skills/brain-query/SKILL.md): answer project questions from repo sources with evidence

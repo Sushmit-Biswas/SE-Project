@@ -19,7 +19,6 @@ jobs:
     name: Capped public read-only live check
     runs-on: ubuntu-latest
     env:
-      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       YOUTUBE_QUOTA_GENERAL_CAP: "500"
       YOUTUBE_QUOTA_SEARCH_CAP: "5"
     steps:
@@ -36,10 +35,16 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Run capped live smoke check (Stage 3 hook)
+      - name: Run capped public read-only live smoke check
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
           if [ -z "${YOUTUBE_API_KEY}" ]; then
             echo "YOUTUBE_API_KEY repository secret is not configured yet; skipping live smoke run."
             exit 0
           fi
-          echo "Stage 3 live smoke check will run here with general cap=${YOUTUBE_QUOTA_GENERAL_CAP} and search cap=${YOUTUBE_QUOTA_SEARCH_CAP}."
+          if [ ! -f "scripts/lane-b-final-check.mjs" ]; then
+            echo "scripts/lane-b-final-check.mjs is not present on this branch yet."
+            exit 1
+          fi
+          node scripts/lane-b-final-check.mjs --live
