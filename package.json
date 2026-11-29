@@ -10,6 +10,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "auth": "npm run build --silent && node dist/auth/cli.js",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

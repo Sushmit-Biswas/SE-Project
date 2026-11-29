@@ -78,7 +78,7 @@ Research findings that shape the decision (see the cited notes):
 - Confirm `youtube.readonly` is enough for liked videos, subscriptions and playlists.
 - The SRS asks the server to "explain how to sign in, allow playlist creation, and sign out" (§3.3). Confirm the team accepts that this is done through the commands and error messages above.
 
-- **Implementation note:** the authorization URL is never printed (point 6), so on a computer without a browser the sign-in fails with "could not open a browser". Decide whether a `--print-url` option is acceptable. The listener also refuses a request whose Host header is not the loopback address, and two sign-in problems that are not about a stored token (`SIGN_IN_FAILED`, `AUTH_UNAVAILABLE`) are added next to the three in point 5 for Lane A's error model.
+- **Implementation note (2026-11-29, `src/auth/cli.ts`):** the commands are built as `npm run auth -- <login|login --write|status|logout>`; a later server CLI can call `runAuthCli` unchanged. The authorization URL is printed, on stderr, only when no browser can be opened, so the user can open it by hand on the same computer. Nothing else about point 6 changes: the URL is never logged, and a browser that opens means nothing is printed. This answers the earlier `--print-url` question without a new option. `status` shows each setting as set or missing with its source, and the access held, never a value. The listener also refuses a request whose Host header is not the loopback address, and two sign-in problems that are not about a stored token (`SIGN_IN_FAILED`, `AUTH_UNAVAILABLE`) are added next to the three in point 5 for Lane A's error model.
 
 ## Brain notes cited (SB-3)
 

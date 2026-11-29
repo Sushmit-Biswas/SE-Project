@@ -30,6 +30,7 @@ Entry point for the team's knowledge base. Open this folder (`brain/`) as an Obs
   - [[2026-11-28-lane-c-playlist-workflow]]
   - [[2026-11-28-lane-b-final-verification]]
   - [[2026-11-29-stage-3-analytics-skills-e2e]]
+  - [[2026-11-29-lane-c-auth-cli]]
 
 ## Resources (reference)
 - [[second-brain-method]]: PARA layout, brain skills, note conventions
