@@ -1,3 +1,4 @@
+// src/server/registry.ts
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult, ToolAnnotations } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
@@ -22,11 +23,33 @@ export function mapDomainError(error: unknown): ServerError {
 
   if (!isRecord(error)) return sanitized;
 
+  // If error has a code string, handle PlaylistError and ConfigError via code mapping
+  if (typeof error.code === "string") {
+    const code = error.code;
+    const message = typeof error.message === "string" ? error.message : "Request failed.";
+    const playlistMap: Record<string, ServerError["category"]> = {
+      INVALID_INPUT: "invalid_input",
+      PROPOSAL_NOT_FOUND: "proposal_not_found_or_expired",
+      CONFIRMATION_UNAVAILABLE: "confirmation_required",
+      CONFIRMATION_DECLINED: "confirmation_declined",
+      NO_CHANNEL: "missing_data",
+      NO_AVAILABLE_VIDEOS: "missing_data",
+      QUOTA_TOO_LOW: "quota_exceeded",
+    };
+    const mapped = playlistMap[code];
+    if (mapped !== undefined) {
+      return new ServerError(mapped, message);
+    }
+    if (code.startsWith("CONFIG_")) {
+      return new ServerError("missing_configuration", message);
+    }
+  }
+
+  // Existing generic category mapping (ProviderFailure etc.)
   if (typeof error.category === "string") {
     const category = error.category;
     const message = typeof error.message === "string" ? error.message : "Provider request failed.";
     const reason = typeof error.reason === "string" ? error.reason : undefined;
-
     const categoryMap: Partial<Record<string, ServerError["category"]>> = {
       "invalid input": "invalid_input",
       missing: "missing_data",
@@ -44,6 +67,7 @@ export function mapDomainError(error: unknown): ServerError {
     }
   }
 
+  // AuthError mapping (existing)
   if (typeof error.code === "string") {
     const code = error.code;
     const authMap: Partial<Record<string, ServerError["category"]>> = {
@@ -60,6 +84,7 @@ export function mapDomainError(error: unknown): ServerError {
     }
   }
 
+  // Fallback to sanitized error
   return sanitized;
 }
 
