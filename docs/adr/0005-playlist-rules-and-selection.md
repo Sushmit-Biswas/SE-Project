@@ -1,6 +1,7 @@
 # ADR-0005: Playlist rules and video selection
 
 - **Date:** 2026-11-27
+- **Amended:** 2026-11-29 after the first live proposals: a minimum video length, and videos with no stated language are kept and flagged (points 3, 5 and 10)
 - **Requirements:** FR-06, FR-07, FR-11, FR-13, NFR-03, NFR-04
 - **Issue / PR:** `docs/design-config-and-playlist-flow`
 - **Related ADRs:** ADR-0004 (saving and confirming the proposal), Lane B's provider, similarity and quota ADRs
@@ -35,18 +36,22 @@ Fixed by the SRS: exactly one of topic or source video; a target of 1 to 180 min
 
 3. **Hard rules (FR-07).** A candidate is dropped, and counted under its reason, if any of these hold. They are never relaxed to fill the playlist. Each dropped candidate is counted once, under the first reason that applies, and `duplicate` is checked first (a repeated video ID is `duplicate` even if its first copy was dropped for another reason).
 
+   - **Minimum video length.** A fixed 120 seconds, not a user input, so the tool schema does not change. It is lowered to the user's own target or `maxVideoMinutes` when either is smaller (`min(120 s, target, maxVideoMinutes)`), so a 1-minute target or a 1-minute maximum can still be met and the fixed rule never contradicts the user's. `too_short` is checked after `unknown_duration` and before `too_long`.
+   - **Unknown language.** The language rule drops a video only when the video states a different language. A video with no language metadata cannot be shown to break the rule, so it is kept, and the result says the rule could not be checked for it (point 5). This is a deliberate reading of FR-07 ("shall not include videos that break the user's ... language choice") and it is a team decision, see the open items. It replaces the first version of this ADR, which dropped such videos: almost every video lacks the field, so a language request such as `hi` returned nothing. A language that is stated but wrong in the metadata cannot be detected by any rule. The confirmation dialog repeats the warning so the user can decline.
+
    | Reason | Rule |
    | --- | --- |
    | `unavailable` | The provider reports it as unavailable or private. |
    | `live_or_upcoming` | Live state is live or upcoming, or is unknown, or the duration is zero. |
    | `unknown_duration` | No duration. Lengths are needed to enforce the limits. |
+   | `too_short` | Shorter than the minimum video length (below). Keeps Shorts and clips out of playlists. |
    | `too_long` | Longer than `maxVideoMinutes`. |
-   | `language_mismatch` | A language was requested and the video's language (audio language first, then default language, primary subtag only) is different **or unknown**. |
+   | `language_mismatch` | A language was requested and the video **states** a language (audio language first, then default language, primary subtag only) that is different. A video that states no language is not dropped, see below. |
    | `duplicate` | The video ID is already in the candidates. |
 
 4. **Selection: greedy in rank order, target is a ceiling.** Walk the eligible candidates in order. Add a video if the running total plus its length does not exceed the target. Otherwise skip it and carry on, because a later, shorter video may still fit. Stop at 15 videos or when the total equals the target. The playlist keeps the candidate order. Skipped videos are counted as `did_not_fit` and, after 15, as `over_limit`.
 
-5. **Result (FR-06, SRS §3.5).** The result holds the proposal ID and expiry, the title, the rules used, the ordered videos (ID, title, length in seconds), the total, the shortfall against the target, and the counts of dropped videos by reason. It adds plain-language notes: "shorter than requested by N minutes" when the shortfall is above zero, and "no matching videos" when the list is empty. **An empty result saves no proposal**, so there is nothing to confirm or create. The tool never changes the account.
+5. **Result (FR-06, SRS §3.5).** The result holds the proposal ID and expiry, the title, the rules used, the ordered videos (ID, title, length in seconds), the total, the shortfall against the target, and the counts of dropped videos by reason. It adds plain-language notes: "shorter than requested by N minutes" when the shortfall is above zero, "no matching videos" when the list is empty, and, when a language was requested, "N videos state no language, so the language rule could not be checked for them" for the chosen videos that state none. The confirmation dialog shows the language rule with a fixed reminder that videos stating no language may be included. The stored proposal is unchanged, so it does not carry the count. **An empty result saves no proposal**, so there is nothing to confirm or create. The tool never changes the account.
 
 6. **Title.** Built by the server, not typed by the user: the topic, or the source video's title with a "Like:" prefix, followed by the target in minutes. It goes through the sanitising rules in ADR-0004, with a length cap of 100 characters (provisional). The user cannot rename it in the first version.
 
@@ -59,7 +64,9 @@ Fixed by the SRS: exactly one of topic or source video; a target of 1 to 180 min
 10. **Required tests.**
     - Boundaries: target 1 and 180, 0 and 181 rejected, exactly 15 videos, 16 candidates.
     - Both or neither of topic and source video, a bad language code, a bad maximum length.
-    - A live, upcoming and zero-length video, an unknown duration, an unknown language and an unavailable video are all dropped.
+    - A live, upcoming and zero-length video, an unknown duration and an unavailable video are all dropped.
+    - Minimum length: 35 s and 119 s dropped as `too_short`, exactly 120 s kept, and the minimum lowered by a 1-minute target or maximum.
+    - Language: a stated different language is dropped, a video that states none is kept and counted in the note (singular and plural), and no note appears when no language was requested.
     - The greedy skip: a long video skipped while a later short one fits.
     - The total never exceeds the target, no hard rule is relaxed to fill the list, and the order is the candidate order.
     - A shorter result is flagged with the right shortfall. An empty result saves no proposal.
@@ -76,8 +83,11 @@ Fixed by the SRS: exactly one of topic or source video; a target of 1 to 180 min
 | Best fit to the target (subset-sum search) | Closest total to the target. | Breaks relevance order. More code and harder to explain. |
 | Stop at the first video that does not fit | Simplest. | Leaves large gaps when one long video ranks high. |
 | Allow the last video to overshoot the target | Fills the target. | The target stops being a limit. The SRS wording does not say overshoot is allowed. |
-| Unknown language counts as a match | Longer playlists. | Cannot show the language rule was met (FR-07). |
-| **Unknown language is dropped (chosen)** | The language rule is always honoured. | Fewer matches when metadata is missing. |
+| **Unknown language is kept and flagged (chosen, since 2026-11-29)** | Language requests return results. The user is told which rule could not be checked and can decline. | A video in the wrong language can appear when its metadata is empty or wrong. |
+| Unknown language is dropped (first version) | The language rule is always honoured. | Most videos have no language field, so a language request often returned nothing. |
+| No minimum video length (first version) | Simplest. | Shorts of 5 to 35 seconds padded playlists. |
+| **Fixed 120 second minimum, lowered by the user's limits (chosen)** | No new input. Never contradicts the user's target or maximum. | The value is a judgement, not an SRS number. |
+| User-set minimum length | The user decides. | A new input in Lane A's tool schema. Most users would not set it. |
 
 ## Consequences
 
@@ -90,7 +100,8 @@ Fixed by the SRS: exactly one of topic or source video; a target of 1 to 180 min
 
 - **Team decision:** is the target a ceiling (this ADR), or may the last video overshoot?
 - **Team decision:** should a playlist from a source video include the source video? FR-02 leaves it out of similar results. The SRS does not say for playlists.
-- **Team decision:** is dropping videos with an unknown language right when the user asked for a language?
+- **Team decision:** keeping videos that state no language is a reading of FR-07 that the team should confirm. If it is rejected, restore the strict rule: one line in `rules.ts` and the tests named in point 10.
+- Is 120 seconds the right minimum? It is a constant (`MIN_VIDEO_SECONDS`), so it is a one-line change.
 - Should a small shortfall (for example under a minute) still be reported as "shorter than requested"? The SRS only says to say if the playlist is shorter.
 - What title length does YouTube accept for a playlist? (UNVERIFIED) Lane B or Lane C checks the API reference.
 - Which language field is most reliable in practice, `defaultAudioLanguage` or `defaultLanguage`? Test with fixtures from real responses.

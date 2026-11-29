@@ -182,7 +182,7 @@ flowchart TD
     start(["propose_playlist input"]) --> validate{"Valid input?<br/>one of topic or source video,<br/>target 1 to 180, language code"}
     validate -- no --> bad["Invalid-input error<br/>(no API call)"]
     validate -- yes --> cand["Load candidates through Lane B<br/>(topic search or similar videos,<br/>at most 2 searches)"]
-    cand --> filter["Drop by reason:<br/>unavailable, live or upcoming,<br/>unknown duration, too long,<br/>language mismatch or unknown, duplicate"]
+    cand --> filter["Drop by reason:<br/>unavailable, live or upcoming,<br/>unknown duration, too short,<br/>too long, language mismatch<br/>(stated and different), duplicate"]
     filter --> walk["Walk eligible videos in order"]
     walk --> fit{"Total plus this video<br/>within target and fewer than 15?"}
     fit -- yes --> add["Add video"]

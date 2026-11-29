@@ -49,7 +49,9 @@ function describeRules(proposal: Proposal): string {
   ];
   if (rules.maxVideoMinutes !== undefined)
     parts.push(`each video at most ${rules.maxVideoMinutes} min`);
-  if (rules.language !== undefined) parts.push(`language ${rules.language}`);
+  if (rules.language !== undefined) {
+    parts.push(`language ${rules.language} (videos that state no language may be included)`);
+  }
   parts.push(`at most ${rules.maxVideos} videos`);
   return parts.join(", ");
 }
