@@ -236,4 +236,17 @@ describe("FR-04 RecommendationService", () => {
     expect(result.candidatesScored).toBeLessThanOrEqual(50);
     expect(playlistItemPageCalls).toBe(1);
   });
+
+  it("stops cleanly on repeated page tokens and marks source truncated", async () => {
+    const { fetchBoundedPages } = await import("../../src/account/read-helpers.js");
+    let calls = 0;
+    const result = await fetchBoundedPages(async () => {
+      calls++;
+      return { items: [{ id: `item-${calls}` }], nextToken: "loop-token" };
+    });
+
+    expect(calls).toBe(2);
+    expect(result.items).toHaveLength(2);
+    expect(result.truncated).toBe(true);
+  });
 });

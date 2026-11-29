@@ -19,6 +19,8 @@ export const MAX_ENGAGEMENT_PLAYLISTS = 4;
 export const MAX_CANDIDATE_VIDEOS = 50;
 /** YouTube `videos.list` / `channels.list` ID batch limit. */
 export const MAX_ID_BATCH = 50;
+/** Independent upper bound on page iterations per source to guard against looping tokens. */
+export const MAX_BOUNDED_PAGES = 20;
 
 /**
  * Opaque authorization marker passed to `YouTubeProvider` for `youtube.readonly` calls.
@@ -59,12 +61,14 @@ export function safeText(value: string | undefined, fallback = "", maxLength = 2
 export async function fetchBoundedPages<T>(
   fetchPage: (page: PageRequest) => Promise<Page<T>>,
   maxItems = MAX_ACCOUNT_RECORDS,
+  maxPages = MAX_BOUNDED_PAGES,
 ): Promise<PagedResult<T>> {
   const items: T[] = [];
+  const seenTokens = new Set<string>();
   let pageToken: string | undefined;
   let truncated = false;
 
-  while (items.length < maxItems) {
+  for (let pageCount = 0; pageCount < maxPages && items.length < maxItems; pageCount++) {
     const remaining = maxItems - items.length;
     const reqSize = Math.min(MAX_ID_BATCH, remaining);
     const page = await fetchPage({
@@ -79,10 +83,11 @@ export async function fetchBoundedPages<T>(
       items.push(item);
     }
     if (page.nextToken === undefined) break;
-    if (items.length >= maxItems) {
+    if (items.length >= maxItems || seenTokens.has(page.nextToken) || pageCount + 1 >= maxPages) {
       truncated = true;
       break;
     }
+    seenTokens.add(page.nextToken);
     pageToken = page.nextToken;
   }
 
