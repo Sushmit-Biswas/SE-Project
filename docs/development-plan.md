@@ -2,7 +2,14 @@
 
 Development plan and task breakdown (SE-4, PR-02). Requirement IDs refer to the [SRS](srs/SRS.md). Lanes follow each member's SRS review focus (SRS §1.5).
 
-> **Deadlines:** to be added. Status below is as of 2026-11-28.
+> **Deadlines:** to be added. Status below is as of 2026-12-01.
+
+## Status on 2026-12-01
+
+- **Built and merged:** all seven tools and both resources. The pull requests are listed in the repository history: Lane B provider and discovery (#17, #24), Lane C config, rules and store (#16), sign-in core and commands (#19, #27), playlist workflow (#23), registry, account tools and server integration (#25, #26, #28), and the `v1.0.0` changelog (#32).
+- **Fixes found by live testing, merged:** #29 (a second sign-in broke the token, fixed in #30), the playlist rule quality change (#33), and #34 (empty similar-channels result, fixed in #35).
+- **Live checks:** a smoke check and a full run through GitHub Copilot in VS Code, including one real, confirmed playlist. See [the client test record](client-test-copilot-vscode.md) and the [setup and run guide](setup-and-run-guide.md).
+- **Not done yet:** the timeout, dialog readability, "skip the dialog" and sign-in message checks in a client (listed in the record), any client other than Copilot, and any operating system other than Linux. Non-English playlist requests often return nothing, because the search is not told the language.
 
 ## Lanes
 
@@ -20,8 +27,8 @@ Lane A is shared, but each of its tasks names **one** owner, and each member com
 | --- | --- | --- |
 | SRS v1.1 (FR, NFR, SK) | Team | ✅ Submitted |
 | Repo, CI skeleton, AGENTS.md, brain vault, brain-ingest skill | Het | ✅ Done |
-| Research notes, 4 per member (see [stage-1-requirements](../brain/projects/stage-1-requirements.md)) | Everyone | ✅ 12 merged (Het, Sushmit, Sasipreetam). Muawiyah's 4 are in PR #14 |
-| Stage 1 review note (SB-2) | Muawiyah | 🔍 In PR #14 |
+| Research notes, 4 per member (see [stage-1-requirements](../brain/projects/stage-1-requirements.md)) | Everyone | ✅ Merged (PR #1, #5, #8 and Muawiyah's in PR #14) |
+| Stage 1 review note (SB-2) | Muawiyah | ✅ Merged (PR #14) |
 
 **Deadline:** TBD
 
@@ -29,16 +36,16 @@ Lane A is shared, but each of its tasks names **one** owner, and each member com
 
 | Work | Lane | Status |
 | --- | --- | --- |
-| Architecture doc and UML/ER diagrams (SE-2); each lane contributes diagrams for its area | A (Muawiyah lead; Sushmit testing/security) | ⏳ Lane A overview not started. Lane B and C diagrams merged |
+| Architecture doc and UML/ER diagrams (SE-2); each lane contributes diagrams for its area | A (Muawiyah lead; Sushmit testing/security) | ✅ Lane A components and data boundaries, and Lane B and C diagrams merged. There is no single overview page across all lanes in `docs/design/` |
 | This plan: task breakdown (SE-4), tracked here and in PRs, not as issues | A (Sushmit + Muawiyah) | ✅ This file |
-| ADRs: MCP SDK and transport, tool schemas, error model | A (Muawiyah) | ⏳ Not started |
+| ADRs: MCP SDK and transport, tool schemas, error model | A (Muawiyah) | ✅ Merged (ADR-0008, ADR-0009; PR #14) |
 | ADRs: test strategy and fixtures, live-API CI budget | A (Sushmit) | ✅ Test strategy merged (ADR-0006, PR #12). ✅ Live-API budget merged (ADR-0007, PR #13) |
 | ADRs: provider interface (SE-6), similarity method, quota tracker, caching | B | ✅ Merged (PR #8), now ADR-0010 to ADR-0013 (PR #15) |
 | ADRs: OAuth and token storage, config and secrets, saved proposals, playlist rules | C | ✅ Merged (PR #2, PR #9) |
-| Skills `brain-query`, `brain-refine` (SK-03) | A (Muawiyah) | 🔍 PR #14 |
+| Skills `brain-query`, `brain-refine` (SK-03) | A (Muawiyah) | ✅ Merged (PR #14) |
 | Skill `local-check` v1 (SK-01) | A (Sushmit) | ✅ Merged (PR #10) |
 | SRS §9 open decision: check current quota costs, OAuth scopes, data-retention rules | B | ✅ Merged (PR #8) |
-| SRS §9 open decision: choose and test the demo MCP client and its confirmation UI | C | 🔍 Headless and SDK checks done, interactive check pending ([demo-client-check](design/demo-client-check.md)) |
+| SRS §9 open decision: choose and test the demo MCP client and its confirmation UI | C | ✅ Headless and SDK checks done. Interactive check done 2026-12-01 in GitHub Copilot in VS Code: the dialog appeared and an accepted answer created the playlist. Dialog readability and the decline, cancel and timeout cases are only partly recorded ([demo-client-check](design/demo-client-check.md), [client test record](client-test-copilot-vscode.md)) |
 | SRS §9 open decision: record the reference machine for performance measurements | A (Sushmit) | ✅ Merged (PR #7) |
 
 **Deadline:** TBD
@@ -60,7 +67,7 @@ Lane A is shared, but each of its tasks names **one** owner, and each member com
 | Elicitation confirmation, saved proposals (30-minute expiry, single use) | FR-08 | C |
 | `create_playlist` (channel check, availability re-check, partial failures) | FR-09 | C |
 
-**Started 2026-11-28 (Lane C, `feat/lane-c-config-playlist-core`):** the parts that need no other lane: app paths, config loader and redaction (ADR-0003), playlist rules and selection (ADR-0005), and the proposal store (ADR-0004). The OAuth core (`src/auth/`, ADR-0002) followed in a second PR. The `auth` command wiring waits for Lane A's CLI layout. The playlist workflow (`ProposalService`, `Confirmer`, `CreatePlaylistWorkflow`) followed in a third PR, on top of Lane B's provider and quota tracker. The two MCP tools and the `video-to-playlist` skill wait for Lane A's server core.
+**Started 2026-11-28 (Lane C, `feat/lane-c-config-playlist-core`):** the parts that need no other lane: app paths, config loader and redaction (ADR-0003), playlist rules and selection (ADR-0005), and the proposal store (ADR-0004). The OAuth core (`src/auth/`, ADR-0002) followed in a second PR. The `auth` command wiring waits for Lane A's CLI layout. The playlist workflow (`ProposalService`, `Confirmer`, `CreatePlaylistWorkflow`) followed in a third PR, on top of Lane B's provider and quota tracker. The two MCP tools and the `video-to-playlist` skill wait for Lane A's server core. **Update 2026-12-01:** the server core, both tools, the `auth` commands and the skill are merged, and a real playlist has been created and confirmed in a client (see the status above).
 
 ### Order of work
 1. **Provider interface and mock provider (B)** and the **server core (A)** come first. Everything else depends on them.
