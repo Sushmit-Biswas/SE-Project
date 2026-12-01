@@ -83,4 +83,5 @@ Sign-in uses a temporary page on your own computer (`127.0.0.1`, a random port) 
 | Sign-in required | Run `auth login`. |
 | Sign-in expired or revoked | Run `auth login` again. This happens about every 7 days in Testing status. |
 | Write access needed | Run `auth login --write`. |
+| "Required YouTube authorization is unavailable" | Your build is older than the sign-in fix (#29). Update, rebuild, restart the client's server, then run `auth login --write` again. |
 | `config.json` is not valid JSON | Fix the file. The message never quotes its contents. |
