@@ -155,3 +155,7 @@ await run("slow answer (3 s) with a 1 s timeout on the server", {
   handler: async () => { await new Promise((r) => setTimeout(r, 3000)); return { action: "accept", content: { confirm: true } }; },
 });
 ```
+
+## Update 2026-12-01: interactive check in another client
+
+The interactive check was run against the real server in **GitHub Copilot in VS Code**, not in Claude Code. The client showed the form-mode dialog ("Create this private playlist"), and an accepted answer with the box ticked created the private playlist. The server's refusal to create without confirmation was reported for the decline, cancel and unticked cases, but those were not recorded one by one. Whether a 15-video message is readable and scrollable was **not** recorded, and the dialog in interactive Claude Code was **not** checked. See [the client test record](../client-test-copilot-vscode.md).

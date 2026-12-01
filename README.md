@@ -2,7 +2,7 @@
 
 A local [Model Context Protocol](https://modelcontextprotocol.io) server. It lets an AI client discover, analyse and curate YouTube videos for an authorised user through the official YouTube Data API v3. Playlists are created only after explicit user confirmation.
 
-> **Status:** Stage 1 (Requirements). The repository, CI and Second Brain are set up. There is no server code yet.
+> **Status:** the server is implemented (seven tools, two resources, confirmed playlist creation). To install and run it, see the [setup and run guide](docs/setup-and-run-guide.md).
 
 ## Documents
 
@@ -10,7 +10,9 @@ A local [Model Context Protocol](https://modelcontextprotocol.io) server. It let
 - Course briefs: [docs/course/](docs/course/)
 - Architecture decisions: [docs/adr/](docs/adr/)
 - Traceability matrix: [docs/traceability.md](docs/traceability.md)
+- Setup and full run guide: [docs/setup-and-run-guide.md](docs/setup-and-run-guide.md)
 - Credentials setup: [docs/credentials-guide.md](docs/credentials-guide.md)
+- Client test record: [docs/client-test-copilot-vscode.md](docs/client-test-copilot-vscode.md)
 - Development plan and work split: [docs/development-plan.md](docs/development-plan.md)
 - Second Brain (Obsidian vault): [brain/index.md](brain/index.md)
 - Agent and contributor rules: [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md)
