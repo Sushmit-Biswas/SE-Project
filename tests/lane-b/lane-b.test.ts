@@ -234,6 +234,30 @@ test("FR-13 typed reason and quota charge on error; no retry", () =>
     await assert.rejects(p.videosByIds(["invalid"], context()));
     assert.equal(calls, 1);
   }));
+test("search.list gets relevanceLanguage only when one is given, and a bad code is refused", () =>
+  withQuota(async (q) => {
+    const urls: URL[] = [];
+    const p = new LiveProvider({
+      quota: q,
+      apiKey: () => "fixture-key",
+      accessToken: () => "fixture-token",
+      fetch: async (input) => {
+        urls.push(new URL(String(input)));
+        return new Response(JSON.stringify({ items: [] }));
+      },
+    });
+    await p.search({ query: "f1", type: "video", pageSize: 5, relevanceLanguage: "hi" }, context());
+    assert.equal(urls[0]?.searchParams.get("relevanceLanguage"), "hi");
+    assert.equal(urls[0]?.searchParams.get("q"), "f1");
+    await p.search({ query: "f1", type: "video", pageSize: 5 }, context());
+    assert.equal(urls[1]?.searchParams.has("relevanceLanguage"), false);
+    for (const bad of ["HI", "hin", "h", "", "hi;q=1", "zh-Hans"]) {
+      await assert.rejects(
+        p.search({ query: "f1", type: "video", pageSize: 5, relevanceLanguage: bad }, context()),
+      );
+    }
+    assert.equal(urls.length, 2, "a bad language code makes no API call");
+  }));
 test("a sign-in problem reaches the caller unchanged, with no quota spent (#29)", () =>
   withQuota(async (q) => {
     class AuthError extends Error {

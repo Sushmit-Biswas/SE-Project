@@ -36,6 +36,7 @@ Entry point for the team's knowledge base. Open this folder (`brain/`) as an Obs
   - [[2026-11-29-playlist-rule-quality]]
   - [[2026-12-01-similar-channels-empty-result]]
   - [[2026-12-01-copilot-client-test]]
+  - [[2026-12-01-search-relevance-language]]
   - [[2026-11-29-stage-4-release]]
 
 ## Resources (reference)

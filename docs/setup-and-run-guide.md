@@ -152,7 +152,7 @@ The team shares one project, so agree who runs live tests and when.
 | `create_playlist` is refused with no dialog | The client may not support MCP Elicitation form mode. Try another client. The proposal may also have expired (30 minutes) or been used |
 | Quota stopped the call | Wait for the reset (midnight Pacific time), or ask whoever owns the project |
 | "No similar channels/videos were found" | The search found nothing usable for that input. Try another video or channel |
-| An empty playlist for a language such as Hindi | Known limit: the search is not told the language, so most candidates are filtered out. Try English or a wider topic |
+| An empty or short playlist when you ask for a language | The search gets the language only as a hint, and most candidates for broad topics are Shorts, which are always dropped. Try a topic in that language or a more specific topic, a longer target, or no language |
 | The old behaviour after a code change | Rebuild with `npm run build` and restart the server in the client |
 
 ## 8. Clean up and reset

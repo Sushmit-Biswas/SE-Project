@@ -30,7 +30,7 @@ Fixed by the SRS: exactly one of topic or source video; a target of 1 to 180 min
    - Unknown fields are rejected.
 
 2. **Candidates.** Selection runs on a list of candidate videos with details already loaded, in the order Lane B returns them.
-   - *Topic:* `search.list` (type video), one page of up to 50. A second page is fetched only if the selection is still short and a next page exists (at most two searches, FR-11). Results keep YouTube's search order, then `videos.list` loads details (at most 50 per call).
+   - *Topic:* `search.list` (type video), one page of up to 50. A second page is fetched only if the selection is still short and a next page exists (at most two searches, FR-11). When a language was requested, each search also sends `relevanceLanguage` with that code, so the candidates are not mostly in another language. YouTube treats it as a hint, not a filter, so the language rule in point 3 still checks every video. It costs no extra quota. Results keep YouTube's search order, then `videos.list` loads details (at most 50 per call).
    - *Source video:* Lane B's similar-video pipeline ([discovery design](../design/lane-b-discovery.md)), up to 25 results. The source video itself is **not** in the playlist, matching FR-02. Playlists from a source video may therefore be shorter.
    - All reads go through the provider and the quota tracker. No account data is read.
 
@@ -103,6 +103,8 @@ Fixed by the SRS: exactly one of topic or source video; a target of 1 to 180 min
 - **Team decision:** keeping videos that state no language is a reading of FR-07 that the team should confirm. If it is rejected, restore the strict rule: one line in `rules.ts` and the tests named in point 10.
 - Is 120 seconds the right minimum? It is a constant (`MIN_VIDEO_SECONDS`), so it is a one-line change.
 - Should a small shortfall (for example under a minute) still be reported as "shorter than requested"? The SRS only says to say if the playlist is shorter.
+- **Shorts use up the candidate slots.** In live checks 76 to 83 of 100 candidates for a broad topic (a cooking topic) were under 2 minutes, and about half for a news topic. They are dropped correctly, but a playlist can end up short or empty. A `videoDuration` search filter could help, but it takes only one range per search (4 to 20 minutes, or over 20), so it would change the candidate order. Not decided.
+- A language-neutral topic such as a short name or number ("F1") stays mostly English even with `relevanceLanguage`: in a live check a Hindi request for it still returned no videos. A topic written in that language, or a language-specific topic, works better.
 - What title length does YouTube accept for a playlist? (UNVERIFIED) Lane B or Lane C checks the API reference.
 - Which language field is most reliable in practice, `defaultAudioLanguage` or `defaultLanguage`? Test with fixtures from real responses.
 
