@@ -34,6 +34,7 @@ Entry point for the team's knowledge base. Open this folder (`brain/`) as an Obs
   - [[2026-11-29-lane-c-auth-cli]]
   - [[2026-11-29-login-revoke-fix]]
   - [[2026-11-29-playlist-rule-quality]]
+  - [[2026-12-01-similar-channels-empty-result]]
   - [[2026-11-29-stage-4-release]]
 
 ## Resources (reference)

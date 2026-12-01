@@ -13,6 +13,12 @@ import {
   DiscoveryService,
   LiveProvider,
   fixtureCosine,
+  channelTopicWords,
+  words,
+  type CallContext,
+  type Page,
+  type SearchHit,
+  type SearchQuery,
 } from "../../src/lane-b/index.js";
 const id = "aaaaaaaaaaa",
   other = "bbbbbbbbbbb",
@@ -117,6 +123,88 @@ test("FR-03 channel comparison uses uploads and excludes source", async () => {
     r.map((x) => x.id),
     [second],
   );
+});
+// #34: a query that starts with the channel's own name finds only that channel, which is then
+// removed, so the result used to be an empty list. These tests use a provider whose search
+// behaves the way YouTube did: the channel's name finds only the channel itself.
+const gardenId = "UC" + "g".repeat(22),
+  orchidId = "UC" + "o".repeat(22);
+class NameOnlySearch extends FixtureProvider {
+  readonly queries: string[] = [];
+  /** When true, a query holding a word of the channel's name finds only that channel. */
+  constructor(private readonly nameLed = true) {
+    super({
+      videos: [
+        {
+          id: "ggggggggggg",
+          channelId: gardenId,
+          title: "Quantum Gardening orchid humidity",
+          tags: ["orchid"],
+        },
+        { id: "hhhhhhhhhhh", channelId: gardenId, title: "Quantum Gardening orchid watering" },
+        { id: "iiiiiiiiiii", channelId: orchidId, title: "Orchid care for beginners" },
+      ],
+      channels: [
+        { id: gardenId, title: "Quantum Gardening", uploadsPlaylistId: "upG" },
+        { id: orchidId, title: "Orchid Care Daily", uploadsPlaylistId: "upO" },
+      ],
+      uploads: { upG: ["ggggggggggg", "hhhhhhhhhhh"], upO: ["iiiiiiiiiii"] },
+    });
+  }
+  override async search(q: SearchQuery, ctx: CallContext): Promise<Page<SearchHit>> {
+    this.queries.push(q.query);
+    const searched = words(q.query);
+    if (this.nameLed && (searched.includes("quantum") || searched.includes("gardening"))) {
+      ctx.workflow.searchAttempts++;
+      return { items: [{ id: gardenId, type: "channel" }] };
+    }
+    return super.search(q, ctx);
+  }
+}
+test("#34 channel search words come from the recent uploads, most common first", () => {
+  const videos = [
+    { id: "a", channelId: "c", title: "Quantum orchid humidity", tags: ["orchid"] },
+    { id: "b", channelId: "c", title: "Quantum orchid watering" },
+  ];
+  assert.deepEqual(channelTopicWords(videos, "", 5), ["quantum", "orchid", "humidity", "watering"]);
+  assert.deepEqual(channelTopicWords(videos, "", 2, new Set(["quantum"])), ["orchid", "humidity"]);
+  // No uploads: the fallback text is used.
+  assert.deepEqual(channelTopicWords([], "Quantum gardening", 5), ["quantum", "gardening"]);
+  assert.deepEqual(channelTopicWords([], "", 5), []);
+});
+test("#34 a name-led first search finds only the source, so a broader retry without the name runs", async () => {
+  const provider = new NameOnlySearch();
+  const r = await new DiscoveryService(provider).findSimilarChannels(gardenId);
+  assert.deepEqual(
+    r.map((x) => x.id),
+    [orchidId],
+  );
+  assert.equal(provider.queries.length, 2, "exactly one retry, two searches in all (FR-11)");
+  const retry = words(provider.queries[1] ?? "");
+  assert.ok(!retry.includes("quantum") && !retry.includes("gardening"));
+  assert.ok(retry.length <= 3);
+});
+test("#34 no retry runs when the first search already finds another channel", async () => {
+  const provider = new NameOnlySearch(false);
+  const r = await new DiscoveryService(provider).findSimilarChannels(gardenId);
+  assert.deepEqual(
+    r.map((x) => x.id),
+    [orchidId],
+  );
+  assert.equal(provider.queries.length, 1);
+});
+test("#34 nothing found stays within two searches and returns an empty list", async () => {
+  class AlwaysOnlySource extends NameOnlySearch {
+    override async search(q: SearchQuery, ctx: CallContext): Promise<Page<SearchHit>> {
+      this.queries.push(q.query);
+      ctx.workflow.searchAttempts++;
+      return { items: [{ id: gardenId, type: "channel" }] };
+    }
+  }
+  const provider = new AlwaysOnlySource();
+  const r = await new DiscoveryService(provider).findSimilarChannels(gardenId);
+  assert.deepEqual(r, []);
+  assert.ok(provider.queries.length <= 2);
 });
 test("synthetic TF-IDF baseline", () => {
   const r = fixtureCosine("digital circuit", ["digital circuit", "cooking recipe"]);
