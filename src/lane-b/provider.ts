@@ -58,6 +58,11 @@ export interface Page<T> {
 export interface SearchQuery extends PageRequest {
   query: string;
   type: "video" | "channel";
+  /**
+   * Asks YouTube for results most relevant to this language, a lower-case two-letter ISO 639-1
+   * code. It is a hint, not a filter: other languages can still appear. No extra quota.
+   */
+  relevanceLanguage?: string;
 }
 export interface WorkflowBudget {
   searchAttempts: number;

@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DiscoveryService } from "../../src/lane-b/discovery.js";
 import { FixtureProvider } from "../../src/lane-b/fixture.js";
 import type { Video } from "../../src/lane-b/provider.js";
@@ -91,6 +91,19 @@ describe("FR-06 propose from a topic", () => {
     expect(result.excluded.too_long).toBe(1);
     expect(result.excluded.language_mismatch).toBe(1);
     expect(result.excluded.live_or_upcoming).toBe(1);
+  });
+
+  it("asks the search for the requested language, and only when one was requested", async () => {
+    const withLanguage = fixtureProvider(3);
+    const spy = vi.spyOn(withLanguage, "search");
+    await service(withLanguage).propose({ topic: "rust", targetMinutes: 60, language: "hi" });
+    expect(spy.mock.calls.length).toBeGreaterThan(0);
+    for (const [query] of spy.mock.calls) expect(query.relevanceLanguage).toBe("hi");
+
+    const without = fixtureProvider(3);
+    const plain = vi.spyOn(without, "search");
+    await service(without).propose({ topic: "rust", targetMinutes: 60 });
+    for (const [query] of plain.mock.calls) expect(query).not.toHaveProperty("relevanceLanguage");
   });
 
   it("counts a video that the lookup did not return as unavailable", async () => {

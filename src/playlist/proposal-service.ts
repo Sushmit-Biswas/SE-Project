@@ -58,7 +58,7 @@ export class ProposalService {
     let sourceVideoId: string | undefined;
     let sourceTitle: string | undefined;
     if (value.topic !== undefined) {
-      candidates = await this.topicCandidates(value.topic, ctx);
+      candidates = await this.topicCandidates(value.topic, value.language, ctx);
     } else {
       sourceVideoId = parseVideoId(value.sourceVideo as string);
       const source = (await this.deps.provider.videosByIds([sourceVideoId], ctx))[0];
@@ -103,7 +103,11 @@ export class ProposalService {
   }
 
   /** Search order is kept. An ID that `videos.list` does not return counts as unavailable. */
-  private async topicCandidates(topic: string, ctx: CallContext): Promise<Candidate[]> {
+  private async topicCandidates(
+    topic: string,
+    language: string | undefined,
+    ctx: CallContext,
+  ): Promise<Candidate[]> {
     const ids: string[] = [];
     let pageToken: string | undefined;
     for (let page = 0; page < MAX_SEARCH_PAGES; page += 1) {
@@ -111,6 +115,9 @@ export class ProposalService {
         {
           query: topic,
           type: "video",
+          // A requested language is passed on as a hint so the candidates are not mostly in
+          // another language. The language rule still checks each video (ADR-0005).
+          ...(language === undefined ? {} : { relevanceLanguage: language }),
           pageSize: SEARCH_PAGE_SIZE,
           ...(pageToken === undefined ? {} : { pageToken }),
         },

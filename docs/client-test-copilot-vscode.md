@@ -29,7 +29,7 @@ Result column: **Pass** means the behaviour matched the SRS or ADR. "Tester" mea
 | 4a | `get_recommendations` | Pass | Tester: 10 results, based on likes, subscriptions and playlists, no watch-history claim |
 | 4b | `analyse_engagement` | Pass | Tester: names the data used (200 likes, 83 subscriptions, 161 videos from 4 of 14 playlists), says it is capped, and does not claim watch history or watch time. The two date comparisons show their end dates |
 | 5a | `propose_playlist`, English, 30 min | Pass | 4 videos, 28:31, shortfall stated. The shortest video is 6:54 |
-| 5b | `propose_playlist`, Hindi, 20 min | Empty result, rules correct | No proposal saved, which is what ADR-0005 says. Counts from a script: 96 candidates, 52 too short, 44 a stated different language, 0 kept. The search does not ask YouTube for Hindi results. See open items |
+| 5b | `propose_playlist`, Hindi, 20 min | Empty result, rules correct | No proposal saved, which is what ADR-0005 says. Counts from a script: 96 candidates, 52 too short, 44 a stated different language, 0 kept. The search did not ask YouTube for Hindi results (it does now, as a hint). See open items |
 | 6 | Confirmation dialog appears for `create_playlist` | Pass | Tester saw the dialog "Create this private playlist" |
 | 7 | Accept with the box ticked | Pass | Tester: playlist created. Checked in YouTube: private, all 4 videos |
 | 8 | Re-use a used proposal | Pass | Refused as already used, no dialog, no second playlist |
@@ -59,6 +59,6 @@ Result column: **Pass** means the behaviour matched the SRS or ADR. "Tester" mea
 
 ## Open items
 
-- **Hindi and other non-English requests return nothing for common topics.** The rules behave correctly, but the candidates come from a search that is not told the language. YouTube's `relevanceLanguage` search hint costs no extra quota. It would be a change to Lane B's provider and `live.ts` (ADR-0010) and needs a decision.
+- **Hindi and other non-English requests return little or nothing for common topics.** The rules behave correctly, but the candidates came from a search that was not told the language. After this test the search now sends the language as a `relevanceLanguage` hint (no extra quota). In one live check a Hindi request for a broad topic went from 1 to 3 videos, and a language-neutral topic ("F1") still returned none.
 - Shorts are about half of the candidates for broad topics. They are dropped correctly, but they use up candidate slots in the two-search budget.
 - Other clients (Claude Desktop, Claude Code, MCP Inspector) are not covered here.

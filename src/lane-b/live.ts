@@ -228,10 +228,18 @@ export class LiveProvider implements YouTubeProvider {
   async search(q: SearchQuery, ctx: CallContext): Promise<Page<SearchHit>> {
     if (!q.query.trim() || q.query.length > 2048 || !["video", "channel"].includes(q.type))
       invalid("Invalid search");
+    if (q.relevanceLanguage !== undefined && !/^[a-z]{2}$/.test(q.relevanceLanguage))
+      invalid("Invalid search language");
     return page(
       await this.call(
         "search.list",
-        { part: "snippet", q: q.query, type: q.type, ...params(q) },
+        {
+          part: "snippet",
+          q: q.query,
+          type: q.type,
+          ...(q.relevanceLanguage === undefined ? {} : { relevanceLanguage: q.relevanceLanguage }),
+          ...params(q),
+        },
         ctx,
       ),
       (x) => ({

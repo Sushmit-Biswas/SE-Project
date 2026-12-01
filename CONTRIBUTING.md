@@ -36,7 +36,7 @@ Refs: #12, FR-02
 Types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`, `brain`, `skill`.
 
 - Keep commits small and focused. Every member must have visible, incremental commits (SB-6, PR-03).
-- If an AI assistant wrote a substantial part of a commit, add a `Co-Authored-By:` trailer for it.
+- Do not add a `Co-Authored-By:` trailer or a "generated with" footer for an AI assistant, in commits or in pull requests. The commit author is the team member who reviewed the change and answers for it (SB-6). Disclose AI assistance in the PR template's AI-assistance section and in an `ai-session` note instead (SDLC §6, AGENTS.md rule 8).
 
 ## Issues
 

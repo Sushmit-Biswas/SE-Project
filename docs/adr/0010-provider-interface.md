@@ -17,7 +17,7 @@ Contract (TypeScript notation, not implemented):
 ```ts
 interface YouTubeProvider {
   videosByIds(ids: readonly string[], ctx: CallContext): Promise<Video[]>;
-  search(query: SearchQuery, ctx: CallContext): Promise<Page<SearchHit>>;
+  search(query: SearchQuery, ctx: CallContext): Promise<Page<SearchHit>>; // SearchQuery may carry relevanceLanguage, a two-letter hint (no extra quota)
   channelsByIds(ids: readonly string[], ctx: CallContext): Promise<Channel[]>;
   channelByHandle(handle: string, ctx: CallContext): Promise<Channel | null>;
   playlistItems(id: string, page: PageRequest, ctx: CallContext): Promise<Page<PlaylistItem>>;
