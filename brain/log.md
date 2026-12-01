@@ -48,3 +48,4 @@ Format: `- YYYY-MM-DD | <skill or manual> | <author> | <what changed> | <PR/issu
 - 2026-11-29 | manual (AI-assisted) | Het Chavadia | Added [[2026-11-29-login-revoke-fix]] (`FR-10`, #29) | fix/login-keeps-new-token
 - 2026-11-29 | manual (AI-assisted session) | Sushmit Biswas | Added [[2026-11-29-stage-4-release]] (`PR-03`, `PR-05`, `v1.0.0`) | docs/stage4-release-v1.0.0
 - 2026-11-29 | manual (AI-assisted) | Het Chavadia | Added [[2026-11-29-playlist-rule-quality]] (`FR-07`, ADR-0005) | fix/playlist-rule-quality
+- 2026-12-01 | manual (AI-assisted) | Het Chavadia | Added [[2026-12-01-similar-channels-empty-result]] (`FR-03`, `FR-13`, #34) | fix/similar-channels-empty-result

@@ -90,7 +90,7 @@ sequenceDiagram
   D-->>T: ordered results and matched words or typed error
 ```
 
-Only successful reservations/consumption continue to the API calls shown. Any denial or API error ends the affected operation with a typed failure; no silent empty success. Each single-call reservation releases any unused units in `finally`; a playlist workflow owns and releases its shared reservation. Hydration uses the same cache/reservation boundary. Similar-channel flow resolves the source, searches channels, reads recent uploads via playlistItems.list and hydrates video IDs in batches. Public cache never holds OAuth account results.
+Only successful reservations/consumption continue to the API calls shown. Any denial or API error ends the affected operation with a typed failure; no silent empty success. Each single-call reservation releases any unused units in `finally`; a playlist workflow owns and releases its shared reservation. Hydration uses the same cache/reservation boundary. Similar-channel flow resolves the source, builds search words from its recent uploads (not its name, with one broader retry, #34), searches channels, reads recent uploads via playlistItems.list and hydrates video IDs in batches. Public cache never holds OAuth account results.
 
 ## Data model (conceptual ER)
 

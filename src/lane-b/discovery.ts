@@ -76,6 +76,31 @@ export function fixtureCosine(source: string, candidates: string[]): number[] {
     return norm ? a.reduce((sum, x, i) => sum + x * (b[i] ?? 0), 0) / norm : 0;
   });
 }
+/**
+ * Topic words for a channel search (#34): the words most common in the channel's recent uploads,
+ * then, only when there are no uploads, the words of `fallbackText`. Words in `skip` are left out.
+ * Ties keep first-seen order, so the result is the same every time.
+ */
+export function channelTopicWords(
+  videos: readonly Video[],
+  fallbackText: string,
+  count: number,
+  skip: ReadonlySet<string> = new Set(),
+): string[] {
+  const tally = new Map<string, number>();
+  for (const video of videos) {
+    for (const word of words([video.title, ...(video.tags ?? [])].join(" "))) {
+      if (!skip.has(word)) tally.set(word, (tally.get(word) ?? 0) + 1);
+    }
+  }
+  if (tally.size === 0) {
+    for (const word of words(fallbackText)) if (!skip.has(word)) tally.set(word, 1);
+  }
+  return [...tally.entries()]
+    .sort((x, y) => y[1] - x[1])
+    .slice(0, count)
+    .map(([word]) => word);
+}
 const fresh = (): CallContext => ({ workflow: { searchAttempts: 0 } });
 function missing(): never {
   throw new ProviderFailure("missing", "Requested YouTube resource unavailable");
@@ -154,16 +179,27 @@ export class DiscoveryService {
     const sourceText = [source.title, source.description ?? "", ...sourceVideos.map(text)].join(
       " ",
     );
-    const query = words(sourceText).slice(0, 5);
-    if (!query.length) return [];
-    const p = await this.provider.search(
-      { query: query.join(" "), type: "channel", pageSize: 10 },
-      ctx,
-    );
-    const ids = [...new Set(p.items.map((h) => h.id))]
-      .filter((id) => id !== source.id)
-      .slice(0, 10);
-    const channels = await this.provider.channelsByIds(ids, ctx);
+    // At most two searches (FR-11). A query that starts with the channel's own name can find only
+    // that channel, which is then removed and leaves nothing (#34). So: first the most common
+    // words of its recent uploads, then, if that found nothing but the source, one broader retry
+    // with fewer words and without the channel's own name.
+    const fallback = `${source.title} ${source.description ?? ""}`;
+    const ownName = new Set(words(source.title));
+    const attempts = [
+      channelTopicWords(sourceVideos, fallback, 5),
+      channelTopicWords(sourceVideos, fallback, 3, ownName),
+    ];
+    const tried = new Set<string>();
+    let ids: string[] = [];
+    for (const topic of attempts) {
+      const query = topic.join(" ");
+      if (!query || tried.has(query)) continue;
+      tried.add(query);
+      const p = await this.provider.search({ query, type: "channel", pageSize: 10 }, ctx);
+      ids = [...new Set(p.items.map((h) => h.id))].filter((id) => id !== source.id).slice(0, 10);
+      if (ids.length > 0) break;
+    }
+    const channels = ids.length === 0 ? [] : await this.provider.channelsByIds(ids, ctx);
     const samples = new Map<string, string[]>();
     for (const c of channels) samples.set(c.id, await sample(c));
     const videos = await this.provider.videosByIds(

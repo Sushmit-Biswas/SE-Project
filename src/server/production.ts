@@ -57,6 +57,17 @@ export interface ProductionRuntime {
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, openWorldHint: true } as const;
 const LIMIT = z.number().int().min(1).max(25).optional();
 
+/**
+ * An empty list is a successful search with no match, but a bare `[]` tells the user nothing
+ * (FR-13, #34). This returns the list when it has items, and a plain sentence when it has none.
+ */
+export function withEmptyNote<T>(
+  items: readonly T[],
+  note: string,
+): readonly T[] | { content: [{ type: "text"; text: string }] } {
+  return items.length > 0 ? items : { content: [{ type: "text", text: note }] };
+}
+
 type AuthLike = { requireScope(need: Access): Promise<void> };
 
 export function createProductionRuntime(options: ProductionOptions): ProductionRuntime {
@@ -145,7 +156,8 @@ export function createProductionRuntime(options: ProductionOptions): ProductionR
     tools.register({
       name: "summarise_video",
       title: "Summarise video",
-      description: "Return public video metadata details only (no transcript or video analysis).",
+      description:
+        "Return public video metadata details only (no transcript or video analysis). `video` is a video ID or a YouTube video link.",
       inputSchema: z.object({ video: z.string().min(1).max(500) }),
       annotations: READ_ONLY,
       handler: ({ video }) => discovery.summariseVideo(video),
@@ -154,19 +166,29 @@ export function createProductionRuntime(options: ProductionOptions): ProductionR
     tools.register({
       name: "find_similar_videos",
       title: "Find similar videos",
-      description: "Find similar public videos using title and tag keywords.",
+      description:
+        "Find similar public videos using title and tag keywords. `video` is a video ID or a YouTube video link.",
       inputSchema: z.object({ video: z.string().min(1).max(500), limit: LIMIT }),
       annotations: READ_ONLY,
-      handler: ({ video, limit }) => discovery.findSimilarVideos(video, limit),
+      handler: async ({ video, limit }) =>
+        withEmptyNote(
+          await discovery.findSimilarVideos(video, limit),
+          "No similar videos were found for this video. Its title and tags gave no usable search words, or no other public video matched them.",
+        ),
     });
 
     tools.register({
       name: "find_similar_channels",
       title: "Find similar channels",
-      description: "Find similar channels using channel and recent upload metadata.",
+      description:
+        "Find similar channels using channel and recent upload metadata. `channel` is a channel ID (starts with UC), an @handle, or a YouTube channel link. A video's channel ID comes from summarise_video.",
       inputSchema: z.object({ channel: z.string().min(1).max(500), limit: LIMIT }),
       annotations: READ_ONLY,
-      handler: ({ channel, limit }) => discovery.findSimilarChannels(channel, limit),
+      handler: async ({ channel, limit }) =>
+        withEmptyNote(
+          await discovery.findSimilarChannels(channel, limit),
+          "No similar channels were found. The channel's recent uploads gave no usable topic words, or no other channel matched them.",
+        ),
     });
 
     tools.register({

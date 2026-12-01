@@ -6,7 +6,11 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { ElicitRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { createLogger } from "../../src/config/redact.js";
 import { connectServer, createServer } from "../../src/server/server.js";
-import { createProductionRuntime, type ProductionRuntime } from "../../src/server/production.js";
+import {
+  createProductionRuntime,
+  withEmptyNote,
+  type ProductionRuntime,
+} from "../../src/server/production.js";
 import { QUOTA_RESOURCE_URI } from "../../src/server/resources.js";
 import { startServer } from "../../src/index.js";
 
@@ -89,6 +93,32 @@ describe("production MCP server (test mode)", () => {
       arguments: { video: "vidTsMcp001", limit: 3 },
     });
     expect(similar.isError).toBeFalsy();
+  });
+
+  it("names the accepted input formats in the discovery tool descriptions (#34)", async () => {
+    const { client } = await connectProduction();
+    const { tools } = await client.listTools();
+    const describe = (name: string) => tools.find((t) => t.name === name)?.description ?? "";
+    expect(describe("find_similar_channels")).toMatch(/channel ID.*UC.*@handle.*link/s);
+    expect(describe("find_similar_videos")).toMatch(/video ID.*link/s);
+    expect(describe("summarise_video")).toMatch(/video ID.*link/s);
+  });
+
+  it("says why when nothing similar was found, not a bare empty list (#34, FR-13)", async () => {
+    expect(withEmptyNote([1, 2], "none")).toEqual([1, 2]);
+    expect(withEmptyNote([], "none")).toEqual({ content: [{ type: "text", text: "none" }] });
+
+    const { client } = await connectProduction();
+    for (const [name, args, sentence] of [
+      ["find_similar_channels", { channel: "UCculinary00000000000004" }, "No similar channels"],
+      ["find_similar_videos", { video: "vidCook0009" }, "No similar videos"],
+    ] as const) {
+      const result = await client.callTool({ name, arguments: { ...args } });
+      expect(result.isError).toBeFalsy();
+      const text = textOf(result);
+      expect(text.trim()).not.toBe("[]");
+      expect(text).toContain(sentence);
+    }
   });
 
   it("calls the account tools without real sign-in", async () => {

@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+- `find_similar_channels` no longer returns an empty list for channels whose name led the search words (#34). The search now uses the most common words in the channel's recent uploads, with one broader retry without the channel's name (still at most two searches). When nothing is found, `find_similar_channels` and `find_similar_videos` say so in a sentence instead of returning `[]`. The `summarise_video`, `find_similar_videos` and `find_similar_channels` descriptions now name the accepted input formats.
+
 ### Changed
 
 - Playlist rules (ADR-0005, FR-07): videos shorter than 2 minutes are no longer proposed, which keeps Shorts and clips out (a smaller target or maximum video length lowers the minimum). A video that states no language is now kept when a language was requested, and the result and the confirmation dialog say the rule could not be checked for it. Before, a language such as `hi` often returned nothing. A video that states a different language is still dropped.
