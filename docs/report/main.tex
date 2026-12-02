@@ -14,6 +14,8 @@
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
 \usepackage{hyperref}
 
 % --- Color Palette (Clean Slate & Cobalt) ---
@@ -78,10 +80,10 @@
 \begin{center}
   {\sffamily\LARGE\bfseries\color{Primary} YouTube Video Intelligence MCP Server}\\[4pt]
   {\sffamily\large Software Engineering Project Report \quad\textbullet\quad \textbf{Team AI Spamlords}}\\[6pt]
-  {\small\color{MutedText}
-    \textbf{Repository:} \url{https://github.com/Sushmit-Biswas/SE-Project} \quad\textbar\quad
-    \textbf{Releases:} \code{v1.0.0}, \code{v1.0.1} \quad\textbar\quad
-    \textbf{Date:} 2026-12-02
+  {\footnotesize\color{MutedText}
+    \mbox{\textbf{Repository:} \url{https://github.com/Sushmit-Biswas/SE-Project}} \ \textbar\ %
+    \mbox{\textbf{Releases:} \code{v1.0.0}, \code{v1.0.1}} \ \textbar\ %
+    \mbox{\textbf{Date:} 2026-12-02}
   }
 \end{center}
 \vspace{-2pt}
@@ -151,6 +153,43 @@ PR-01..05 & Brain, 13 ADRs, CI, defects, report & \done & \code{validate:brain},
 % ------------------------------------------------------------------
 
 The system enforces clean module boundaries documented in \code{docs/design/architecture.md} and 13 Architecture Decision Records (\code{docs/adr/0001}--\code{0013}), each citing distilled knowledge notes in \code{brain/}:
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  node distance=7mm and 8mm,
+  box/.style={draw=Primary!70, fill=HeaderBg, rounded corners=3pt, align=center, minimum height=9mm, inner sep=4pt, text=DarkText},
+  port/.style={draw=Accent, fill=white, thick, rounded corners=3pt, align=center, minimum height=8mm, inner sep=4pt, text=Primary},
+  ext/.style={draw=MutedText, fill=gray!10, rounded corners=3pt, align=center, minimum height=9mm, inner sep=4pt, text=DarkText},
+  guard/.style={draw=PartialAmber, fill=PartialAmber!10, rounded corners=3pt, align=center, minimum height=9mm, inner sep=4pt, text=DarkText},
+  arr/.style={-{Stealth[length=2mm]}, thick, color=DarkText!75},
+  darr/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick, color=Primary}
+]
+  \node[ext] (client) {\textbf{MCP Client}\\(Copilot / Claude Code / Inspector)};
+  \node[box, right=11mm of client] (server) {\textbf{Lane A: Core Server}\\(\code{McpServer}, \code{ToolRegistry}, Resources)};
+  \node[box, right=10mm of server] (services) {\textbf{Domain Services}\\Discovery (\code{FR-01..03}), Analytics (\code{FR-04..05}),\\Proposal (\code{FR-06..07})};
+  \node[guard, below=7mm of services] (elicit) {\textbf{Lane C Guard (\code{FR-08})}\\Form Elicitation + Lock Claim};
+
+  \node[port, below=7mm of server] (port) {\textbf{YouTubeProvider Port} (\code{ADR-0010})};
+  \node[box, below left=7mm and -2mm of port] (live) {\textbf{Lane B: LiveProvider}\\Quota Holds + 15m Cache};
+  \node[box, below right=7mm and -2mm of port] (fix) {\textbf{FixtureProvider}\\(\code{--test-mode}, \code{FR-14})};
+  \node[ext, below=18mm of port] (yt) {\textbf{YouTube Data API v3 \& Google OAuth PKCE}};
+
+  \draw[darr] (client) -- node[above, font=\sffamily\tiny]{\code{stdio} JSON-RPC} (server);
+  \draw[arr] (server) -- (services);
+  \draw[arr] (server) |- (elicit);
+  \draw[arr] (services) -- (port);
+  \draw[arr] (elicit) -- (port);
+  \draw[arr] (port) -- (live);
+  \draw[arr] (port) -- (fix);
+  \draw[arr] (live) |- (yt);
+  \draw[arr, dashed] (elicit) |- node[right, font=\sffamily\tiny]{write only on confirm} (yt);
+\end{tikzpicture}%
+}
+\caption{Cross-lane hexagonal architecture separating transport, domain logic, Elicitation guard, and provider adapters.}
+\end{figure}
 
 \begin{itemize}
   \item \textbf{Hexagonal Provider Port (\code{ADR-0010}, \code{SE-6}):} All YouTube HTTP requests live exclusively inside \code{src/lane-b/} behind the \code{YouTubeProvider} interface. Higher layers (\code{server}, \code{account}, \code{playlist}) depend only on the port, so \code{--test-mode} (\code{FR-14}) cleanly substitutes \code{FixtureProvider}, a no-op auth stub, and temp directories without touching network or local credentials.
