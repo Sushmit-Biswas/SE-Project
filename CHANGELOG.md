@@ -11,7 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
-- Playlist search (ADR-0005, ADR-0010): when a language is requested, it is sent to YouTube's search as a relevance hint (`relevanceLanguage`), so more candidates are in that language. It is a hint, not a filter, so every video is still checked by the language rule. A language-neutral topic can still return few or no videos.
+- Playlist search (ADR-0005, ADR-0010, #37): when a language is requested, it is sent to YouTube's search as a relevance hint (`relevanceLanguage`). If the first page still leaves a short playlist, the second allowed search appends the language's English name to the topic (for example, `F1 Hindi`); original results stay first and duplicate IDs are ignored. The hint is not a filter, and the query expansion is a heuristic, so every video is still checked by the language rule and a language-neutral topic can still return few or no videos.
 - `CONTRIBUTING.md`: the trailer rule is reversed. Do not add a `Co-Authored-By:` trailer or a "generated with" footer for an AI assistant. Disclose AI assistance in the PR template and an `ai-session` note instead.
 
 - Playlist rules (ADR-0005, FR-07): videos shorter than 2 minutes are no longer proposed, which keeps Shorts and clips out (a smaller target or maximum video length lowers the minimum). A video that states no language is now kept when a language was requested, and the result and the confirmation dialog say the rule could not be checked for it. Before, a language such as `hi` often returned nothing. A video that states a different language is still dropped.

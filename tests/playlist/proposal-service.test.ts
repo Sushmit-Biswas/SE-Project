@@ -106,6 +106,56 @@ describe("FR-06 propose from a topic", () => {
     for (const [query] of plain.mock.calls) expect(query).not.toHaveProperty("relevanceLanguage");
   });
 
+  it("uses the second search for a language-name query when the first selection is short", async () => {
+    const provider = new TestProvider({
+      videos: [
+        makeVideo(1, { title: "F1 English review", language: "en" }),
+        makeVideo(2, { title: "F1 Hindi review", language: "hi" }),
+      ],
+      channels: [{ id: CHANNEL_ID, title: "Test channel" }],
+    });
+    const searchCalls: { query: string; relevanceLanguage?: string }[] = [];
+    provider.search = async (query) => {
+      searchCalls.push(query);
+      return query.query === "F1"
+        ? { items: [{ id: videoId(1), type: "video" }] }
+        : {
+            items: [
+              { id: videoId(1), type: "video" },
+              { id: videoId(2), type: "video" },
+            ],
+          };
+    };
+
+    const result = await service(provider).propose({
+      topic: "F1",
+      targetMinutes: 10,
+      language: "hi",
+    });
+
+    expect(searchCalls.map((call) => call.query)).toEqual(["F1", "F1 Hindi"]);
+    expect(searchCalls.every((call) => call.relevanceLanguage === "hi")).toBe(true);
+    expect(result.videos.map((video) => video.videoId)).toEqual([videoId(2)]);
+    expect(result.excluded.language_mismatch).toBe(1);
+  });
+
+  it("does not expand the query when the first page fills the target", async () => {
+    const provider = new TestProvider({
+      videos: [makeVideo(1, { title: "F1 Hindi overview", language: "hi" })],
+      channels: [{ id: CHANNEL_ID, title: "Test channel" }],
+    });
+    const spy = vi.spyOn(provider, "search");
+
+    const result = await service(provider).propose({
+      topic: "F1",
+      targetMinutes: 10,
+      language: "hi",
+    });
+
+    expect(result.shortfallSeconds).toBe(0);
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
+
   it("counts a video that the lookup did not return as unavailable", async () => {
     const provider = fixtureProvider(3);
     provider.hidden.add(videoId(2));
@@ -117,16 +167,21 @@ describe("FR-06 propose from a topic", () => {
   });
 
   it("stays within two search calls", async () => {
-    const provider = fixtureProvider(6);
-    let searches = 0;
-    const original = provider.search.bind(provider);
-    provider.search = async (query, ctx) => {
-      searches += 1;
-      const page = await original(query, ctx);
-      return { ...page, nextToken: "0" };
-    };
-    await service(provider).propose({ topic: "rust", targetMinutes: 30 });
-    expect(searches).toBeLessThanOrEqual(2);
+    for (const input of [
+      { topic: "rust", targetMinutes: 90 },
+      { topic: "rust", targetMinutes: 90, language: "hi" },
+    ]) {
+      const provider = fixtureProvider(6);
+      let searches = 0;
+      const original = provider.search.bind(provider);
+      provider.search = async (query, ctx) => {
+        searches += 1;
+        const page = await original(query, ctx);
+        return { ...page, nextToken: "0" };
+      };
+      await service(provider).propose(input);
+      expect(searches).toBe(2);
+    }
   });
 });
 

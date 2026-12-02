@@ -1,7 +1,7 @@
 # ADR-0005: Playlist rules and video selection
 
 - **Date:** 2026-11-27
-- **Amended:** 2026-11-29 after the first live proposals: a minimum video length, and videos with no stated language are kept and flagged (points 3, 5 and 10)
+- **Amended:** 2026-11-29 after the first live proposals: a minimum video length, and videos with no stated language are kept and flagged (points 3, 5 and 10); 2026-12-01 after issue #37 research: a bounded language-name fallback for short topic searches (points 2 and 10)
 - **Requirements:** FR-06, FR-07, FR-11, FR-13, NFR-03, NFR-04
 - **Issue / PR:** `docs/design-config-and-playlist-flow`
 - **Related ADRs:** ADR-0004 (saving and confirming the proposal), Lane B's provider, similarity and quota ADRs
@@ -30,7 +30,7 @@ Fixed by the SRS: exactly one of topic or source video; a target of 1 to 180 min
    - Unknown fields are rejected.
 
 2. **Candidates.** Selection runs on a list of candidate videos with details already loaded, in the order Lane B returns them.
-   - *Topic:* `search.list` (type video), one page of up to 50. A second page is fetched only if the selection is still short and a next page exists (at most two searches, FR-11). When a language was requested, each search also sends `relevanceLanguage` with that code, so the candidates are not mostly in another language. YouTube treats it as a hint, not a filter, so the language rule in point 3 still checks every video. It costs no extra quota. Results keep YouTube's search order, then `videos.list` loads details (at most 50 per call).
+   - *Topic:* `search.list` (type video), one page of up to 50. If the selection is short, a second call is made when possible (at most two searches, FR-11). Without a language request, it fetches the next page when one exists. With a language request, it searches the topic plus the language's English display name (for example, `F1 Hindi`) instead. The original search results stay first; duplicate IDs from the second call are ignored. Both calls pass `relevanceLanguage` when requested. YouTube treats that parameter as a hint, not a filter, so the language rule in point 3 still checks every video. The hint adds no call; the fallback uses the existing second-call allowance. Results keep search order, then `videos.list` loads details (at most 50 per call).
    - *Source video:* Lane B's similar-video pipeline ([discovery design](../design/lane-b-discovery.md)), up to 25 results. The source video itself is **not** in the playlist, matching FR-02. Playlists from a source video may therefore be shorter.
    - All reads go through the provider and the quota tracker. No account data is read.
 
@@ -72,6 +72,7 @@ Fixed by the SRS: exactly one of topic or source video; a target of 1 to 180 min
     - A shorter result is flagged with the right shortfall. An empty result saves no proposal.
     - Duplicates, and the source video is not included.
     - The same input gives the same output.
+    - Topic search: a short language-aware result triggers one language-name query; duplicate IDs are ignored, a full first-page selection does not trigger it, and the workflow stays within two search calls.
     - Titles with control characters, bidirectional overrides or instruction-like text stay data (NFR-03).
     - At most 2 searches, and the 20-proposal cap.
 
@@ -83,6 +84,7 @@ Fixed by the SRS: exactly one of topic or source video; a target of 1 to 180 min
 | Best fit to the target (subset-sum search) | Closest total to the target. | Breaks relevance order. More code and harder to explain. |
 | Stop at the first video that does not fit | Simplest. | Leaves large gaps when one long video ranks high. |
 | Allow the last video to overshoot the target | Fills the target. | The target stops being a limit. The SRS wording does not say overshoot is allowed. |
+| **Append the requested language's English name to one short-result query (chosen)** | Small, bounded query expansion; keeps the original ranking first and reuses the second search allowance. | A heuristic only; YouTube ranking and metadata cannot guarantee a match. |
 | **Unknown language is kept and flagged (chosen, since 2026-11-29)** | Language requests return results. The user is told which rule could not be checked and can decline. | A video in the wrong language can appear when its metadata is empty or wrong. |
 | Unknown language is dropped (first version) | The language rule is always honoured. | Most videos have no language field, so a language request often returned nothing. |
 | No minimum video length (first version) | Simplest. | Shorts of 5 to 35 seconds padded playlists. |
@@ -104,7 +106,7 @@ Fixed by the SRS: exactly one of topic or source video; a target of 1 to 180 min
 - Is 120 seconds the right minimum? It is a constant (`MIN_VIDEO_SECONDS`), so it is a one-line change.
 - Should a small shortfall (for example under a minute) still be reported as "shorter than requested"? The SRS only says to say if the playlist is shorter.
 - **Shorts use up the candidate slots.** In live checks 76 to 83 of 100 candidates for a broad topic (a cooking topic) were under 2 minutes, and about half for a news topic. They are dropped correctly, but a playlist can end up short or empty. A `videoDuration` search filter could help, but it takes only one range per search (4 to 20 minutes, or over 20), so it would change the candidate order. Not decided.
-- A language-neutral topic such as a short name or number ("F1") stays mostly English even with `relevanceLanguage`: in a live check a Hindi request for it still returned no videos. A topic written in that language, or a language-specific topic, works better.
+- A language-neutral topic such as a short name or number ("F1") may still return few or no videos even with `relevanceLanguage`. If the first page leaves a shortfall, the second search now appends the requested language's English name; this is a simple heuristic, not a guarantee. A topic written in that language, or a language-specific topic, may work better.
 - What title length does YouTube accept for a playlist? (UNVERIFIED) Lane B or Lane C checks the API reference.
 - Which language field is most reliable in practice, `defaultAudioLanguage` or `defaultLanguage`? Test with fixtures from real responses.
 

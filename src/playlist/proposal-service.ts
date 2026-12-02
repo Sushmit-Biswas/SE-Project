@@ -17,9 +17,15 @@ import type { Candidate, ProposalRules, ProposalVideo } from "./types.js";
 /** Search results per call and the number of calls. Matches ADR-0005 (at most 2 searches). */
 const SEARCH_PAGE_SIZE = 50;
 const MAX_SEARCH_PAGES = 2;
+const LANGUAGE_NAMES = new Intl.DisplayNames(["en"], { type: "language" });
 /** The similar-videos discovery returns at most 25 (Lane B's limit). */
 const SIMILAR_LIMIT = 25;
 const LOOKUP_CHUNK = 50;
+
+interface TopicCandidatePage {
+  candidates: Candidate[];
+  nextToken?: string;
+}
 
 export interface ProposeResult {
   /** Absent when no video matched: no proposal was saved. */
@@ -55,10 +61,13 @@ export class ProposalService {
     if (signal !== undefined) ctx.signal = signal;
 
     let candidates: Candidate[];
+    let nextPageToken: string | undefined;
     let sourceVideoId: string | undefined;
     let sourceTitle: string | undefined;
     if (value.topic !== undefined) {
-      candidates = await this.topicCandidates(value.topic, value.language, ctx);
+      const firstPage = await this.topicCandidates(value.topic, value.language, ctx);
+      candidates = firstPage.candidates;
+      nextPageToken = firstPage.nextToken;
     } else {
       sourceVideoId = parseVideoId(value.sourceVideo as string);
       const source = (await this.deps.provider.videosByIds([sourceVideoId], ctx))[0];
@@ -80,7 +89,38 @@ export class ProposalService {
     const options: { sourceVideoId?: string; sourceTitle?: string } = {};
     if (sourceVideoId !== undefined) options.sourceVideoId = sourceVideoId;
     if (sourceTitle !== undefined) options.sourceTitle = sourceTitle;
-    const result = plan(value, candidates, options);
+    let result = plan(value, candidates, options);
+
+    if (
+      value.topic !== undefined &&
+      result.shortfallSeconds > 0 &&
+      ctx.workflow.searchAttempts < MAX_SEARCH_PAGES
+    ) {
+      let additionalPage: TopicCandidatePage | undefined;
+      if (value.language !== undefined) {
+        const languageName = LANGUAGE_NAMES.of(value.language) ?? value.language;
+        additionalPage = await this.topicCandidates(
+          `${value.topic} ${languageName}`,
+          value.language,
+          ctx,
+        );
+      } else if (nextPageToken !== undefined) {
+        additionalPage = await this.topicCandidates(value.topic, undefined, ctx, nextPageToken);
+      }
+
+      if (additionalPage !== undefined) {
+        const seen = new Set(candidates.map((candidate) => candidate.videoId));
+        candidates = [
+          ...candidates,
+          ...additionalPage.candidates.filter((candidate) => {
+            if (seen.has(candidate.videoId)) return false;
+            seen.add(candidate.videoId);
+            return true;
+          }),
+        ];
+        result = plan(value, candidates, options);
+      }
+    }
 
     const base = {
       title: result.title,
@@ -107,27 +147,23 @@ export class ProposalService {
     topic: string,
     language: string | undefined,
     ctx: CallContext,
-  ): Promise<Candidate[]> {
+    pageToken?: string,
+  ): Promise<TopicCandidatePage> {
     const ids: string[] = [];
-    let pageToken: string | undefined;
-    for (let page = 0; page < MAX_SEARCH_PAGES; page += 1) {
-      const result = await this.deps.provider.search(
-        {
-          query: topic,
-          type: "video",
-          // A requested language is passed on as a hint so the candidates are not mostly in
-          // another language. The language rule still checks each video (ADR-0005).
-          ...(language === undefined ? {} : { relevanceLanguage: language }),
-          pageSize: SEARCH_PAGE_SIZE,
-          ...(pageToken === undefined ? {} : { pageToken }),
-        },
-        ctx,
-      );
-      for (const hit of result.items) {
-        if (hit.type === "video" && !ids.includes(hit.id)) ids.push(hit.id);
-      }
-      pageToken = result.nextToken;
-      if (pageToken === undefined) break;
+    const result = await this.deps.provider.search(
+      {
+        query: topic,
+        type: "video",
+        // A requested language is passed on as a hint so the candidates are not mostly in
+        // another language. The language rule still checks each video (ADR-0005).
+        ...(language === undefined ? {} : { relevanceLanguage: language }),
+        pageSize: SEARCH_PAGE_SIZE,
+        ...(pageToken === undefined ? {} : { pageToken }),
+      },
+      ctx,
+    );
+    for (const hit of result.items) {
+      if (hit.type === "video" && !ids.includes(hit.id)) ids.push(hit.id);
     }
 
     const found = new Map<string, Video>();
@@ -137,9 +173,12 @@ export class ProposalService {
         found.set(video.id, video);
       }
     }
-    return ids.map((id) => {
-      const video = found.get(id);
-      return video === undefined ? unavailableCandidate(id) : toCandidate(video);
-    });
+    return {
+      candidates: ids.map((id) => {
+        const video = found.get(id);
+        return video === undefined ? unavailableCandidate(id) : toCandidate(video);
+      }),
+      ...(result.nextToken === undefined ? {} : { nextToken: result.nextToken }),
+    };
   }
 }

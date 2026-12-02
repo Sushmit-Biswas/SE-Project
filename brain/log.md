@@ -51,3 +51,4 @@ Format: `- YYYY-MM-DD | <skill or manual> | <author> | <what changed> | <PR/issu
 - 2026-12-01 | manual (AI-assisted) | Het Chavadia | Added [[2026-12-01-similar-channels-empty-result]] (`FR-03`, `FR-13`, #34) | fix/similar-channels-empty-result
 - 2026-12-01 | manual (AI-assisted) | Het Chavadia | Added [[2026-12-01-copilot-client-test]] (`FR-08`, `FR-13`, `FR-14`, `NFR-03`) | docs/copilot-client-test
 - 2026-12-01 | manual (AI-assisted) | Het Chavadia | Added [[2026-12-01-search-relevance-language]] (`FR-06`, `FR-07`, ADR-0005) | fix/search-relevance-language
+- 2026-12-01 | manual (AI-assisted session) | Sushmit Biswas | Added [[2026-12-01-language-neutral-playlist-fallback]] (`FR-06`, `FR-07`, #37, ADR-0005) | #37
