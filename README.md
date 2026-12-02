@@ -8,7 +8,7 @@ A local [Model Context Protocol](https://modelcontextprotocol.io) server written
 
 ## Documents
 
-- Final Project Report (LaTeX): [docs/report/main.tex](docs/report/main.tex)
+- Final Project Report: [docs/report/report.pdf](docs/report/report.pdf) ([LaTeX source](docs/report/main.tex))
 - Requirements: [docs/srs/SRS.md](docs/srs/SRS.md) (Markdown copy of the submitted [SRS v1.1](docs/srs/SRS-Final-Revision.docx))
 - Course briefs: [docs/course/](docs/course/)
 - System architecture & lane design: [docs/design/architecture.md](docs/design/architecture.md) and [docs/design/](docs/design/)
