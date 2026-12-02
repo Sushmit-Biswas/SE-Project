@@ -13,9 +13,10 @@
 \usepackage[table,dvipsnames]{xcolor}
 \usepackage{enumitem}
 \usepackage{titlesec}
+\usepackage{needspace}
 \usepackage{fancyhdr}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usetikzlibrary{arrows.meta,positioning}
 \usepackage{hyperref}
 
 % --- Color Palette (Clean Slate & Cobalt) ---
@@ -36,17 +37,22 @@
   pdfauthor={Team AI Spamlords}
 }
 
-% Safe monospace wrapping at /, _, ., - (prevents right-margin overflow)
+% \code{} for spaceless paths/identifiers (breaks cleanly at /, _, ., -)
+% \cmd{} for multi-word shell commands (preserves spaces)
 \newcommand{\code}[1]{{\ttfamily\small\nolinkurl{#1}}}
+\newcommand{\cmd}[1]{{\ttfamily\small #1}}
 \newcommand{\done}{\textcolor{DoneGreen}{\textbf{Done}}}
 \newcommand{\partialstat}{\textcolor{PartialAmber}{\textbf{Partial}}}
 
-\setstretch{1.12}
+\setstretch{1.16}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
+\setlength{\parskip}{6pt}
 
-\setlist[itemize]{leftmargin=1.3em,itemsep=2pt,topsep=3pt,parsep=0pt}
-\setlist[enumerate]{leftmargin=1.3em,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[itemize]{leftmargin=1.35em,itemsep=3.5pt,topsep=4pt,parsep=1pt}
+\setlist[enumerate]{leftmargin=1.35em,itemsep=3.5pt,topsep=4pt,parsep=1pt}
+
+% Prevent orphan headings at the bottom of a page
+\newcommand{\Heading}[1]{\needspace{5\baselineskip}\section{#1}}
 
 \titleformat{\section}
   {\sffamily\large\bfseries\color{Primary}}
@@ -55,14 +61,14 @@
 \titleformat{\subsection}
   {\sffamily\normalsize\bfseries\color{DarkText}}
   {}{0em}{}
-\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\section}{0pt}{13pt}{6pt}
 \titlespacing*{\subsection}{0pt}{8pt}{3pt}
 
 % --- Header & Footer ---
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{MutedText}YouTube Video Intelligence MCP Server --- Team AI Spamlords}
-\fancyhead[R]{\sffamily\footnotesize\color{MutedText}\code{v1.0.0} / \code{v1.0.1}}
+\fancyhead[R]{\sffamily\footnotesize\color{MutedText}\code{v1.0.0} / \code{v1.0.1} / \code{v1.1.0}}
 \fancyfoot[C]{\sffamily\footnotesize\color{MutedText}Page \thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
@@ -82,7 +88,7 @@
   {\sffamily\large Software Engineering Project Report \quad\textbullet\quad \textbf{Team AI Spamlords}}\\[6pt]
   {\footnotesize\color{MutedText}
     \mbox{\textbf{Repository:} \url{https://github.com/Sushmit-Biswas/SE-Project}} \ \textbar\ %
-    \mbox{\textbf{Releases:} \code{v1.0.0}, \code{v1.0.1}} \ \textbar\ %
+    \mbox{\textbf{Releases:} \code{v1.0.0}, \code{v1.0.1}, \code{v1.1.0}} \ \textbar\ %
     \mbox{\textbf{Date:} 2026-12-02}
   }
 \end{center}
@@ -91,11 +97,11 @@
 \vspace{4pt}
 
 % ------------------------------------------------------------------
-\section{Cover and Summary}
+\Heading{Cover and Summary}
 % ------------------------------------------------------------------
 
 {\small
-\renewcommand{\arraystretch}{1.25}
+\renewcommand{\arraystretch}{1.26}
 \begin{tabularx}{\textwidth}{@{}L{3.1cm} L{2.1cm} Y L{1.5cm}@{}}
 \toprule
 \rowcolor{HeaderBg}
@@ -113,15 +119,15 @@ Het Chavadia & BT2024052 & OAuth PKCE CLI, config/redaction, playlist rules, sto
 \textbf{Problem Statement.} AI assistants cannot reliably query live YouTube metadata, summarise a user's channel engagement, or assemble rule-constrained playlists without fabricating links or modifying an account silently. We built a local \textbf{Model Context Protocol (MCP)} server in TypeScript (Node.js 22) over \code{stdio}, backed exclusively by the official YouTube Data API v3. It exposes seven tools and two read-only resources, enforces separate search/general quota caps and strict privacy guards, isolates all YouTube HTTP calls behind a mockable provider interface, and creates a private playlist \emph{only} after explicit human approval via form-mode \textbf{MCP Elicitation}.
 
 % ------------------------------------------------------------------
-\section{Scope and Functional Requirement Status}
+\Heading{Scope and Functional Requirement Status}
 % ------------------------------------------------------------------
 
 All 14 functional requirements (\code{FR-01}--\code{FR-14}), 6 non-functional requirements (\code{NFR-01}--\code{NFR-06}), 3 skill deliverables (\code{SK-01}--\code{SK-03}), and 5 process deliverables (\code{PR-01}--\code{PR-05}) from \code{docs/srs/SRS.md} (v1.1) are tracked end-to-end in \code{docs/traceability.md}.
 
 \vspace{4pt}
 {\small
-\renewcommand{\arraystretch}{1.22}
-\begin{tabularx}{\textwidth}{@{}L{1.55cm} L{4.6cm} L{1.45cm} Y@{}}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{@{}L{1.65cm} L{4.55cm} L{1.45cm} Y@{}}
 \toprule
 \rowcolor{HeaderBg}
 \textbf{ID} & \textbf{Requirement Summary} & \textbf{Status} & \textbf{Verification / Evidence} \\
@@ -135,7 +141,7 @@ FR-06 & \code{propose_playlist}: 1--180 min plan & \done & \code{proposal-servic
 FR-07 & Playlist rules (max/min len, language) & \partialstat & \code{too_short} + rules done (PR \#33); language-neutral non-English searches (\#37) mitigated (PR \#38, \#39) \\
 FR-08 & \code{create_playlist}: Elicitation + claim & \partialstat & Atomic claim (\#20) + confirm/decline done; Copilot timeout \& skip-dialog UI edge cases unrecorded \\
 FR-09 & Channel/video pre-checks \& partials & \done & \code{create-workflow.test.ts}, \code{create-workflow-live.test.ts} \\
-FR-10 & Google OAuth PKCE + \code{auth} CLI & \done & \code{auth/*.test.ts}, re-login fix (\#29 / PR \#30) \\
+FR-10 & Google OAuth PKCE + \cmd{auth} CLI & \done & \code{auth/*.test.ts}, re-login fix (\#29 / PR \#30) \\
 FR-11 & Two-bucket Pacific quota holds & \done & \code{lane-b.test.ts}, \code{youtube://quota/status} \\
 FR-12 & 15-min public cache, no PII disk cache & \done & \code{lane-b.test.ts}, \code{ADR-0013} \\
 FR-13 & Typed errors + empty explanations & \done & \code{registry-mapping.test.ts}, \code{withEmptyNote} (\#34) \\
@@ -143,13 +149,13 @@ FR-14 & Stdio MCP, \code{--test-mode}, 2 resources & \done & \code{production.te
 \midrule
 NFR-01..06 & Secrets, privacy, injection, caps, DI & \done & \code{security-and-isolation.test.ts}, \code{gitleaks}, Win ACL \\
 SK-01..03 & \code{local-check}, \code{video-to-playlist}, \code{brain-*} & \done & \code{skill-evals.test.ts}, \code{brain-skills.test.ts} \\
-PR-01..05 & Brain, 13 ADRs, CI, defects, report & \done & \code{validate:brain}, \code{validate:skills}, tags \code{v1.0.0}/\code{v1.0.1} \\
+PR-01..05 & Brain, 13 ADRs, CI, defects, report & \done & \code{validate:brain}, \code{validate:skills}, tags \code{v1.0.0}--\code{v1.1.0} \\
 \bottomrule
 \end{tabularx}
 }
 
 % ------------------------------------------------------------------
-\section{Architecture and Key Design Decisions}
+\Heading{Architecture and Key Design Decisions}
 % ------------------------------------------------------------------
 
 The system enforces clean module boundaries documented in \code{docs/design/architecture.md} and 13 Architecture Decision Records (\code{docs/adr/0001}--\code{0013}), each citing distilled knowledge notes in \code{brain/}:
@@ -158,34 +164,40 @@ The system enforces clean module boundaries documented in \code{docs/design/arch
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
-  font=\sffamily\scriptsize,
-  node distance=7mm and 8mm,
-  box/.style={draw=Primary!70, fill=HeaderBg, rounded corners=3pt, align=center, minimum height=9mm, inner sep=4pt, text=DarkText},
-  port/.style={draw=Accent, fill=white, thick, rounded corners=3pt, align=center, minimum height=8mm, inner sep=4pt, text=Primary},
-  ext/.style={draw=MutedText, fill=gray!10, rounded corners=3pt, align=center, minimum height=9mm, inner sep=4pt, text=DarkText},
-  guard/.style={draw=PartialAmber, fill=PartialAmber!10, rounded corners=3pt, align=center, minimum height=9mm, inner sep=4pt, text=DarkText},
-  arr/.style={-{Stealth[length=2mm]}, thick, color=DarkText!75},
-  darr/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick, color=Primary}
+  font=\sffamily\footnotesize,
+  box/.style={draw=Primary!75, fill=HeaderBg, rounded corners=3pt, align=center, minimum height=10mm, inner sep=6pt, text=DarkText},
+  port/.style={draw=Accent, fill=white, thick, rounded corners=3pt, align=center, minimum height=9mm, inner sep=6pt, text=Primary},
+  ext/.style={draw=MutedText, fill=gray!10, rounded corners=3pt, align=center, minimum height=10mm, inner sep=6pt, text=DarkText},
+  guard/.style={draw=PartialAmber, fill=PartialAmber!10, rounded corners=3pt, align=center, minimum height=10mm, inner sep=6pt, text=DarkText},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, color=DarkText!75},
+  darr/.style={{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}, thick, color=Primary}
 ]
-  \node[ext] (client) {\textbf{MCP Client}\\(Copilot / Claude Code / Inspector)};
-  \node[box, right=11mm of client] (server) {\textbf{Lane A: Core Server}\\(\code{McpServer}, \code{ToolRegistry}, Resources)};
-  \node[box, right=10mm of server] (services) {\textbf{Domain Services}\\Discovery (\code{FR-01..03}), Analytics (\code{FR-04..05}),\\Proposal (\code{FR-06..07})};
-  \node[guard, below=7mm of services] (elicit) {\textbf{Lane C Guard (\code{FR-08})}\\Form Elicitation + Lock Claim};
+  % Top row: Client -> Core Server -> Domain Services (generous horizontal spacing)
+  \node[ext] (client) {\textbf{MCP Client}\\Copilot / Claude Code / Inspector};
+  \node[box, right=22mm of client] (server) {\textbf{Lane A: Core Server}\\\code{McpServer}, \code{ToolRegistry}, Resources};
+  \node[box, right=14mm of server] (services) {\textbf{Domain Services}\\Discovery (\code{FR-01..03}), Analytics (\code{FR-04..05}),\\Proposal (\code{FR-06..07})};
 
-  \node[port, below=7mm of server] (port) {\textbf{YouTubeProvider Port} (\code{ADR-0010})};
-  \node[box, below left=7mm and -2mm of port] (live) {\textbf{Lane B: LiveProvider}\\Quota Holds + 15m Cache};
-  \node[box, below right=7mm and -2mm of port] (fix) {\textbf{FixtureProvider}\\(\code{--test-mode}, \code{FR-14})};
-  \node[ext, below=18mm of port] (yt) {\textbf{YouTube Data API v3 \& Google OAuth PKCE}};
+  % Middle row: Port under Server, Elicitation Guard under Services (no crossing!)
+  \node[port, below=11mm of server] (port) {\textbf{YouTubeProvider Port} (\code{ADR-0010})};
+  \node[guard, below=11mm of services] (elicit) {\textbf{Lane C Guard} (\code{FR-08})\\Form Elicitation + Lock Claim};
 
-  \draw[darr] (client) -- node[above, font=\sffamily\tiny]{\code{stdio} JSON-RPC} (server);
+  % Bottom adapters under Port
+  \node[box, below left=10mm and -12mm of port] (live) {\textbf{Lane B: LiveProvider}\\Quota Holds + 15m Cache};
+  \node[box, below right=10mm and -12mm of port] (fix) {\textbf{FixtureProvider}\\\code{--test-mode} (\code{FR-14})};
+
+  % External YouTube API at bottom
+  \node[ext, below=26mm of port] (yt) {\textbf{YouTube Data API v3 \& Google OAuth PKCE}};
+
+  % Clean non-overlapping edges
+  \draw[darr] (client) -- node[above=2pt, font=\sffamily\scriptsize]{\code{stdio} JSON-RPC} (server);
   \draw[arr] (server) -- (services);
-  \draw[arr] (server) |- (elicit);
-  \draw[arr] (services) -- (port);
+  \draw[arr] (services) -- (elicit);
+  \draw[arr] (services.south west) -- (port.north east);
   \draw[arr] (elicit) -- (port);
   \draw[arr] (port) -- (live);
   \draw[arr] (port) -- (fix);
-  \draw[arr] (live) |- (yt);
-  \draw[arr, dashed] (elicit) |- node[right, font=\sffamily\tiny]{write only on confirm} (yt);
+  \draw[arr] (live.south) |- (yt.west);
+  \draw[arr, dashed] (elicit.south) |- node[below right=1pt and 4pt, font=\sffamily\scriptsize]{write only on confirm} (yt.east);
 \end{tikzpicture}%
 }
 \caption{Cross-lane hexagonal architecture separating transport, domain logic, Elicitation guard, and provider adapters.}
@@ -200,19 +212,19 @@ The system enforces clean module boundaries documented in \code{docs/design/arch
 \end{itemize}
 
 % ------------------------------------------------------------------
-\section{Testing and Quality of AI-Generated Code}
+\Heading{Testing and Quality of AI-Generated Code}
 % ------------------------------------------------------------------
 
 Automated offline CI and manual live smoke checks follow \code{ADR-0006}, \code{ADR-0007}, and \code{docs/testing.md}:
 
 \begin{itemize}
-  \item \textbf{CI Quality Gate (\code{npm run check}):} Enforces strict TypeScript compilation, ESLint, Prettier, 33 Vitest test suites, \code{validate:skills}, and \code{validate:brain}, paired with \code{gitleaks} secret scanning in GitHub Actions.
+  \item \textbf{CI Quality Gate (\cmd{npm run check}):} Enforces strict TypeScript compilation, ESLint, Prettier, 33 Vitest test suites, \code{validate:skills}, and \code{validate:brain}, paired with \code{gitleaks} secret scanning in GitHub Actions.
   \item \textbf{Suite Coverage (435 passing tests + 7 POSIX-only skipped on Windows):} Covers unit rules, \code{InMemoryTransport} MCP end-to-end flows (\code{FR-01}--\code{09}), adversarial prompt-injection payloads (\code{NFR-03}), Windows ACL checks, and deterministic skill evaluations (\code{TQ-7}). Under heavy parallel disk contention on Windows, \code{tests/smoke.test.ts} once timed out at 5000\,ms on cold module import and passed cleanly (3.69\,s) on re-run.
   \item \textbf{Defect Log \& Regression Tests (\code{docs/defects.md}, \code{TQ-8}):} Live verification uncovered four defects tracked as GitHub issues: Windows concurrent proposal claim race (\code{\#20}), second-login token revocation + hidden auth reason (\code{\#29}), empty \code{find_similar_channels} when channel name dominated query (\code{\#34}), and sparse non-English playlist matches (\code{\#37}). Fixes merged via PRs \code{\#21}, \code{\#30}, \code{\#35}, \code{\#38}, and \code{\#39} with targeted regression tests.
 \end{itemize}
 
 % ------------------------------------------------------------------
-\section{Agent Skills and Second Brain Usage}
+\Heading{Agent Skills and Second Brain Usage}
 % ------------------------------------------------------------------
 
 \begin{itemize}
@@ -221,31 +233,30 @@ Automated offline CI and manual live smoke checks follow \code{ADR-0006}, \code{
 \end{itemize}
 
 % ------------------------------------------------------------------
-\section{AI-Assisted Development}
+\Heading{AI-Assisted Development}
 % ------------------------------------------------------------------
 
 \textbf{Where AI helped:} Agents (Claude Code, Antigravity/Gemini, GitHub Copilot) accelerated strict TypeScript scaffolding across all six source modules, generated comprehensive negative and boundary Vitest suites, drew Mermaid sequence/component diagrams, and synchronized traceability and changelog records.
 
-\vspace{4pt}
 \textbf{Where AI went wrong:}
 \begin{enumerate}
   \item \emph{Unbounded pagination loop:} Initial \code{FR-04}/\code{FR-05} account helpers looped on \code{nextPageToken} without a cycle guard; peer review caught the risk and added \code{seenTokens} detection plus a 20-page ceiling.
-  \item \emph{Premature self-merge (\code{PR \#31}):} An agent merged release \code{PR \#31} directly after CI passed without external teammate approval (\code{PR-03}). Human oversight caught it; \code{main} was reset to \code{d521054}, \code{\#31} marked superseded, and \code{PR \#32} properly approved by \code{its-sasi-03}.
-  \item \emph{Spurious config edit under bash failure:} When reviewing \code{PR \#33}, another session hit a shell Vitest error and modified \code{vitest.config.ts} directly on \code{main} (\code{globals: true}) before hitting quota; subsequent audit caught and reverted the unintended edit.
-  \item \emph{Shell-escaping bugs:} PowerShell string interpolation mangled backticks/escapes in GitHub PR descriptions and review comments (\code{\textbackslash oo\_short}), requiring raw here-strings (\code{--body-file -}) to fix cleanly.
+  \item \emph{Premature self-merge (\cmd{PR \#31}):} An agent merged release \cmd{PR \#31} directly after CI passed without external teammate approval (\code{PR-03}). Human oversight caught it; \code{main} was reset to \code{d521054}, \code{\#31} marked superseded, and \cmd{PR \#32} properly approved by \code{its-sasi-03}.
+  \item \emph{Spurious config edit under bash failure:} When reviewing \cmd{PR \#33}, another session hit a shell Vitest error and modified \code{vitest.config.ts} directly on \code{main} (\cmd{globals: true}) before hitting quota; subsequent audit caught and reverted the unintended edit.
+  \item \emph{Shell-escaping bugs:} PowerShell string interpolation mangled backticks/escapes in GitHub PR descriptions and review comments (e.g., turning \code{too_short} into \cmd{\textbackslash oo\_short}), requiring raw here-strings (\code{--body-file -}) to fix cleanly.
 \end{enumerate}
 
-\textbf{Where Human Judgment Was Essential:} Rotating exposed OAuth secrets (\code{NFR-01} after credentials appeared in group chat), configuring Google Cloud Console OAuth test users and live YouTube channels, making the \code{FR-07} product call in \code{PR \#33} (120\,s Shorts minimum and keeping unknown-language videos with a confirmation warning), and enforcing cross-lane PR reviews.
+\textbf{Where Human Judgment Was Essential:} Rotating exposed OAuth secrets (\code{NFR-01} after credentials appeared in group chat), configuring Google Cloud Console OAuth test users and live YouTube channels, making the \code{FR-07} product call in \cmd{PR \#33} (120\,s Shorts minimum and keeping unknown-language videos with a confirmation warning), and enforcing cross-lane PR reviews.
 
 % ------------------------------------------------------------------
-\section{Team Process}
+\Heading{Team Process}
 % ------------------------------------------------------------------
 
 Development followed \code{docs/development-plan.md} across three lanes with a cross-lane review ring (Lane C $\rightarrow$ Lane B $\rightarrow$ Lane A), coordinating over WhatsApp and GitHub PRs.
 
 \vspace{4pt}
 {\small
-\renewcommand{\arraystretch}{1.22}
+\renewcommand{\arraystretch}{1.24}
 \begin{tabularx}{\textwidth}{@{}L{2.8cm} L{2.8cm} c c Y@{}}
 \toprule
 \rowcolor{HeaderBg}
@@ -258,13 +269,12 @@ Sasipreetam Sajja & Lane B (Provider) & 3 & 5 & \code{YouTubeProvider}, discover
 \bottomrule
 \end{tabularx}
 }
-{\footnotesize\color{MutedText} *Non-merge commits from \code{git shortlog -sn --no-merges main} across 35+ merged PRs; Lane A core and Lane B features landed in larger consolidated PRs.}
+{\footnotesize\color{MutedText} *Non-merge commits from \cmd{git shortlog -sn --no-merges main} across 35+ merged PRs; Lane A core and Lane B features landed in larger consolidated PRs.}
 
-\vspace{4pt}
-\textbf{Process Amendments \& Disagreements:} The team updated \code{CONTRIBUTING.md} twice after discussion: (1)~limiting GitHub Issues strictly to post-code defects rather than planned tasks, and (2)~removing AI \code{Co-Authored-By} commit trailers in favor of explicit PR disclosures and \code{ai-session} notes. A design debate on \code{FR-07} strict language rejection vs.\ keeping unlabelled videos was resolved empirically through live tests (\code{PR \#33}, \code{ADR-0005}).
+\textbf{Process Amendments \& Disagreements:} The team updated \code{CONTRIBUTING.md} twice after discussion: (1)~limiting GitHub Issues strictly to post-code defects rather than planned tasks, and (2)~removing AI \code{Co-Authored-By} commit trailers in favor of explicit PR disclosures and \code{ai-session} notes. A design debate on \code{FR-07} strict language rejection vs.\ keeping unlabelled videos was resolved empirically through live tests (\cmd{PR \#33}, \code{ADR-0005}).
 
 % ------------------------------------------------------------------
-\section{Challenges}
+\Heading{Challenges}
 % ------------------------------------------------------------------
 
 \begin{itemize}
@@ -274,7 +284,7 @@ Sasipreetam Sajja & Lane B (Provider) & 3 & 5 & \code{YouTubeProvider}, discover
 \end{itemize}
 
 % ------------------------------------------------------------------
-\section{Learnings and Individual Reflections}
+\Heading{Learnings and Individual Reflections}
 % ------------------------------------------------------------------
 
 \begin{itemize}
@@ -285,7 +295,7 @@ Sasipreetam Sajja & Lane B (Provider) & 3 & 5 & \code{YouTubeProvider}, discover
 \end{itemize}
 
 % ------------------------------------------------------------------
-\section{Limitations and Future Work}
+\Heading{Limitations and Future Work}
 % ------------------------------------------------------------------
 
 \begin{itemize}
