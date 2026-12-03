@@ -2,7 +2,7 @@
 
 Development plan and task breakdown (SE-4, PR-02). Requirement IDs refer to the [SRS](srs/SRS.md). Lanes follow each member's SRS review focus (SRS §1.5).
 
-> **Status below is as of 2026-12-02 (Releases `v1.0.0`, `v1.0.1`, `v1.1.0`).**
+> **Status below is as of 2026-12-02 (Releases `v1.0.0`, `v1.0.1`; `v1.1.0` to be tagged on PR #40 merge).**
 
 ## Status on 2026-12-02
 
@@ -101,7 +101,7 @@ Lane A is shared, but each of its tasks names **one** owner, and each member com
 | `local-check` live | A (Sushmit) |
 | `brain-query` live | A (Muawiyah) |
 | FR-5 Playlist creation, plus the walk-through tracing one requirement from note to ADR, code and test (FR-08) | C |
-| Final release tags (`v1.0.0`, `v1.0.1`, `v1.1.0`), report (`docs/report/main.tex`), testing & defects docs | A (Sushmit) | ✅ Done (`v1.0.0`, `v1.0.1`; `v1.1.0` + report/docs in PR #40) |
+| Final release tags (`v1.0.0`, `v1.0.1`, `v1.1.0` on merge), report (`docs/report/main.tex`, `report.pdf`), testing & defects docs | A (Sushmit) | ✅ Done (`v1.0.0`, `v1.0.1` live; report/docs in PR #40, `v1.1.0` to be tagged on merge) |
 
 **Deadline:** TBD
 

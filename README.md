@@ -1,6 +1,6 @@
 # YouTube Video Intelligence MCP Server
 
-**Team:** AI Spamlords | **Releases:** `v1.0.0`, `v1.0.1`, `v1.1.0`
+**Team:** AI Spamlords | **Releases:** `v1.0.0`, `v1.0.1` (`v1.1.0` tagged on PR #40 merge)
 
 A local [Model Context Protocol](https://modelcontextprotocol.io) server written in TypeScript (Node.js 22). It lets an AI client discover, analyse and curate YouTube videos for an authorised user through the official YouTube Data API v3. Playlists are created only after explicit user confirmation via form-mode MCP Elicitation.
 

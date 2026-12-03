@@ -22,10 +22,11 @@ Verification plan and observed test results covering unit, integration, end-to-e
 
 ## 3. Execution Results
 
-### Automated Offline CI (`npm run check`, Node 22 on Windows & Ubuntu CI)
-- Verified on `main`: `tsc --noEmit`/build, ESLint, Prettier, `validate:skills` (5 skills OK), `validate:brain` (54+ files OK), and `gitleaks` all pass.
-- Latest Vitest suite execution across all **33 test files** (`425` tests executed, `7` POSIX-only file-permission tests skipped on Windows):
-  - `tests/smoke.test.ts` once hit the 5000 ms cold-import timeout under parallel worker contention on Windows and **passed (3.69 s)** on immediate re-run; all remaining 32 test files passed on the first pass (total `425` passed, `7` POSIX-only skipped on Windows).
+### Automated Offline CI (`npm run check`, `ubuntu-latest` CI & Windows local, Node 22)
+- Verified via `npm run check`: `tsc` build, ESLint, Prettier, `validate:skills` (5 skills OK), `validate:brain` (61 files OK: 48 notes under `brain/` + 13 ADRs in `docs/adr/`), and `gitleaks` all pass.
+- Latest Vitest suite execution across all **33 test files** (**442 tests** total):
+  - **Ubuntu CI (`ubuntu-latest`, Node 22):** `33 test files passed | 442 passed (442)`.
+  - **Windows local (Node 22):** `33 test files passed | 435 passed | 7 POSIX-only skipped (442)`. Under heavy parallel worker contention on Windows, `tests/smoke.test.ts` once hit Vitest's 5000 ms cold-import timeout and passed (3.69 s) on re-run.
 
 ### Live YouTube & MCP Client Verification (Manual, Outside PR CI)
 - **Live stdio client tests (`--live`):** Verified all 7 tools, 2 resources, `AuthService` read+write PKCE sign-in, Windows ACL checks (`scripts/lane-b-final-check.mjs --acl-only`), MCP Elicitation decline (no mutation) vs accept (real private playlist created), and invalid-input errors (`FR-13`).
