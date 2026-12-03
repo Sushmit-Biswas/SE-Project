@@ -2,14 +2,14 @@
 
 Development plan and task breakdown (SE-4, PR-02). Requirement IDs refer to the [SRS](srs/SRS.md). Lanes follow each member's SRS review focus (SRS §1.5).
 
-> **Deadlines:** to be added. Status below is as of 2026-12-01.
+> **Status below is as of 2026-12-02 (Releases `v1.0.0`, `v1.0.1`; `v1.1.0` to be tagged on PR #40 merge).**
 
-## Status on 2026-12-01
+## Status on 2026-12-02
 
-- **Built and merged:** all seven tools and both resources. The pull requests are listed in the repository history: Lane B provider and discovery (#17, #24), Lane C config, rules and store (#16), sign-in core and commands (#19, #27), playlist workflow (#23), registry, account tools and server integration (#25, #26, #28), and the `v1.0.0` changelog (#32).
-- **Fixes found by live testing, merged:** #29 (a second sign-in broke the token, fixed in #30), the playlist rule quality change (#33), and #34 (empty similar-channels result, fixed in #35).
-- **Live checks:** a smoke check and a full run through GitHub Copilot in VS Code, including one real, confirmed playlist. See [the client test record](client-test-copilot-vscode.md) and the [setup and run guide](setup-and-run-guide.md).
-- **Not done yet:** the timeout, dialog readability, "skip the dialog" and sign-in message checks in a client (listed in the record), any client other than Copilot, and any operating system other than Linux. Non-English playlist requests often return nothing, because the search is not told the language.
+- **Built and merged:** all seven tools and both resources. The pull requests are listed in the repository history: Lane B provider and discovery (#17, #24), Lane C config, rules and store (#16), sign-in core and commands (#19, #27), playlist workflow (#23), registry, account tools and server integration (#25, #26, #28), `v1.0.0` release (#32), and final report/submission documentation.
+- **Fixes found by live testing, merged:** #29 (a second sign-in broke the token, fixed in #30), playlist rule quality (#33, tagged `v1.0.1`), #34 (empty similar-channels result, fixed in #35), and #37 (non-English language search hint and fallback, mitigated in #38 and #39).
+- **Live checks:** a smoke check, Windows ACL checks, automated `--test-mode` / live stdio MCP checks on Windows, and a full run through GitHub Copilot in VS Code on Linux (including real confirmed private playlists). See [the client test record](client-test-copilot-vscode.md) and the [setup and run guide](setup-and-run-guide.md).
+- **Remaining open items:** the client-side 5-minute timeout, dialog readability, prompt-injection "skip the dialog", and post-logout sign-in message recordings in Copilot (`docs/client-test-copilot-vscode.md`), plus language-neutral non-English playlist queries where YouTube returns sparse tagged candidates (#37).
 
 ## Lanes
 
@@ -36,7 +36,7 @@ Lane A is shared, but each of its tasks names **one** owner, and each member com
 
 | Work | Lane | Status |
 | --- | --- | --- |
-| Architecture doc and UML/ER diagrams (SE-2); each lane contributes diagrams for its area | A (Muawiyah lead; Sushmit testing/security) | ✅ Lane A components and data boundaries, and Lane B and C diagrams merged. There is no single overview page across all lanes in `docs/design/` |
+| Architecture doc and UML/ER diagrams (SE-2); each lane contributes diagrams for its area | A (Muawiyah lead; Sushmit testing/security) | ✅ Cross-lane overview in [architecture.md](design/architecture.md), plus Lane A, B, and C diagrams in `docs/design/` |
 | This plan: task breakdown (SE-4), tracked here and in PRs, not as issues | A (Sushmit + Muawiyah) | ✅ This file |
 | ADRs: MCP SDK and transport, tool schemas, error model | A (Muawiyah) | ✅ Merged (ADR-0008, ADR-0009; PR #14) |
 | ADRs: test strategy and fixtures, live-API CI budget | A (Sushmit) | ✅ Test strategy merged (ADR-0006, PR #12). ✅ Live-API budget merged (ADR-0007, PR #13) |
@@ -101,7 +101,7 @@ Lane A is shared, but each of its tasks names **one** owner, and each member com
 | `local-check` live | A (Sushmit) |
 | `brain-query` live | A (Muawiyah) |
 | FR-5 Playlist creation, plus the walk-through tracing one requirement from note to ADR, code and test (FR-08) | C |
-| Final release tag | A (Sushmit) |
+| Final release tags (`v1.0.0`, `v1.0.1`, `v1.1.0` on merge), report (`docs/report/main.tex`, `report.pdf`), testing & defects docs | A (Sushmit) | ✅ Done (`v1.0.0`, `v1.0.1` live; report/docs in PR #40, `v1.1.0` to be tagged on merge) |
 
 **Deadline:** TBD
 

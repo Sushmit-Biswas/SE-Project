@@ -1,0 +1,324 @@
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage[margin=0.8in,top=0.85in,bottom=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[obeyspaces]{url}
+\usepackage{hyperref}
+
+% --- Color Palette (Clean Slate & Cobalt) ---
+\definecolor{Primary}{HTML}{1E3A8A}
+\definecolor{Accent}{HTML}{2563EB}
+\definecolor{DarkText}{HTML}{1E293B}
+\definecolor{MutedText}{HTML}{475569}
+\definecolor{HeaderBg}{HTML}{EFF6FF}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+\definecolor{DoneGreen}{HTML}{15803D}
+\definecolor{PartialAmber}{HTML}{B45309}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=Primary,
+  urlcolor=Accent,
+  pdftitle={YouTube Video Intelligence MCP Server - Project Report (Team AI Spamlords)},
+  pdfauthor={Team AI Spamlords}
+}
+
+% Safe monospace wrapping at /, _, ., - while preserving spaces via [obeyspaces]{url}
+\newcommand{\code}[1]{{\ttfamily\small\nolinkurl{#1}}}
+\newcommand{\done}{\textcolor{DoneGreen}{\textbf{Done}}}
+\newcommand{\partialstat}{\textcolor{PartialAmber}{\textbf{Partial}}}
+
+% Prevent orphan section headings at the bottom of a page
+\let\origsection\section
+\renewcommand{\section}{\Needspace{6\baselineskip}\origsection}
+
+\setstretch{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\setlist[itemize]{leftmargin=1.35em,itemsep=3.5pt,topsep=4pt,parsep=1pt}
+\setlist[enumerate]{leftmargin=1.35em,itemsep=3.5pt,topsep=4pt,parsep=1pt}
+
+\titleformat{\section}
+  {\sffamily\large\bfseries\color{Primary}}
+  {\arabic{section}. }{0em}{}
+  [\vspace{-4pt}{\color{RuleGray}\rule{\textwidth}{0.6pt}}]
+\titleformat{\subsection}
+  {\sffamily\normalsize\bfseries\color{DarkText}}
+  {}{0em}{}
+\titlespacing*{\section}{0pt}{13pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+% --- Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{19pt}
+\fancyhead[L]{\sffamily\footnotesize\color{MutedText}YouTube Video Intelligence MCP Server --- Team AI Spamlords}
+\fancyhead[R]{\sffamily\footnotesize\color{MutedText}\code{v1.0.0} / \code{v1.0.1} / \code{v1.1.0}}
+\fancyfoot[C]{\sffamily\footnotesize\color{MutedText}Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+\color{DarkText}
+\sloppy
+
+% --- Title Block ---
+\thispagestyle{plain}
+\begin{center}
+  {\sffamily\LARGE\bfseries\color{Primary} YouTube Video Intelligence MCP Server}\\[4pt]
+  {\sffamily\large Software Engineering Project Report \quad\textbullet\quad \textbf{Team AI Spamlords}}\\[6pt]
+  {\footnotesize\color{MutedText}
+    \mbox{\textbf{Repository:} \url{https://github.com/Sushmit-Biswas/SE-Project}} \ \textbar\ %
+    \mbox{\textbf{Releases:} \code{v1.0.0}, \code{v1.0.1}, \code{v1.1.0}} \ \textbar\ %
+    \mbox{\textbf{Date:} 2026-12-02}
+  }
+\end{center}
+\vspace{-2pt}
+{\color{Primary}\rule{\textwidth}{1.2pt}}
+\vspace{4pt}
+
+% ------------------------------------------------------------------
+\section{Cover and Summary}
+% ------------------------------------------------------------------
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}L{3.1cm} L{2.1cm} Y L{1.5cm}@{}}
+\toprule
+\rowcolor{HeaderBg}
+\textbf{Member} & \textbf{Roll No.} & \textbf{Primary Ownership} & \textbf{Lane} \\
+\midrule
+Sushmit Biswas & BT2024038 & Testing, security, CI/CD, analytics (\code{FR-04}, \code{FR-05}), \code{local-check} & Lane A \\
+Muawiyah Surve & BT2024068 & MCP core server, Zod schemas, error model, resources, \code{brain-*} skills & Lane A \\
+Sasipreetam Sajja & BT2024124 & \code{YouTubeProvider} port, discovery, TF-IDF cosine, quota, cache & Lane B \\
+Het Chavadia & BT2024052 & OAuth PKCE CLI, config/redaction, playlist rules, store, elicitation & Lane C \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{6pt}
+\textbf{Problem Statement.} AI assistants cannot reliably query live YouTube metadata, summarise a user's channel engagement, or assemble rule-constrained playlists without fabricating links or modifying an account silently. We built a local \textbf{Model Context Protocol (MCP)} server in TypeScript (Node.js 22) over \code{stdio}, backed exclusively by the official YouTube Data API v3. It exposes seven tools and two read-only resources, enforces separate search/general quota caps and strict privacy guards, isolates all YouTube HTTP calls behind a mockable provider interface, and creates a private playlist \emph{only} after explicit human approval via form-mode \textbf{MCP Elicitation}.
+
+% ------------------------------------------------------------------
+\section{Scope and Functional Requirement Status}
+% ------------------------------------------------------------------
+
+All 14 functional requirements (\code{FR-01}--\code{FR-14}), 6 non-functional requirements (\code{NFR-01}--\code{NFR-06}), 3 skill deliverables (\code{SK-01}--\code{SK-03}), and 5 process deliverables (\code{PR-01}--\code{PR-05}) from \code{docs/srs/SRS.md} (v1.1) are tracked end-to-end in \code{docs/traceability.md}.
+
+\vspace{4pt}
+{\small
+\renewcommand{\arraystretch}{1.24}
+\begin{xltabular}{\textwidth}{@{}L{1.65cm} L{4.55cm} L{1.45cm} Y@{}}
+\toprule
+\rowcolor{HeaderBg}
+\textbf{ID} & \textbf{Requirement Summary} & \textbf{Status} & \textbf{Verification / Evidence} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{HeaderBg}
+\textbf{ID} & \textbf{Requirement Summary} & \textbf{Status} & \textbf{Verification / Evidence} \\
+\midrule
+\endhead
+FR-01 & \code{summarise_video}: metadata summary & \done & \code{lane-b.test.ts}, \code{mcp-e2e.test.ts}, live Copilot \\
+FR-02 & \code{find_similar_videos}: TF-IDF ranking & \done & \code{lane-b.test.ts}, \code{mcp-e2e.test.ts}, live Copilot \\
+FR-03 & \code{find_similar_channels}: topic retry (\#34) & \done & \code{lane-b.test.ts}, \code{production.test.ts}, PR \#35 \\
+FR-04 & \code{get_recommendations}: unseen picks & \done & \code{recommendations.test.ts}, \code{mcp-e2e.test.ts} \\
+FR-05 & \code{analyse_engagement}: bounded stats & \done & \code{engagement.test.ts}, watch-history caveat \\
+FR-06 & \code{propose_playlist}: 1--180 min plan & \done & \code{proposal-service.test.ts}, live Copilot \\
+FR-07 & Playlist rules (max/min len, language) & \partialstat & \code{too_short} + rules done (PR \#33); language-neutral non-English searches (\#37) mitigated (PR \#38, \#39) \\
+FR-08 & \code{create_playlist}: Elicitation + claim & \partialstat & Atomic claim (\#20) + confirm/decline done; Copilot timeout \& skip-dialog UI edge cases unrecorded \\
+FR-09 & Channel/video pre-checks \& partials & \done & \code{create-workflow.test.ts}, \code{create-workflow-live.test.ts} \\
+FR-10 & Google OAuth PKCE + \code{auth} CLI & \done & \code{auth/*.test.ts}, re-login fix (\#29 / PR \#30) \\
+FR-11 & Two-bucket Pacific quota holds & \done & \code{lane-b.test.ts}, \code{youtube://quota/status} \\
+FR-12 & 15-min public cache, no PII disk cache & \done & \code{lane-b.test.ts}, \code{ADR-0013} \\
+FR-13 & Typed errors + empty explanations & \done & \code{registry-mapping.test.ts}, \code{withEmptyNote} (\#34) \\
+FR-14 & Stdio MCP, \code{--test-mode}, 2 resources & \done & \code{production.test.ts}, stdio smoke check \\
+\midrule
+NFR-01..06 & Secrets, privacy, injection, caps, DI & \done & \code{security-and-isolation.test.ts}, \code{gitleaks}, Win ACL \\
+SK-01..03 & \code{local-check}, \code{video-to-playlist}, \code{brain-*} & \done & \code{skill-evals.test.ts}, \code{brain-skills.test.ts} \\
+PR-01..05 & Brain, 13 ADRs, CI, defects, report & \done & \code{validate:brain}, \code{validate:skills}, tags \code{v1.0.0}--\code{v1.1.0} \\
+\bottomrule
+\end{xltabular}
+}
+
+% ------------------------------------------------------------------
+\section{Architecture and Key Design Decisions}
+% ------------------------------------------------------------------
+
+The system enforces clean module boundaries documented in \code{docs/design/architecture.md} and 13 Architecture Decision Records (\code{docs/adr/0001}--\code{0013}), each citing distilled knowledge notes in \code{brain/}:
+
+\begin{figure}[!htbp]
+\centering
+\newcommand{\fcode}[1]{{\ttfamily\footnotesize\nolinkurl{#1}}}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\sffamily\footnotesize,
+  box/.style={draw=Primary!70, fill=HeaderBg, rounded corners=3pt, align=center, inner sep=4pt, text=DarkText},
+  port/.style={draw=Accent, fill=white, very thick, rounded corners=3pt, align=center, inner sep=5pt, text=Primary},
+  ext/.style={draw=MutedText, fill=gray!10, rounded corners=3pt, align=center, inner sep=4pt, text=DarkText},
+  guard/.style={draw=PartialAmber, fill=PartialAmber!10, rounded corners=3pt, align=center, inner sep=4pt, text=DarkText},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, color=DarkText!75},
+  darr/.style={{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}, thick, color=Primary}
+]
+  % Two aligned columns: left x=3.0, right x=13.0
+  % Row 1: transport
+  \node[ext, text width=4.4cm, minimum height=1.7cm] (client) at (3.0,0) {\textbf{MCP Client}\\(Copilot / Claude Code /\\Inspector)};
+  \node[box, text width=4.4cm, minimum height=1.7cm] (server) at (13.0,0) {\textbf{Lane A: Core Server}\\\fcode{McpServer},\\\fcode{ToolRegistry}, Resources};
+
+  % Row 2: domain logic and confirmation guard
+  \node[box, text width=4.4cm, minimum height=1.9cm] (services) at (3.0,-2.9) {\textbf{Domain Services}\\Discovery (\fcode{FR-01..03})\\Analytics (\fcode{FR-04..05})\\Proposal (\fcode{FR-06..07})};
+  \node[guard, text width=4.4cm, minimum height=1.9cm] (elicit) at (13.0,-2.9) {\textbf{Lane C Guard}\\(\fcode{FR-08})\\Form Elicitation\\+ Lock Claim};
+
+  % Row 3: provider port
+  \node[port, text width=10.8cm, minimum height=0.9cm] (port) at (8.0,-5.1) {\textbf{YouTubeProvider Port} (\fcode{ADR-0010})};
+
+  % Row 4: adapters
+  \node[box, text width=4.4cm, minimum height=1.3cm] (live) at (3.0,-7.0) {\textbf{Lane B: LiveProvider}\\Quota Holds + 15 min Cache};
+  \node[box, text width=4.4cm, minimum height=1.3cm] (fix) at (13.0,-7.0) {\textbf{FixtureProvider}\\(\fcode{--test-mode}, \fcode{FR-14})};
+
+  % Row 5: external API
+  \node[ext, text width=10.8cm, minimum height=0.9cm] (yt) at (8.0,-8.9) {\textbf{YouTube Data API v3 \& Google OAuth PKCE}};
+
+  % Clean straight / orthogonal edges
+  \draw[darr] (client.east) -- node[above=2pt, font=\sffamily\scriptsize]{\code{stdio} JSON-RPC} (server.west);
+  \draw[arr] (server.south) -- (elicit.north);
+  \draw[arr] (server.south) -- ++(0,-0.5) -| (services.north);
+  \draw[arr] (services.south) -- (services.south |- port.north);
+  \draw[arr] (elicit.south) -- (elicit.south |- port.north);
+  \draw[arr] (live.north |- port.south) -- (live.north);
+  \draw[arr] (fix.north |- port.south) -- (fix.north);
+  \draw[arr] (live.south) -- (live.south |- yt.north);
+  \draw[arr, dashed, color=PartialAmber] (elicit.east) -- ++(0.7,0) |- (yt.east);
+  \node[rotate=90, font=\sffamily\scriptsize, text=PartialAmber] at (16.35,-5.9) {write only on confirm};
+\end{tikzpicture}%
+}
+\caption{Cross-lane hexagonal architecture separating transport, domain logic, Elicitation guard, and provider adapters.}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Hexagonal Provider Port (\code{ADR-0010}, \code{SE-6}):} All YouTube HTTP requests live exclusively inside \code{src/lane-b/} behind the \code{YouTubeProvider} interface. Higher layers (\code{server}, \code{account}, \code{playlist}) depend only on the port, so \code{--test-mode} (\code{FR-14}) cleanly substitutes \code{FixtureProvider}, a no-op auth stub, and temp directories without touching network or local credentials.
+  \item \textbf{Stdio Protocol Purity \& Error Boundary (\code{ADR-0008}, \code{ADR-0009}):} \code{stdout} carries MCP JSON-RPC messages only; operational logs route to \code{stderr} through a redacting logger. \code{ToolRegistry} validates inputs with Zod and maps \code{AuthError}, \code{ConfigError}, \code{PlaylistError}, and \code{ProviderFailure} via \code{mapDomainError} to safe user messages. Discovery/analytics tools advertise \code{readOnlyHint: true}; \code{create_playlist} declares \code{readOnlyHint: false}.
+  \item \textbf{OAuth PKCE, Config \& Windows ACL (\code{ADR-0002}, \code{ADR-0003}):} Settings resolve from environment variables first, else private local JSON (\code{\%LOCALAPPDATA\%/youtube-mcp/config.json}, verified with \code{verifyWindowsAcl}). \code{AuthService} uses S256 PKCE over a Host-checked loopback server and preserves refresh tokens across re-logins (\code{\#29}), revoking only on explicit \code{logout}.
+  \item \textbf{Proposal Isolation \& Confirmed Writes (\code{ADR-0004}, \code{ADR-0005}):} \code{propose_playlist} writes 30-minute expiring JSON proposals claimed atomically using an exclusive lock file before rename (\code{\#20}). \code{create_playlist} requires form-mode \code{ElicitationConfirmer} approval with an explicit confirmation checkbox; YouTube titles and tags are sanitized of control/bidirectional characters and treated strictly as data (\code{NFR-03}).
+  \item \textbf{Local TF-IDF Ranking \& Two-Bucket Quota (\code{ADR-0011}--\code{0013}):} Cosine similarity ranks fetched metadata locally; public metadata expires in 15 minutes (well within YouTube's 30-day policy limit). \code{QuotaTracker} separates 100-unit \code{search} calls from \code{general} reads/writes using atomic reserve/commit/release holds keyed by \code{America/Los_Angeles} day.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{Testing and Quality of AI-Generated Code}
+% ------------------------------------------------------------------
+
+Automated offline CI and manual live smoke checks follow \code{ADR-0006}, \code{ADR-0007}, and \code{docs/testing.md}:
+
+\begin{itemize}
+  \item \textbf{CI Quality Gate (\code{npm run check}):} Enforces strict TypeScript compilation, ESLint, Prettier, 33 Vitest test suites, \code{validate:skills}, and \code{validate:brain}, paired with \code{gitleaks} secret scanning in GitHub Actions.
+  \item \textbf{Suite Coverage (435 passing tests + 7 POSIX-only skipped on Windows):} Covers unit rules, \code{InMemoryTransport} MCP end-to-end flows (\code{FR-01}--\code{09}), adversarial prompt-injection payloads (\code{NFR-03}), Windows ACL checks, and deterministic skill evaluations (\code{TQ-7}). Under heavy parallel disk contention on Windows, \code{tests/smoke.test.ts} once timed out at 5000\,ms on cold module import and passed cleanly (3.69\,s) on re-run.
+  \item \textbf{Defect Log \& Regression Tests (\code{docs/defects.md}, \code{TQ-8}):} Live verification uncovered four defects tracked as GitHub issues: Windows concurrent proposal claim race (\code{\#20}), second-login token revocation + hidden auth reason (\code{\#29}), empty \code{find_similar_channels} when channel name dominated query (\code{\#34}), and sparse non-English playlist matches (\code{\#37}). Fixes merged via PRs \code{\#21}, \code{\#30}, \code{\#35}, \code{\#38}, and \code{\#39} with targeted regression tests.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{Agent Skills and Second Brain Usage}
+% ------------------------------------------------------------------
+
+\begin{itemize}
+  \item \textbf{Five Agent Skills (\code{skills/<name>/SKILL.md}):} \code{brain-ingest} (file research notes into \code{brain/inbox/}), \code{brain-query} (quoted retrieval with explicit ``unknown'' fallback), \code{brain-refine} (deduplication, wikilink hygiene, \code{index.md} sync), \code{local-check} (\code{SK-01}: offline checks + \code{--test-mode} stdio smoke), and \code{video-to-playlist} (\code{SK-02}: enforces confirmation and \code{NFR-03} guardrails). Validated structurally by \code{validate:skills} and behaviorally by \code{skill-evals.test.ts} and \code{brain-skills.test.ts}.
+  \item \textbf{PARA Second Brain (\code{brain/}):} Obsidian vault across \code{inbox/}, \code{projects/}, \code{areas/}, and \code{resources/} totaling 60+ Markdown files, anchored by \code{brain/index.md}, append-only \code{brain/log.md}, Stage 1/2/3 review notes, and per-session \code{ai-session} notes. \code{validate:brain} verifies YAML frontmatter, resolves all \code{[[wikilinks]]}, and checks that every ADR cites at least one brain note (\code{SB-3}).
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{AI-Assisted Development}
+% ------------------------------------------------------------------
+
+\textbf{Where AI helped:} Agents (Claude Code, Antigravity/Gemini, GitHub Copilot) accelerated strict TypeScript scaffolding across all six source modules, generated comprehensive negative and boundary Vitest suites, drew Mermaid sequence/component diagrams, and synchronized traceability and changelog records.
+
+\vspace{4pt}
+\textbf{Where AI went wrong:}
+\begin{enumerate}
+  \item \emph{Unbounded pagination loop:} Initial \code{FR-04}/\code{FR-05} account helpers looped on \code{nextPageToken} without a cycle guard; peer review caught the risk and added \code{seenTokens} detection plus a 20-page ceiling.
+  \item \emph{Premature self-merge (PR~\code{\#31}):} An agent merged release PR~\code{\#31} directly after CI passed without external teammate approval (\code{PR-03}). Human oversight caught it; \code{main} was reset to \code{d521054}, \code{\#31} marked superseded, and PR~\code{\#32} properly approved by \code{its-sasi-03}.
+  \item \emph{Spurious config edit under bash failure:} When reviewing PR~\code{\#33}, another session hit a shell Vitest error and modified \code{vitest.config.ts} directly on \code{main} (\code{globals: true}) before hitting quota; subsequent audit caught and reverted the unintended edit.
+  \item \emph{Shell-escaping bugs:} PowerShell string interpolation mangled backticks/escapes in GitHub PR descriptions and review comments ({\ttfamily\small\textbackslash oo\_short}), requiring raw here-strings (\code{--body-file -}) to fix cleanly.
+\end{enumerate}
+
+\textbf{Where Human Judgment Was Essential:} Rotating exposed OAuth secrets (\code{NFR-01} after credentials appeared in group chat), configuring Google Cloud Console OAuth test users and live YouTube channels, making the \code{FR-07} product call in PR~\code{\#33} (120\,s Shorts minimum and keeping unknown-language videos with a confirmation warning), and enforcing cross-lane PR reviews.
+
+% ------------------------------------------------------------------
+\section{Team Process}
+% ------------------------------------------------------------------
+
+Development followed \code{docs/development-plan.md} across three lanes with a cross-lane review ring (Lane C $\rightarrow$ Lane B $\rightarrow$ Lane A), coordinating over WhatsApp and GitHub PRs.
+
+\vspace{4pt}
+{\small
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{@{}L{2.8cm} L{2.8cm} c c Y@{}}
+\toprule
+\rowcolor{HeaderBg}
+\textbf{Member} & \textbf{Role / Lane} & \textbf{PRs} & \textbf{Commits*} & \textbf{Key Deliverables} \\
+\midrule
+Sushmit Biswas & Lane A (QA/CI) & 15 & 19 & \code{FR-04}/\code{05}, \code{local-check}, \code{video-to-playlist}, E2E/security/evals, CI, ADRs \code{0006}--\code{0007}, report \\
+Het Chavadia & Lane C (Auth/Playlist) & 14 & 33 & Setup, \code{config/}, \code{auth/} PKCE CLI, \code{playlist/}, Elicitation, ADRs \code{0002}--\code{0005}, live tests, issues \code{\#20}/\code{29}/\code{34}/\code{37} \\
+Muawiyah Surve & Lane A (Server Core) & 3 & 11 & \code{McpServer}, \code{ToolRegistry}, resources, \code{--test-mode}, errors, \code{brain-query}/\code{refine}, ADRs \code{0008}--\code{0009} \\
+Sasipreetam Sajja & Lane B (Provider) & 3 & 5 & \code{YouTubeProvider}, discovery, \code{QuotaTracker}, \code{PublicCache}, Windows ACL, ADRs \code{0010}--\code{0013} \\
+\bottomrule
+\end{tabularx}
+}
+{\footnotesize\color{MutedText} *Non-merge commits from \code{git shortlog -sn --no-merges main} across 35+ merged PRs; Lane A core and Lane B features landed in larger consolidated PRs.}
+
+\vspace{4pt}
+\textbf{Process Amendments \& Disagreements:} The team updated \code{CONTRIBUTING.md} twice after discussion: (1)~limiting GitHub Issues strictly to post-code defects rather than planned tasks, and (2)~removing AI \code{Co-Authored-By} commit trailers in favor of explicit PR disclosures and \code{ai-session} notes. A design debate on \code{FR-07} strict language rejection vs.\ keeping unlabelled videos was resolved empirically through live tests (PR~\code{\#33}, \code{ADR-0005}).
+
+% ------------------------------------------------------------------
+\section{Challenges}
+% ------------------------------------------------------------------
+
+\begin{itemize}
+  \item \textbf{Technical:} Google OAuth Testing-mode revocation invalidated subsequent tokens (\code{\#29}); Windows file-rename behavior caused concurrent claim races (\code{\#20}); real YouTube metadata frequently omits language tags and mixes Shorts into 100-unit searches; VS Code Copilot requires manual MCP resource attachment.
+  \item \textbf{Team \& Coordination:} Merging concurrent updates to shared vault indexes (\code{brain/index.md}, \code{brain/log.md}, \code{docs/traceability.md}) across parallel Stage 3 PRs; onboarding all members' Gmail accounts safely onto one Google Cloud test app without leaking secrets.
+  \item \textbf{AI-Related:} Inference quota limits interrupting multi-step reviews mid-flight; Windows parallel Vitest cold-import timeouts triggering misdiagnosed config edits by an AI tool; ensuring AI assistants waited for human teammate PR approvals.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{Learnings and Individual Reflections}
+% ------------------------------------------------------------------
+
+\begin{itemize}
+  \item \textbf{Sushmit Biswas:} Designing around \code{YouTubeProvider} and \code{InMemoryTransport} kept offline CI fast and quota-free, while structured human code reviews caught subtle pagination and workflow bugs AI missed.
+  \item \textbf{Het Chavadia:} Testing against live YouTube and a real MCP client exposed real-world assumptions invisible in unit mocks---from Google OAuth grant revocation (\code{\#29}) to YouTube Shorts and language sparsity (\code{\#33}, \code{\#34}, \code{\#37}).
+  \item \textbf{Muawiyah Surve:} Keeping MCP protocol wiring, Zod schemas, and domain error sanitization decoupled from business services protected \code{stdout} integrity and simplified integration testing.
+  \item \textbf{Sasipreetam Sajja:} Modeling \code{search} and \code{general} quota buckets separately with atomic holds prevented runaway API costs, and explicit Windows ACL verification unified cross-platform security guarantees.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{Limitations and Future Work}
+% ------------------------------------------------------------------
+
+\begin{itemize}
+  \item \textbf{Open Defect \code{\#37}:} Language-neutral topics (e.g., ``F1'') in non-English languages can still yield few valid matches because YouTube \code{search.list} treats \code{relevanceLanguage} as a ranking hint rather than a hard filter.
+  \item \textbf{YouTube Shorts Slot Usage:} Broad searches still spend candidate slots on Shorts before \code{too_short} filters them locally; optional \code{videoDuration=medium} pre-filtering in Lane B remains a clean future enhancement.
+  \item \textbf{Unrecorded Interactive Client Cases:} Formal recordings of the 5-minute elicitation timeout, skip-dialog prompt-injection trials in live Copilot, and full interactive walkthroughs on Claude Desktop / Inspector remain open (\code{docs/client-test-copilot-vscode.md}).
+  \item \textbf{PARA Vault Refinement:} Research notes currently live in \code{brain/inbox/} so relative ADR paths remain intact; a dedicated \code{brain-refine} migration can promote them to \code{brain/resources/} alongside updated ADR links.
+\end{itemize}
+
+\end{document}

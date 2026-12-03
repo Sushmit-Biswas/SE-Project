@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-03
+
+### Added
+
+- Architecture & documentation: cross-lane architecture overview (`docs/design/architecture.md`), testing plan and execution report (`docs/testing.md`), defect log (`docs/defects.md`), Stage 2 and Stage 3 brain review notes (`brain/projects/stage-2-review.md`, `stage-3-review.md`), and concise LaTeX/PDF final project report (`docs/report/main.tex`, `docs/report/report.pdf`).
+- Live client test record for GitHub Copilot in VS Code (`docs/client-test-copilot-vscode.md`) and user setup/run guide (`docs/setup-and-run-guide.md`).
+
 ### Fixed
 
 - `find_similar_channels` no longer returns an empty list for channels whose name led the search words (#34). The search now uses the most common words in the channel's recent uploads, with one broader retry without the channel's name (still at most two searches). When nothing is found, `find_similar_channels` and `find_similar_videos` say so in a sentence instead of returning `[]`. The `summarise_video`, `find_similar_videos` and `find_similar_channels` descriptions now name the accepted input formats.
@@ -14,7 +21,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Playlist search (ADR-0005, ADR-0010, #37): when a language is requested, it is sent to YouTube's search as a relevance hint (`relevanceLanguage`). If the first page still leaves a short playlist, the second allowed search appends the language's English name to the topic (for example, `F1 Hindi`); original results stay first and duplicate IDs are ignored. The hint is not a filter, and the query expansion is a heuristic, so every video is still checked by the language rule and a language-neutral topic can still return few or no videos.
 - `CONTRIBUTING.md`: the trailer rule is reversed. Do not add a `Co-Authored-By:` trailer or a "generated with" footer for an AI assistant. Disclose AI assistance in the PR template and an `ai-session` note instead.
 
-- Playlist rules (ADR-0005, FR-07): videos shorter than 2 minutes are no longer proposed, which keeps Shorts and clips out (a smaller target or maximum video length lowers the minimum). A video that states no language is now kept when a language was requested, and the result and the confirmation dialog say the rule could not be checked for it. Before, a language such as `hi` often returned nothing. A video that states a different language is still dropped.
+## [1.0.1] - 2026-11-30
+
+### Changed
+
+- Playlist rules (ADR-0005, FR-07, PR #33): videos shorter than 2 minutes are no longer proposed, which keeps Shorts and clips out (a smaller target or maximum video length lowers the minimum). A video that states no language is now kept when a language was requested, and the result and the confirmation dialog say the rule could not be checked for it. Before, a language such as `hi` often returned nothing. A video that states a different language is still dropped.
 
 ## [1.0.0] - 2026-11-29
 

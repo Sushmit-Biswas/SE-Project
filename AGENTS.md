@@ -38,12 +38,16 @@ docs/
   course/            course-supplied briefs (read-only)
   srs/               SRS (.docx authoritative + Markdown copy + diagrams)
   adr/               Architecture Decision Records (SE-3); each cites ≥1 brain note
+  design/            cross-lane architecture overview, diagrams, §9 verification
+  report/            final LaTeX project report (main.tex)
+  testing.md         testing plan, inventory, execution & skill-eval results
+  defects.md         defect log linking GitHub issues to regression tests
   traceability.md    requirement → issue → PR → test → skill → brain note (SE-5)
 brain/               Second Brain: an Obsidian vault in PARA layout (see brain/index.md)
 skills/<name>/SKILL.md   Agent Skills (agentskills.io format)
 scripts/             repo tooling (skill and brain validators)
-src/                 server source (empty until Stage 2 design is approved)
-tests/               Vitest tests
+src/                 server source (account, auth, config, lane-b, playlist, server)
+tests/               Vitest tests (unit, integration, E2E, security, skill evals)
 .github/             CI workflow, PR template and issue templates
 ```
 
@@ -68,7 +72,7 @@ Run `npm run check` before you open a PR. CI must never call the live YouTube AP
 - PARA layout: `inbox/` (unsorted), `projects/` (active, has a deadline), `areas/` (ongoing responsibilities), `resources/` (reference), `archive/` (inactive).
 - Every note has the YAML frontmatter defined in `brain/_templates/`. `npm run validate:brain` checks the frontmatter and all links.
 - Link notes with `[[wikilinks]]`. Link to requirement IDs (for example `FR-08`), issues (`#12`) and PRs (SB-1).
-- Skills: `brain-ingest` adds material. `brain-refine` and `brain-query` arrive in Stage 2.
+- Skills: `brain-ingest` adds material; `brain-refine` and `brain-query` maintain and retrieve evidence from the vault; `local-check` and `video-to-playlist` cover testing and playlist workflows.
 - Brain changes go through PRs like code (SB-5). Every member authors notes under their own git identity (SB-6).
 
 ## Conventions

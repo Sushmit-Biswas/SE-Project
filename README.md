@@ -1,20 +1,26 @@
 # YouTube Video Intelligence MCP Server
 
-A local [Model Context Protocol](https://modelcontextprotocol.io) server. It lets an AI client discover, analyse and curate YouTube videos for an authorised user through the official YouTube Data API v3. Playlists are created only after explicit user confirmation.
+**Team:** AI Spamlords | **Releases:** `v1.0.0`, `v1.0.1` (`v1.1.0` tagged on PR #40 merge)
 
-> **Status:** the server is implemented (seven tools, two resources, confirmed playlist creation). To install and run it, see the [setup and run guide](docs/setup-and-run-guide.md).
+A local [Model Context Protocol](https://modelcontextprotocol.io) server written in TypeScript (Node.js 22). It lets an AI client discover, analyse and curate YouTube videos for an authorised user through the official YouTube Data API v3. Playlists are created only after explicit user confirmation via form-mode MCP Elicitation.
+
+> **Status:** complete (`v1.0.1` + live client fixes PR #35–#39) — seven MCP tools, two read-only resources, `--test-mode` fixtures, five Agent Skills, 13 ADRs, and full test/CI validation. To install and run it, see the [setup and run guide](docs/setup-and-run-guide.md).
 
 ## Documents
 
+- Final Project Report: [docs/report/report.pdf](docs/report/report.pdf) ([LaTeX source](docs/report/main.tex))
 - Requirements: [docs/srs/SRS.md](docs/srs/SRS.md) (Markdown copy of the submitted [SRS v1.1](docs/srs/SRS-Final-Revision.docx))
 - Course briefs: [docs/course/](docs/course/)
-- Architecture decisions: [docs/adr/](docs/adr/)
+- System architecture & lane design: [docs/design/architecture.md](docs/design/architecture.md) and [docs/design/](docs/design/)
+- Architecture decisions: [docs/adr/](docs/adr/) (ADR `0001`–`0013`)
+- Testing results & defect log: [docs/testing.md](docs/testing.md), [docs/defects.md](docs/defects.md)
 - Traceability matrix: [docs/traceability.md](docs/traceability.md)
 - Setup and full run guide: [docs/setup-and-run-guide.md](docs/setup-and-run-guide.md)
 - Credentials setup: [docs/credentials-guide.md](docs/credentials-guide.md)
 - Client test record: [docs/client-test-copilot-vscode.md](docs/client-test-copilot-vscode.md)
 - Development plan and work split: [docs/development-plan.md](docs/development-plan.md)
 - Second Brain (Obsidian vault): [brain/index.md](brain/index.md)
+- Agent Skills (`skills/`): `brain-ingest`, `brain-query`, `brain-refine`, `local-check`, `video-to-playlist`
 - Agent and contributor rules: [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Development
