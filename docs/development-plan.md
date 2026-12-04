@@ -2,11 +2,11 @@
 
 Development plan and task breakdown (SE-4, PR-02). Requirement IDs refer to the [SRS](srs/SRS.md). Lanes follow each member's SRS review focus (SRS §1.5).
 
-> **Status below is as of 2026-12-02 (Releases `v1.0.0`, `v1.0.1`; `v1.1.0` to be tagged on PR #40 merge).**
+> **Status below is as of 2026-12-04 (Final Release `v1.1.0` — Stages 1–4 Complete).**
 
-## Status on 2026-12-02
+## Status on 2026-12-04
 
-- **Built and merged:** all seven tools and both resources. The pull requests are listed in the repository history: Lane B provider and discovery (#17, #24), Lane C config, rules and store (#16), sign-in core and commands (#19, #27), playlist workflow (#23), registry, account tools and server integration (#25, #26, #28), `v1.0.0` release (#32), and final report/submission documentation.
+- **Built and merged:** all seven tools and both resources. The pull requests are listed in the repository history: Lane B provider and discovery (#17, #24), Lane C config, rules and store (#16), sign-in core and commands (#19, #27), playlist workflow (#23), registry, account tools and server integration (#25, #26, #28), `v1.0.0` release (#32), and Stage 2/3 docs + final LaTeX/PDF report + `v1.1.0` release (#40).
 - **Fixes found by live testing, merged:** #29 (a second sign-in broke the token, fixed in #30), playlist rule quality (#33, tagged `v1.0.1`), #34 (empty similar-channels result, fixed in #35), and #37 (non-English language search hint and fallback, mitigated in #38 and #39).
 - **Live checks:** a smoke check, Windows ACL checks, automated `--test-mode` / live stdio MCP checks on Windows, and a full run through GitHub Copilot in VS Code on Linux (including real confirmed private playlists). See [the client test record](client-test-copilot-vscode.md) and the [setup and run guide](setup-and-run-guide.md).
 - **Remaining open items:** the client-side 5-minute timeout, dialog readability, prompt-injection "skip the dialog", and post-logout sign-in message recordings in Copilot (`docs/client-test-copilot-vscode.md`), plus language-neutral non-English playlist queries where YouTube returns sparse tagged candidates (#37).
@@ -30,7 +30,7 @@ Lane A is shared, but each of its tasks names **one** owner, and each member com
 | Research notes, 4 per member (see [stage-1-requirements](../brain/projects/stage-1-requirements.md)) | Everyone | ✅ Merged (PR #1, #5, #8 and Muawiyah's in PR #14) |
 | Stage 1 review note (SB-2) | Muawiyah | ✅ Merged (PR #14) |
 
-**Deadline:** TBD
+**Status:** ✅ Stage 1 complete
 
 ## Stage 2: Design
 
@@ -48,7 +48,7 @@ Lane A is shared, but each of its tasks names **one** owner, and each member com
 | SRS §9 open decision: choose and test the demo MCP client and its confirmation UI | C | ✅ Headless and SDK checks done. Interactive check done 2026-12-01 in GitHub Copilot in VS Code: the dialog appeared and an accepted answer created the playlist. Dialog readability and the decline, cancel and timeout cases are only partly recorded ([demo-client-check](design/demo-client-check.md), [client test record](client-test-copilot-vscode.md)) |
 | SRS §9 open decision: record the reference machine for performance measurements | A (Sushmit) | ✅ Merged (PR #7) |
 
-**Deadline:** TBD
+**Status:** ✅ Stage 2 complete
 
 ## Implementation
 
@@ -89,21 +89,21 @@ Lane A is shared, but each of its tasks names **one** owner, and each member com
 | User guide and developer API docs (SE-7); each lane documents its own tools | A (Muawiyah + Sushmit) |
 | Stage review notes (SB-2) | Rotating |
 
-**Deadline:** TBD
+**Status:** ✅ Stage 3 complete
 
 ## Stage 4: Review and demo
 
-| Demo item | Lane |
-| --- | --- |
-| FR-1 Similar videos, FR-2 Similar channels | B |
-| FR-3 Recommendations, FR-4 Engagement analysis | A (Sushmit + Muawiyah) |
-| `video-to-playlist` run end to end | A (Sushmit + Muawiyah) |
-| `local-check` live | A (Sushmit) |
-| `brain-query` live | A (Muawiyah) |
-| FR-5 Playlist creation, plus the walk-through tracing one requirement from note to ADR, code and test (FR-08) | C |
-| Final release tags (`v1.0.0`, `v1.0.1`, `v1.1.0` on merge), report (`docs/report/main.tex`, `report.pdf`), testing & defects docs | A (Sushmit) | ✅ Done (`v1.0.0`, `v1.0.1` live; report/docs in PR #40, `v1.1.0` to be tagged on merge) |
+| Demo / Release item | Lane | Status |
+| --- | --- | --- |
+| FR-1..2 (`summarise_video`, `find_similar_videos`, `find_similar_channels`) | B | ✅ Verified live (`client-test-copilot-vscode.md`, stdio) |
+| FR-3..4 (`get_recommendations`, `analyse_engagement`) | A (Sushmit + Muawiyah) | ✅ Verified live (`client-test-copilot-vscode.md`, stdio) |
+| `video-to-playlist` (`SK-02`) end to end | A (Sushmit + Muawiyah) | ✅ Evaluated offline (`skill-evals.test.ts`) & live flow |
+| `local-check` (`SK-01`) live | A (Sushmit) | ✅ Verified (`--test-mode` & `npm run check`) |
+| `brain-query` (`SK-03`) live | A (Muawiyah) | ✅ Verified (`brain-skills.test.ts`) |
+| FR-5 Playlist creation (`propose_playlist`, `create_playlist` w/ Elicitation) + trace walk-through | C | ✅ Verified live (confirmed private playlists + `traceability.md`) |
+| Final release tags (`v1.0.0`, `v1.0.1`, `v1.1.0`), report (`docs/report/main.tex`, `report.pdf`), Stage 2/3/4 docs | A (Sushmit) | ✅ Complete (`v1.1.0` tagged on `main`, Stage 4 review recorded) |
 
-**Deadline:** TBD
+**Status:** ✅ Stage 4 complete
 
 ## Reviews
 

@@ -15,6 +15,7 @@ Entry point for the team's knowledge base. Open this folder (`brain/`) as an Obs
 - [[2026-11-28-stage-1-review]]: Member 4 Stage 1 review and exit status
 - [[stage-2-review]]: Stage 2 design, ADR, and skill exit review
 - [[stage-3-review]]: Stage 3 implementation, testing, defect, and CI exit review
+- [[stage-4-review]]: Stage 4 live verification, final release, and project exit review
 
 ## Areas (ongoing)
 - [[sdlc-course-requirements]]: course process rules (SB, SE, TQ, AI policy, stages)
