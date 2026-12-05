@@ -53,3 +53,4 @@ Format: `- YYYY-MM-DD | <skill or manual> | <author> | <what changed> | <PR/issu
 - 2026-12-01 | manual (AI-assisted) | Het Chavadia | Added [[2026-12-01-search-relevance-language]] (`FR-06`, `FR-07`, ADR-0005) | fix/search-relevance-language
 - 2026-12-01 | manual (AI-assisted session) | Sushmit Biswas | Added [[2026-12-01-language-neutral-playlist-fallback]] (`FR-06`, `FR-07`, #37, ADR-0005) | #37
 - 2026-12-02 | manual (AI-assisted session) | Sushmit Biswas | Added [[stage-2-review]], [[stage-3-review]], [[2026-12-02-final-report-and-docs]] (`PR-02`, `PR-05`, final report) | docs/final-report-and-doc-sync
+- 2026-12-04 | manual (AI-assisted session) | Sushmit Biswas | Added [[stage-4-review]] (`Stage 4 complete`, `v1.1.0`) | docs/stage4-completion-sync
