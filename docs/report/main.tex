@@ -140,12 +140,12 @@ All 14 functional requirements (\code{FR-01}--\code{FR-14}), 6 non-functional re
 \textbf{ID} & \textbf{Requirement Summary} & \textbf{Status} & \textbf{Verification / Evidence} \\
 \midrule
 \endhead
-FR-01 & \code{summarise_video}: metadata summary & \done & \code{lane-b.test.ts}, \code{mcp-e2e.test.ts}, live Copilot \\
-FR-02 & \code{find_similar_videos}: TF-IDF ranking & \done & \code{lane-b.test.ts}, \code{mcp-e2e.test.ts}, live Copilot \\
+FR-01 & \code{summarise_video}: metadata summary & \done & \code{lane-b.test.ts}, \code{mcp-e2e.test.ts}, live Copilot, live stdio \\
+FR-02 & \code{find_similar_videos}: TF-IDF ranking & \done & \code{lane-b.test.ts}, \code{mcp-e2e.test.ts}, live Copilot, live stdio \\
 FR-03 & \code{find_similar_channels}: topic retry (\#34) & \done & \code{lane-b.test.ts}, \code{production.test.ts}, PR \#35 \\
-FR-04 & \code{get_recommendations}: unseen picks & \done & \code{recommendations.test.ts}, \code{mcp-e2e.test.ts} \\
-FR-05 & \code{analyse_engagement}: bounded stats & \done & \code{engagement.test.ts}, watch-history caveat \\
-FR-06 & \code{propose_playlist}: 1--180 min plan & \done & \code{proposal-service.test.ts}, live Copilot \\
+FR-04 & \code{get_recommendations}: unseen picks & \done & \code{recommendations.test.ts}, \code{mcp-e2e.test.ts}, live stdio \\
+FR-05 & \code{analyse_engagement}: bounded stats & \done & \code{engagement.test.ts}, watch-history caveat, live stdio \\
+FR-06 & \code{propose_playlist}: 1--180 min plan & \done & \code{proposal-service.test.ts}, live Copilot, live stdio \\
 FR-07 & Playlist rules (max/min len, language) & \partialstat & \code{too_short} + rules done (PR \#33); language-neutral non-English searches (\#37) mitigated (PR \#38, \#39) \\
 FR-08 & \code{create_playlist}: Elicitation + claim & \partialstat & Atomic claim (\#20) + confirm/decline done; Copilot timeout \& skip-dialog UI edge cases unrecorded \\
 FR-09 & Channel/video pre-checks \& partials & \done & \code{create-workflow.test.ts}, \code{create-workflow-live.test.ts} \\
@@ -234,6 +234,7 @@ Automated offline CI and manual live smoke checks follow \code{ADR-0006}, \code{
 \begin{itemize}
   \item \textbf{CI Quality Gate (\code{npm run check}):} Enforces strict TypeScript compilation, ESLint, Prettier, 33 Vitest test suites, \code{validate:skills}, and \code{validate:brain}, paired with \code{gitleaks} secret scanning in GitHub Actions.
   \item \textbf{Suite Coverage (435 passing tests + 7 POSIX-only skipped on Windows):} Covers unit rules, \code{InMemoryTransport} MCP end-to-end flows (\code{FR-01}--\code{09}), adversarial prompt-injection payloads (\code{NFR-03}), Windows ACL checks, and deterministic skill evaluations (\code{TQ-7}). Under heavy parallel disk contention on Windows, \code{tests/smoke.test.ts} once timed out at 5000\,ms on cold module import and passed cleanly (3.69\,s) on re-run.
+  \item \textbf{Manual Live Client Verification (\code{docs/testing.md}):} Verified interactively in VS Code GitHub Copilot (Linux, \code{docs/client-test-copilot-vscode.md}) and via live Windows \code{stdio} runs (\code{node dist/index.js}, 2026-12-04) across all 7 tools, 2 resources, PKCE read+write OAuth, Windows ACL checks, Elicitation decline vs.\ real private playlist creation, and post-PR~\code{\#39} Hindi proposals.
   \item \textbf{Defect Log \& Regression Tests (\code{docs/defects.md}, \code{TQ-8}):} Live verification uncovered four defects tracked as GitHub issues: Windows concurrent proposal claim race (\code{\#20}), second-login token revocation + hidden auth reason (\code{\#29}), empty \code{find_similar_channels} when channel name dominated query (\code{\#34}), and sparse non-English playlist matches (\code{\#37}). Fixes merged via PRs \code{\#21}, \code{\#30}, \code{\#35}, \code{\#38}, and \code{\#39} with targeted regression tests.
 \end{itemize}
 
